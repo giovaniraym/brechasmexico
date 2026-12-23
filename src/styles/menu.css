@@ -81,21 +81,45 @@ header .accion[aria-current] {
   }
 }
 
-@media (min-width: 1000px) and (max-height: 760px) {
+/* Para que el menú quepa completo en una laptop, sin tener que bajar. */
+@media (min-width: 1000px) and (max-height: 1020px) {
   header.w {
-    padding-block: 20px;
-    gap: 16px;
+    padding-block: 20px 14px;
+    gap: 14px;
   }
 
   .grupo + .grupo {
-    margin-top: 12px;
+    margin-top: 11px;
+  }
+
+  .grupo > b {
+    margin-bottom: 0;
   }
 
   header .accion {
     min-height: 34px;
   }
 
-  #tema {
-    margin-top: 16px;
+  .grupo:last-of-type {
+    margin-bottom: 12px;
+  }
+}
+
+@media (min-width: 1000px) and (max-height: 830px) {
+  header.w {
+    padding-block: 14px 10px;
+    gap: 8px;
+  }
+
+  .grupo + .grupo {
+    margin-top: 6px;
+  }
+
+  header .accion {
+    min-height: 29px;
+  }
+
+  .grupo:last-of-type {
+    margin-bottom: 8px;
   }
 }

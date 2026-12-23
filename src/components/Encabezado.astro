@@ -1,7 +1,7 @@
 ---
 // El menú: fijo a la izquierda y, en el celular, arriba.
 import { SITIO } from '../config';
-import { NAV } from '../data/menu';
+import { APP, NAV } from '../data/menu';
 import { actualizado, fecha } from '../lib/datos';
 import { instituciones, vistaDe } from '../lib/instituciones';
 import { oculta } from '../lib/menu';
@@ -20,9 +20,9 @@ const seccion = suya ? ruta(vistaDe(suya)) : aqui.replace('/caso/', '/casos/');
     {SITIO.nombre}
   </a>
   <nav aria-label="Principal">
-    {NAV.map(([grupo, l], k) => (
-      <div class="grupo" role="group" aria-labelledby={`g-${k}`}>
-        <b id={`g-${k}`}>{grupo}</b>
+    {[...NAV, [null, [APP]] as const].map(([grupo, l], k) => (
+      <div class="grupo" role={grupo ? 'group' : undefined} aria-labelledby={grupo ? `g-${k}` : undefined}>
+        {grupo && <b id={`g-${k}`}>{grupo}</b>}
         {l.map(
           ([h, n, e]) =>
             !oculta(h) && (
