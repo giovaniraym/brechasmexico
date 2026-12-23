@@ -4,7 +4,7 @@ Registro ciudadano de filtraciones de datos personales en México, caso por caso
 
 Este repositorio es el código de la web, del servidor MCP y de los formularios. Es abierto y cualquiera puede aportar. Un proyecto de Giovani Ramirez.
 
-> **Estado:** [brechasmexico.com](https://brechasmexico.com), los formularios y el servidor MCP todavía no están en línea. Mientras tanto, puedes correr todo en tu computadora.
+La web está en [brechasmexico.com](https://brechasmexico.com). Los formularios y el servidor MCP todavía no están abiertos, pero puedes correr todo en tu computadora.
 
 ## Los datos no están aquí
 
@@ -30,8 +30,8 @@ npm test         # prueba los formularios, el MCP y la muestra
 
 | Quieres | Haz esto |
 | --- | --- |
-| Avisar de un caso que falta | [Abre un issue](https://github.com/giovaniraym/brechasmexico/issues/new/choose) con su fuente, o escribe a reportes@brechasmexico.com |
-| Corregir un dato | [Abre un issue](https://github.com/giovaniraym/brechasmexico/issues/new/choose), o escribe a correcciones@brechasmexico.com |
+| Avisar de un caso que falta | [Abre un issue](https://github.com/giovaniraym/brechasmexico/issues/new/choose) con su fuente, o escribe a `reportes@brechasmexico.com` |
+| Corregir un dato | [Abre un issue](https://github.com/giovaniraym/brechasmexico/issues/new/choose), o escribe a `correcciones@brechasmexico.com` |
 | Mejorar la web, un texto o el código | Manda un pull request |
 | Avisar de una falla de seguridad | No abras un issue. Lee [SECURITY.md](SECURITY.md) |
 
@@ -61,6 +61,7 @@ La web es estática: lee la base una vez, al armarse, y no en cada visita. Sin l
 - `src/config.ts`: el dominio, los correos y quién responde por la web.
 - `src/pages/` y `src/components/`: las páginas y sus partes.
 - `src/content/blog/`: los textos del blog.
+- `src/lib/tarjeta.ts`: la imagen que sale al compartir un enlace. Se dibuja al armar la web, una por caso y por institución.
 - `worker/`: los formularios y el servidor MCP.
 - `scripts/`: la base, las revisiones y la publicación.
 - `src/lib/esquema.ts`: qué campos tiene un caso y sus reglas.

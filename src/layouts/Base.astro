@@ -13,8 +13,8 @@ import { PALABRAS } from '../data/palabras';
 import { actualizado, conEnlaces, fecha, muestra } from '../lib/datos';
 import { ruta } from '../lib/ruta';
 import { ICONOS } from '../lib/vistas';
-interface Props { titulo?: string; descripcion?: string; indexar?: boolean; imagen?: string; tipo?: 'website' | 'article'; /** Una sola columna angosta, para leer de corrido. */ lectura?: boolean }
-const { titulo, descripcion = SITIO.descripcion, indexar = true, imagen = ruta('/og.png'), tipo = 'website', lectura = false } = Astro.props;
+interface Props { titulo?: string; descripcion?: string; indexar?: boolean; /** Mide 1200 × 630. */ imagen?: string; imagenDice?: string; tipo?: 'website' | 'article'; /** Una sola columna angosta, para leer de corrido. */ lectura?: boolean }
+const { titulo, descripcion = SITIO.descripcion, indexar = true, imagen = ruta('/og/portada.png'), imagenDice = 'Tus datos son tuyos. Hasta que se les filtran. Brechas México', tipo = 'website', lectura = false } = Astro.props;
 const t = titulo ? `${titulo} · ${SITIO.nombre}` : `${SITIO.nombre}: quién tiene tus datos y qué se filtró`;
 /** Mientras no hay dirección que dar, la página de conectar no se enlaza. */
 const oculta = (h: string) => h === '/conectar/' && !MCP_ABIERTO;
@@ -70,6 +70,9 @@ const PIE = [
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
     <meta property="og:image" content={new URL(imagen, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imagenDice} />
     <meta property="og:locale" content="es_MX" />
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />

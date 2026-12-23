@@ -51,6 +51,13 @@ if (repetidas.length) throw new Error(`Hay instituciones con la misma dirección
 for (const i of INSTITUCIONES) if (!mapa.has(i.n)) throw new Error(`${i.n} no tiene ningún caso propio en instituciones.json`);
 
 /** Un solo dibujo por institución, aunque tenga casos de varios sectores. */
+/** Los ataques donde ninguna fuente acredita que salieran datos personales. */
+export function noConsta(i: Ficha) {
+  const n = i.casos.filter((c) => c.conteo.estado === 'sin-datos').length;
+  if (!n) return undefined;
+  const donde = i.casos.length === 1 ? 'No consta' : n === i.casos.length ? 'En ninguno consta' : `En ${n === 1 ? 'uno' : n} de ellos no consta`;
+  return `${donde} que salieran datos personales.`;
+}
 export const claseDe = (i: Ficha) => (/^(Gobierno de|Ayuntamiento|Secretaría)/.test(i.nombre) ? 'gob' : clase(i.casos[0]!));
 export const fila = (i: Ficha) => itemInstitucion({ nombre: i.nombre, slug: i.slug, clase: claseDe(i), n: i.casos.length, estados: reparto(i.casos), ultimo: i.casos[0]! });
 /** En estos, `proveedor` es la misma empresa con otro nombre, o no es un proveedor. */

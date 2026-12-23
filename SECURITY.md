@@ -2,7 +2,7 @@
 
 ## Si encontraste una falla en la web, los formularios o el MCP
 
-No abras un issue, porque es público. Escribe a contacto@brechasmexico.com y di qué encontraste, en qué dirección y cómo se repite. No hace falta que des tu nombre.
+No abras un issue, porque es público. Escribe a `contacto@brechasmexico.com` y di qué encontraste, en qué dirección y cómo se repite. No hace falta que des tu nombre.
 
 Prueba en tu computadora, con la muestra: [así se corre todo](docs/datos.md#probar-sin-cuenta). No hagas pruebas que tiren el servicio ni leas mensajes de otras personas.
 

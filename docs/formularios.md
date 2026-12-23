@@ -10,7 +10,7 @@ Son tres: **reportar** un caso, pedir una **corrección** y **responder** como e
 2. [Turnstile](https://developers.cloudflare.com/turnstile/) revisa que no sea un programa. Se carga hasta que alguien empieza a escribir.
 3. El Worker revisa los campos y lo manda por correo al buzón del proyecto.
 
-El Worker no guarda copia, no escribe registros y no manda la dirección IP. El correo de quien escribe es opcional al reportar y al corregir. Si vas a cambiar algo aquí, conserva eso: quien reporta un caso puede estar en riesgo.
+El Worker no guarda copia, no escribe registros y no manda la dirección IP. Reportar es un solo campo y no pide nombre ni correo. Al corregir, el correo es opcional. Si vas a cambiar algo aquí, conserva eso: quien reporta un caso puede estar en riesgo.
 
 ## Probarlos en tu computadora
 

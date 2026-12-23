@@ -18,6 +18,14 @@ document.addEventListener('keydown', (e) => {
   q.focus();
 });
 
+/** Copia un texto. Si el navegador no deja, lo selecciona para copiarlo a mano. */
+async function copia(texto: string, donde: HTMLElement | null) {
+  try { await navigator.clipboard.writeText(texto); return true; } catch { /* sigue con la forma anterior */ }
+  if (!donde) return false;
+  if (donde instanceof HTMLTextAreaElement) donde.select(); else getSelection()?.selectAllChildren(donde);
+  return document.execCommand('copy');
+}
+
 const glosa = document.querySelector<HTMLDialogElement>('#glosa')!;
 document.addEventListener('click', (e) => {
   const t = e.target as HTMLElement;
@@ -32,10 +40,25 @@ document.addEventListener('click', (e) => {
     if (!glosa.open) glosa.showModal();
     glosa.scrollTop = 0;
   }
-  const b = t.closest<HTMLButtonElement>('[data-copiar]');
+  const b = t.closest<HTMLButtonElement>('[data-copiar],[data-texto]');
   if (b) {
-    const c = document.querySelector<HTMLTextAreaElement>(b.dataset.copiar!)!;
-    navigator.clipboard.writeText(c.value).then(() => { b.textContent = 'Copiado'; }, () => { c.select(); b.textContent = 'Selecciónalo y cópialo'; });
+    const c = b.dataset.copiar ? document.querySelector<HTMLTextAreaElement>(b.dataset.copiar) : null;
+    const dice = b.dataset.dice ??= b.textContent!;
+    copia(c?.value ?? b.dataset.texto!, c).then((bien) => {
+      b.textContent = bien ? 'Copiado' : 'Selecciónalo y cópialo';
+      setTimeout(() => { b.textContent = dice; }, 2500);
+    });
+  }
+  // Un correo se copia al tocarlo, a menos que alguien lo esté seleccionando.
+  const correo = t.closest<HTMLElement>('.correo');
+  if (correo && (t.closest('button') || getSelection()?.isCollapsed)) {
+    const dir = correo.querySelector<HTMLElement>('.dir')!;
+    copia(dir.textContent!, dir).then((bien) => {
+      correo.classList.toggle('copiado', bien);
+      const aviso = correo.querySelector('.aviso')!;
+      aviso.textContent = bien ? 'Copiado' : 'Cópialo de aquí';
+      setTimeout(() => { correo.classList.remove('copiado'); aviso.textContent = ''; }, 2000);
+    });
   }
 });
 

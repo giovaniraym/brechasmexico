@@ -31,7 +31,7 @@ const jsonld = enScript({
   ...(SITIO.publicado && { datePublished: SITIO.publicado }), dateModified: actualizado, about: { '@type': 'Organization', name: g }, citation: c.fuentes,
 });
 ---
-<Base titulo={`${g}: ${c.titulo}`} descripcion={`${ESTADO[c.estado].nombre}. ${primerasFrases(c.hechos)}`} tipo="article">
+<Base titulo={`${g}: ${c.titulo}`} descripcion={`${ESTADO[c.estado].nombre}. ${primerasFrases(c.hechos)}`} imagen={ruta(`/og/caso/${c.id}.png`)} imagenDice={`${g}. ${c.titulo}. ${ESTADO[c.estado].nombre}, ${fechaLarga(c)}`} tipo="article">
   <script slot="head" type="application/ld+json" is:inline set:html={jsonld} />
   <article class="w una">
     <a class="regresa" href={ruta('/casos/')}><i class="ic back"></i>Todos los casos</a>

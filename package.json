@@ -30,10 +30,12 @@
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "astro": "^7.5.2",
+    "fontkit": "^3.1.1",
     "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/fontkit": "^2.0.9",
     "typescript": "^6.0.3",
     "wrangler": "^4.177.0"
   },

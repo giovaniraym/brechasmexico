@@ -5,7 +5,7 @@ import worker, { type Entorno } from '../worker/index.ts';
 
 const original = globalThis.fetch;
 afterEach(() => { globalThis.fetch = original; });
-const bien = { tipo: 'reporte', entidad: 'Empresa de prueba', paso: 'Mandaron una base a otra persona.', prueba_humana: 'x' };
+const bien = { tipo: 'reporte', paso: 'Mandaron una base a otra persona.', prueba_humana: 'x' };
 async function manda(cuerpo: unknown, o: { env?: Partial<Entorno>; humano?: boolean; origen?: string; falla?: boolean } = {}) {
   const correos: Parameters<Entorno['CORREO']['send']>[0][] = [];
   const pedidos: string[] = [];
@@ -24,8 +24,9 @@ test('un reporte anónimo llega sin correo de respuesta ni dirección IP', async
   assert.doesNotMatch(JSON.stringify([r.correos, r.pedidos]), /203\.0\.113\.9/);
 });
 test('el asunto no admite saltos de línea y lo que no es un campo se descarta', async () => {
-  const r = await manda({ ...bien, entidad: 'Una\r\nBcc: otra@example.com', extra: 'no va', to: 'otra@example.com' });
+  const r = await manda({ ...bien, paso: 'Una empresa perdió datos\r\nBcc: otra@example.com', extra: 'no va', to: 'otra@example.com' });
   assert.doesNotMatch(r.correos[0]!.subject, /[\r\n]/);
+  assert.match(r.correos[0]!.subject, /^Reporte de un caso: Una empresa perdió datos/);
   assert.equal(r.correos[0]!.to, 'yo@example.com');
   assert.doesNotMatch(r.correos[0]!.text, /no va/);
 });
@@ -38,7 +39,7 @@ test('rechaza lo que no debe pasar', async () => {
   for (const [cuerpo, o, estado] of [
     [{ ...bien, paso: '' }, {}, 400], [{ ...bien, paso: 'a'.repeat(4001) }, {}, 400], [{ ...bien, tipo: 'toString' }, {}, 400], ['no es json', {}, 400], ['null', {}, 400],
     ['a'.repeat(70_000), {}, 413], [bien, { humano: false }, 403], [bien, { origen: 'https://otro.example' }, 403], [bien, { env: { DESTINO: undefined } }, 503], [bien, { falla: true }, 502],
-    [{ ...bien, correo: 'a@b.c, d@e.f' }, {}, 400],
+    [{ ...bien, paso: 'Muy corto' }, {}, 400], [{ tipo: 'correccion', caso: 'x', frase: 'a', correcto: 'b', prueba: 'c', correo: 'a@b.c, d@e.f' }, {}, 400],
   ] as const) {
     const r = await manda(cuerpo, o);
     assert.equal(r.estado, estado);
@@ -55,6 +56,7 @@ test('la web puede enviar desde su dirección y nadie más', async () => {
   const cerrado = await pide('POST', 'https://brechasmexico.com');
   assert.equal(cerrado.status, 503);
   assert.equal(cerrado.headers.get('Access-Control-Allow-Origin'), 'https://brechasmexico.com');
+  assert.equal((await pide('OPTIONS', 'https://www.brechasmexico.com')).headers.get('Access-Control-Allow-Origin'), 'https://www.brechasmexico.com');
   for (const m of ['OPTIONS', 'POST']) assert.equal((await pide(m, 'https://otro.example')).headers.get('Access-Control-Allow-Origin'), null);
   assert.equal((await pide('POST', 'https://otro.example')).status, 403);
 });
@@ -68,7 +70,7 @@ test('reconoce datos personales sin confundirlos con enlaces o cifras', () => {
   assert.equal(datoPersonal('tarjeta 4111 1111 1111 1111'), 'un número de tarjeta');
   assert.equal(datoPersonal('cuenta 032180000118359719'), 'una CLABE');
   for (const t of ['https://x.com/a/status/1352674662086402050', 'Eran 14,614,681 registros', 'llamen al 55 1234 5678', '1385044510334324738']) assert.equal(datoPersonal(t), null, t);
-  assert.match(revisa('reporte', { entidad: 'a', paso: '4111111111111111' })!, /Quítalo/);
+  assert.match(revisa('reporte', { paso: 'La tarjeta es 4111111111111111' })!, /Quítalo/);
 });
 test('todos los formularios piden algo', () => {
   for (const f of Object.values(FORMULARIOS)) assert.ok(Object.values(f.campos).some((c) => 'pide' in c && c.pide));

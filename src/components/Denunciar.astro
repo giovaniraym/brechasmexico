@@ -1,4 +1,5 @@
 ---
+import Correo from './Correo.astro';
 import { DENUNCIA } from '../data/textos';
 import { enlaceLey } from '../data/leyes';
 ---
@@ -7,12 +8,12 @@ import { enlaceLey } from '../data/leyes';
     <div class="dos">
       <div>
         <h3>Contra una empresa</h3>
-        <p>Secretaría Anticorrupción y Buen Gobierno, área del sector privado:<br /><a href="mailto:updp.privado@buengobierno.gob.mx">updp.privado@buengobierno.gob.mx</a></p>
+        <p>Secretaría Anticorrupción y Buen Gobierno, área del sector privado:<br /><Correo dir="updp.privado@buengobierno.gob.mx" /></p>
         <p>Puede denunciar cualquier persona (<a href={enlaceLey('reglamento', 129)}>Reglamento, artículo 129</a>). Pon tu nombre, los hechos, las pruebas que tengas y los datos de la empresa (<a href={enlaceLey('reglamento', 131)}>artículo 131</a>). Esos artículos no fijan un plazo: hazlo cuanto antes.</p>
       </div>
       <div>
         <h3>Contra una institución pública federal</h3>
-        <p>Secretaría Anticorrupción y Buen Gobierno, área del sector público:<br /><a href="mailto:updp.publico@buengobierno.gob.mx">updp.publico@buengobierno.gob.mx</a></p>
+        <p>Secretaría Anticorrupción y Buen Gobierno, área del sector público:<br /><Correo dir="updp.publico@buengobierno.gob.mx" /></p>
         <p>Puede denunciar cualquier persona. Tienes un año, contado desde el día siguiente a los hechos (<a href={enlaceLey('general', 116)}>ley general, artículo 116</a>).</p>
       </div>
     </div>

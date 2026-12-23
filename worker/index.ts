@@ -13,8 +13,9 @@ export interface Entorno extends EntornoMcp {
   TURNSTILE_SECRETO?: string;
 }
 const MAXIMO = 64_000;
-/** Desde dónde se puede enviar: la web, o esta misma dirección cuando se prueba en una computadora. */
-const permitido = (origen: string | null, url: URL) => origen === SITIO.url || origen === url.origin;
+const WEB = [SITIO.url, SITIO.url.replace('://', '://www.')];
+/** Desde dónde se puede enviar: la web, con www o sin www, o esta misma dirección cuando se prueba en una computadora. */
+const permitido = (origen: string | null, url: URL) => (origen !== null && WEB.includes(origen)) || origen === url.origin;
 const contesta = (estado: number, error?: string) => Response.json(error ? { error } : { ok: true }, { status: estado, headers: { 'Cache-Control': 'no-store' } });
 
 export default {
@@ -62,7 +63,7 @@ async function recibe(pedido: Request, env: Entorno, url: URL): Promise<Response
   } catch { return contesta(502, 'No se pudo hacer la comprobación contra el spam.'); }
   if (!humano) return contesta(403, 'No pasó la comprobación contra el spam. Inténtalo otra vez.');
 
-  const que = (v.entidad || v.caso || '').replace(/\s+/g, ' ').slice(0, 80);
+  const que = (v.caso || v.paso || '').replace(/\s+/g, ' ').slice(0, 80);
   const enlace = v.caso ? `\n\n${SITIO.url}/caso/${v.caso}/` : '';
   try {
     await env.CORREO.send({

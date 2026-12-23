@@ -21,7 +21,7 @@ const todos = await entradas();
 const otros = d.relacionados.map((r) => todos.find((x) => x.id === r)!).slice(0, 3);
 const jsonld = enScript({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.titulo, description: d.descripcion, inLanguage: 'es-MX', datePublished: dia, image: new URL(og.src, Astro.site).href, mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href, citation: d.fuentes.map((x) => x.u) });
 ---
-<Base titulo={d.titulo} descripcion={d.descripcion} imagen={og.src} tipo="article" lectura>
+<Base titulo={d.titulo} descripcion={d.descripcion} imagen={og.src} imagenDice={d.titulo} tipo="article" lectura>
   <script slot="head" type="application/ld+json" is:inline set:html={jsonld} />
   <article class="w texto">
     <a class="regresa" href={ruta('/blog/')}><i class="ic back"></i>Qué hacen con tus datos</a>

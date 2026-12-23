@@ -8,6 +8,7 @@ const html = new Map(paginas.map((f) => [f, readFileSync(join(raiz, f), 'utf8')]
 const rotos = new Set();
 for (const [f, h] of html) {
   for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (u.startsWith('mailto:')) rotos.add(`${f}: ${u} (usa el componente Correo)`);
     if (!/^[/#]/.test(u) || u.startsWith('//')) continue;
     const [sinHash, ancla] = u.replace(/&#38;|&amp;/g, '&').split('#');
     const ruta = decodeURI(sinHash.split('?')[0]);

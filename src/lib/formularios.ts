@@ -3,6 +3,7 @@ export interface Campo {
   t: string;
   /** Letras que caben. El Worker rechaza lo que pase de aquí. */
   max: number;
+  min?: number;
   pide?: boolean;
   tipo?: 'corto' | 'largo' | 'correo' | 'caso' | 'elige';
   opciones?: string[];
@@ -12,14 +13,9 @@ export interface Formulario { asunto: string; boton: string; listo: string; camp
 const contacto: Campo = { t: 'Correo, si quieres que te contestemos', max: 200, tipo: 'correo' };
 export const FORMULARIOS = {
   reporte: {
-    asunto: 'Reporte de un caso', boton: 'Enviar el reporte', listo: 'Vamos a buscar fuentes públicas que lo respalden. Solo entra al registro lo que se puede comprobar.',
+    asunto: 'Reporte de un caso', boton: 'Enviar aviso', listo: 'Vamos a buscar fuentes públicas que lo respalden. Solo entra al registro lo que se puede comprobar.',
     campos: {
-      entidad: { t: 'Qué empresa o institución es', max: 200, pide: true, tipo: 'corto' },
-      paso: { t: 'Qué pasó', max: 4000, pide: true },
-      cuando: { t: 'Cuándo pasó o cuándo te enteraste', max: 200, tipo: 'corto' },
-      datos: { t: 'Qué tipo de datos salieron, como CURP o teléfonos', max: 500, tipo: 'corto' },
-      prueba: { t: 'Cómo se puede comprobar: una nota, un aviso o una página', max: 2000 },
-      correo: contacto,
+      paso: { t: 'Tu aviso', min: 20, max: 3000, pide: true },
     },
   },
   respuesta: {
@@ -73,7 +69,8 @@ export function datoPersonal(t: string): string | null {
 export function revisa(tipo: Tipo, v: Valores): string | null {
   for (const [k, c] of campos(tipo)) {
     const x = v[k] ?? '';
-    if (c.pide && !x) return `Falta llenar “${c.t}”.`;
+    if (c.pide && !x) return c.min ? 'Escribe primero qué pasó.' : `Falta llenar “${c.t}”.`;
+    if (x && x.length < (c.min ?? 0)) return `Cuéntanos un poco más. Son al menos ${c.min} letras.`;
     if (x.length > c.max) return `“${c.t}” es muy largo. Caben ${c.max} letras.`;
     if (x && c.tipo === 'correo' && !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(x)) return 'Revisa el correo.';
     if (x && c.tipo === 'caso' && !/^[a-z0-9-]+$/.test(x)) return 'Elige un caso de la lista.';

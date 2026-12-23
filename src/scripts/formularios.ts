@@ -26,6 +26,16 @@ function carga() {
   document.head.append(s);
 }
 f.addEventListener('focusin', carga);
+f.addEventListener('input', () => estado(''));
+
+const cuenta = f.querySelector('[data-cuenta]');
+const aviso = f.querySelector<HTMLTextAreaElement>('.papel textarea');
+if (cuenta && aviso) {
+  const n = new Intl.NumberFormat('es-MX');
+  const di = () => { cuenta.textContent = n.format(aviso.value.length); };
+  aviso.addEventListener('input', di);
+  di();
+}
 
 function copia(texto: string) {
   uno<HTMLTextAreaElement>('.copia textarea').value = texto;

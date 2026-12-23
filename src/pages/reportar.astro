@@ -3,22 +3,25 @@ import Correo from '../components/Correo.astro';
 import Formulario from '../components/Formulario.astro';
 import Pagina from '../layouts/Pagina.astro';
 import { ruta } from '../lib/ruta';
+const SI = ['Qué empresa o institución fue', 'Cuándo pasó o cuándo te enteraste', 'Qué tipo de datos salieron, como CURP o teléfonos', 'Dónde se puede comprobar'];
+const NO = ['Tu nombre, ni nada que te identifique', 'Contraseñas, archivos o capturas', 'Datos de las personas afectadas', 'Enlaces a donde se descargan'];
 ---
-<Pagina lectura titulo="Reportar un caso" h1="¿Sabes de un caso que falta?" bajada="Si una empresa o institución perdió datos personales y no está en el registro, cuéntanos.">
-  <div class="w dos">
-    <Formulario tipo="reporte" />
-    <div>
-      <h2>Antes de escribir</h2>
-      <ol class="pasos">
-        <li><div><b>No mandes los datos filtrados</b>Ni archivos, ni capturas con nombres, ni enlaces a donde se descargan. Basta con decir qué tipo de datos son.</div></li>
-        <li><div><b>No hace falta que digas quién eres</b>El correo es opcional. Sin él no podremos contestarte.</div></li>
-        <li><div><b>Si te pone en riesgo, cuídate primero</b>No uses el equipo, la red ni el correo de tu trabajo. Fíjate si lo que cuentas solo lo sabes tú.</div></li>
-      </ol>
-      <h2>Qué hacemos con esto</h2>
-      <p>El formulario nos llega por correo. El sitio no guarda copia ni nos manda tu dirección IP. La ven Vercel, que aloja la web, y Cloudflare, que entrega el formulario y filtra el spam. Vercel no ve lo que escribes.</p>
-      <p>También puedes escribir a <Correo de="reportes" />, pero así vemos tu dirección de correo.</p>
-      <p>Buscamos fuentes públicas. Si no las hay, el caso no entra. No publicamos tu mensaje ni decimos quién nos avisó. <a href={ruta('/criterios/')}>Cómo se decide qué entra</a></p>
-      <p>Si los datos son tuyos y ya los están usando, empieza por <a href={ruta('/guias/')}>qué hacer</a>.</p>
+<Pagina lectura titulo="Reportar un caso" h1="¿Sabes de un caso que falta?" bajada="Si una empresa o institución perdió datos personales y no está en el registro, cuéntanos. No pedimos tu nombre ni tu correo.">
+  <div class="w contribuir avisar">
+    <div class="que-va">
+      <div><h2>Cuéntanos</h2><ul>{SI.map((t) => <li>{t}</li>)}</ul></div>
+      <div class="nunca"><h2>No pongas</h2><ul>{NO.map((t) => <li>{t}</li>)}</ul></div>
     </div>
+    <Formulario tipo="reporte" />
+
+    <h2>Si quieres que te contestemos</h2>
+    <p>Escribe a <Correo de="reportes" /> desde tu correo. Así veremos tu dirección y lo que diga tu firma.</p>
+
+    <h2>Si te pone en riesgo</h2>
+    <p>No uses el equipo, la red ni el correo de tu trabajo. Fíjate si lo que cuentas solo lo sabes tú.</p>
+
+    <h2>Qué hacemos con tu aviso</h2>
+    <p>Buscamos fuentes públicas que lo respalden. Si no las hay, el caso no entra. No publicamos tu mensaje ni decimos que alguien nos avisó. <a href={ruta('/criterios/')}>Cómo se decide qué entra</a></p>
+    <p>¿Un caso del registro está mal? <a href={ruta('/correccion/')}>Pide una corrección</a>. ¿Los datos son tuyos y ya los están usando? Empieza por <a href={ruta('/guias/')}>qué hacer</a>.</p>
   </div>
 </Pagina>

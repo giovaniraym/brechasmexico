@@ -4,7 +4,7 @@ import Pregunta from '../../components/Pregunta.astro';
 import Base from '../../layouts/Base.astro';
 import { GUIAS } from '../../data/textos';
 import { casosN, CONFIRMACION, CONTEO, cuenta, datosDe, ESTADO, guiasDe, hablo, respuestasDe, type Caso } from '../../lib/datos';
-import { claseDe, dineroDeInstitucion, instituciones, institucionesDe, terceroDe, type Ficha } from '../../lib/instituciones';
+import { claseDe, dineroDeInstitucion, instituciones, institucionesDe, noConsta, terceroDe, type Ficha } from '../../lib/instituciones';
 import { explica } from '../../lib/marcador';
 import { masRepetidos, SELLO, sello, sellos } from '../../lib/piezas';
 import { ruta } from '../../lib/ruta';
@@ -12,7 +12,7 @@ import { fechaCorta, fechaLarga, icono, queSalio, riesgo, une } from '../../lib/
 export const getStaticPaths = () => instituciones.map((i) => ({ params: { slug: i.slug }, props: { i } }));
 const { i } = Astro.props as { i: Ficha };
 const uno = i.casos.length === 1;
-const ataques = i.casos.filter((c) => c.conteo.estado === 'sin-datos').length;
+const aparte = noConsta(i);
 /** Los casos donde sí se habla de datos personales. */
 const conDatos = i.casos.filter((c) => c.conteo.estado !== 'sin-datos' && c.estado !== 'desmentida');
 const respondio = i.casos.filter((c) => hablo(c) || respuestasDe(c).length > 0);
@@ -26,7 +26,7 @@ function aclara(c: Caso) {
   return [c.entidad !== i.nombre && !otras.length && c.entidad, tercero && `Involucra a un tercero: ${tercero}`, otras.length > 0 && `El mismo caso incluye a ${une(otras)}`].filter(Boolean).join('. ');
 }
 ---
-<Base titulo={`${i.nombre}: ${casosN(i.casos.length)} en el registro`} descripcion={`Los casos de ${i.nombre} en el registro, qué datos se mencionan, qué respondió y cuánto dinero maneja.`}>
+<Base titulo={`${i.nombre}: ${casosN(i.casos.length)} en el registro`} descripcion={`Los casos de ${i.nombre} en el registro, qué datos se mencionan, qué respondió y cuánto dinero maneja.`} imagen={ruta(`/og/institucion/${i.slug}.png`)} imagenDice={`${i.nombre}, ${casosN(i.casos.length)} en el registro`}>
   <article class="w una">
     <a class="regresa" href={ruta('/instituciones/')}><i class="ic back"></i>Todas las instituciones</a>
     <h1 class="con-icono"><Fragment set:html={icono(claseDe(i))} />{i.nombre}</h1>
@@ -35,7 +35,7 @@ function aclara(c: Caso) {
       <div class="cuantos">
         <p class="cifra"><strong>{i.casos.length}</strong><span>{uno ? 'caso en el registro' : 'casos en el registro'}</span></p>
         <Fragment set:html={sellos(i.casos)} />
-        {ataques > 0 && <p class="ojo">{uno ? 'No consta' : ataques === i.casos.length ? 'En ninguno consta' : `En ${ataques === 1 ? 'uno' : ataques} de ellos no consta`} que salieran datos personales.</p>}
+        {aparte && <p class="ojo">{aparte}</p>}
       </div>
       <Fragment set:html={masRepetidos(conDatos.map(datosDe))} />
     </div>

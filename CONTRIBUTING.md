@@ -17,14 +17,14 @@ Todo lo que se escribe en GitHub es público y queda en el historial. Si contar 
 El registro completo no está en este repositorio, así que los casos no se mandan en un pull request. Hay tres caminos:
 
 - **Un issue,** con la plantilla [“Falta un caso” o “Un dato está mal”](https://github.com/giovaniraym/brechasmexico/issues/new/choose).
-- **Un correo** a reportes@brechasmexico.com o a correcciones@brechasmexico.com.
+- **Un correo** a `reportes@brechasmexico.com` o a `correcciones@brechasmexico.com`.
 - **El formulario de la web,** cuando esté abierto.
 
 Hace falta al menos un enlace público que lo respalde. Lo revisamos contra sus fuentes y, si procede, lo agregamos nosotros.
 
 ### Responder como entidad
 
-Si trabajas en una institución o empresa del registro, escribe a correcciones@brechasmexico.com desde un correo oficial. Tu respuesta se publica completa.
+Si trabajas en una institución o empresa del registro, escribe a `correcciones@brechasmexico.com` desde un correo oficial. Tu respuesta se publica completa.
 
 ### Avisar de algo que no se entiende
 
@@ -40,6 +40,7 @@ La web está hecha con [Astro](https://astro.build/) y TypeScript. Para correrla
 - **El blog:** cada texto es un archivo en `src/content/blog/`. La imagen va en `src/assets/blog/`, con su autor y su licencia. Lo que afirmes lleva su fuente.
 - **Lo que se exige y las leyes:** `src/data/frases.ts` y `src/data/leyes.ts`. Cada artículo se enlaza a su texto oficial.
 - **El diseño:** `src/styles/`. Pruébalo en claro, en oscuro y en celular.
+- **Un correo en la web:** usa `src/components/Correo.astro`, que lo copia al tocarlo. No uses `mailto:`.
 - **El MCP:** [docs/mcp.md](docs/mcp.md).
 - **Los formularios:** [docs/formularios.md](docs/formularios.md).
 - **Los campos de un caso:** `src/lib/esquema.ts` y [docs/datos.md](docs/datos.md).

@@ -20,5 +20,5 @@ export const SITIO = {
   // El repositorio. Mientras `publico` sea false, la página Contribuir no lo enlaza.
   repositorio: { url: 'https://github.com/giovaniraym/brechasmexico', publico: true },
   // Día en que se publicó el sitio, como '2027-01-15'. Va en los datos para buscadores.
-  publicado: '',
+  publicado: '2026-12-23',
 };
