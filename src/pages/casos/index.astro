@@ -6,28 +6,92 @@ import { instituciones, TIPOS, tiposDe } from '../../lib/instituciones';
 import { breve, buscable } from '../../lib/marcador';
 import { ruta } from '../../lib/ruta';
 import { item, llano, NOMBRE_ESTADO } from '../../lib/vistas';
+
 const anios = [...new Set(casos.map((c) => c.fecha.slice(0, 4)))];
+
 const filtros = [
   { d: 'y', nombre: 'anio', todos: 'Todos los años', opciones: anios.map((a) => [a, a] as [string, string]) },
-  { d: 'r', nombre: 'riesgo', todos: 'Todos los riesgos', opciones: Object.entries(RIESGO).map(([k, r]) => [k, r.nombre] as [string, string]) },
-  { d: 'p', nombre: 'prueba', todos: 'Probado o no', opciones: Object.entries(NOMBRE_ESTADO).filter(([k]) => casos.some((c) => c.estado === k)) },
+  {
+    d: 'r',
+    nombre: 'riesgo',
+    todos: 'Todos los riesgos',
+    opciones: Object.entries(RIESGO).map(([k, r]) => [k, r.nombre] as [string, string]),
+  },
+  {
+    d: 'p',
+    nombre: 'prueba',
+    todos: 'Probado o no',
+    opciones: Object.entries(NOMBRE_ESTADO).filter(([k]) => casos.some((c) => c.estado === k)),
+  },
   { d: 'k', nombre: 'tipo', todos: 'De quien sea', opciones: Object.entries(TIPOS) },
 ];
 ---
-<Pagina titulo="Todos los casos" descripcion={`Desde 2020 hay ${recientes.length} casos con datos personales y ${porAclarar.length} ataques en los que no consta que salieran. Otros ${casos.length - recientes.length - porAclarar.length} son de años anteriores o llevan otra etiqueta.`}>
+
+<Pagina
+  titulo="Todos los casos"
+  descripcion={`Desde 2020 hay ${recientes.length} casos con datos personales y ${porAclarar.length} ataques en los que no consta que salieran. Otros ${casos.length - recientes.length - porAclarar.length} son de años anteriores o llevan otra etiqueta.`}
+>
   <div class="w">
     <Buscador vista="/casos/" filtros={filtros} />
     <p id="cuantos" role="status"></p>
-    <ul class="fichas" id="suyas" hidden>{instituciones.filter((i) => i.casos.length > 1).map((i) => <li data-t={llano([i.nombre, ...i.casos.map((c) => c.entidad)].join(' '))}><a href={ruta(`/institucion/${i.slug}/`)}>{i.nombre}: {i.casos.length} casos</a></li>)}</ul>
-    <div class="rej titulos-reg"><button type="button" data-o="f" aria-pressed="true">Fecha <i class="ic down"></i></button><span>Quién</span><span>Datos que se mencionan</span><button type="button" data-o="g" aria-pressed="false">Riesgo <i class="ic down"></i></button></div>
-    <div class="lista" id="lista" data-uno="caso" data-varios="casos">{casos.map((c, k) => <div hidden={k >= 40} data-t={buscable(c)} data-y={c.fecha.slice(0, 4)} data-r={c.riesgo} data-p={c.estado} data-k={tiposDe('', [c]).join(' ')} data-f={c.fecha} data-g={RIESGO[c.riesgo].nivel} set:html={item(breve(c))} />)}</div>
-    <button class="todas" type="button" id="mas"><span>Ver los {casos.length}</span> <i class="ic down"></i></button>
-    <p class="pie-reg">Estos son los casos que tenemos documentados. Que alguien no aparezca no quiere decir que no haya tenido una brecha. La fecha es la del hecho o la de su publicación. <a href={ruta('/criterios/')}>Cómo decidimos qué entra</a></p>
-    {supuestos.length > 0 && <section class="otra" id="supuestos">
-      <h2>Supuestos sin confirmar</h2>
-      <p>Son {supuestos.length} anuncios donde solo consta lo que dice el atacante. No son casos y no suman en ninguna cifra.</p>
-      <a class="boton" id="ver-supuestos" href={ruta('/supuestos/')}>Ver los {supuestos.length}</a>
-    </section>}
+    <ul class="fichas" id="suyas" hidden>
+      {instituciones
+        .filter((i) => i.casos.length > 1)
+        .map((i) => (
+          <li data-t={llano([i.nombre, ...i.casos.map((c) => c.entidad)].join(' '))}>
+            <a href={ruta(`/institucion/${i.slug}/`)}>
+              {i.nombre}: {i.casos.length} casos
+            </a>
+          </li>
+        ))}
+    </ul>
+    <div class="rej titulos-reg">
+      <button type="button" data-o="f" aria-pressed="true">
+        Fecha <i class="ic down"></i>
+      </button>
+      <span>Quién</span>
+      <span>Datos que se mencionan</span>
+      <button type="button" data-o="g" aria-pressed="false">
+        Riesgo <i class="ic down"></i>
+      </button>
+    </div>
+    <div class="lista" id="lista" data-uno="caso" data-varios="casos">
+      {casos.map((c, k) => (
+        <div
+          hidden={k >= 40}
+          data-t={buscable(c)}
+          data-y={c.fecha.slice(0, 4)}
+          data-r={c.riesgo}
+          data-p={c.estado}
+          data-k={tiposDe('', [c]).join(' ')}
+          data-f={c.fecha}
+          data-g={RIESGO[c.riesgo].nivel}
+          set:html={item(breve(c))}
+        />
+      ))}
+    </div>
+    <button class="todas" type="button" id="mas">
+      <span>Ver los {casos.length}</span> <i class="ic down"></i>
+    </button>
+    <p class="pie-reg">
+      Estos son los casos que tenemos documentados. Que alguien no aparezca no quiere decir que no haya tenido
+      una brecha. La fecha es la del hecho o la de su publicación.{' '}
+      <a href={ruta('/criterios/')}>Cómo decidimos qué entra</a>
+    </p>
+    {supuestos.length > 0 && (
+      <section class="otra" id="supuestos">
+        <h2>Supuestos sin confirmar</h2>
+        <p>
+          Son {supuestos.length} anuncios donde solo consta lo que dice el atacante. No son casos y no suman
+          en ninguna cifra.
+        </p>
+        <a class="boton" id="ver-supuestos" href={ruta('/supuestos/')}>
+          Ver los {supuestos.length}
+        </a>
+      </section>
+    )}
   </div>
 </Pagina>
-<script>import '../../scripts/registro';</script>
+<script>
+  import '../../scripts/registro';
+</script>

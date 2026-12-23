@@ -3,21 +3,55 @@
 import type { Cifra } from '../lib/datos';
 import { ruta } from '../lib/ruta';
 import { une } from '../lib/vistas';
+
 const { cifras, sinCifra } = Astro.props as { cifras: Cifra[]; sinCifra?: string };
 const MONEDA = { MXN: 'pesos', USD: 'dólares', TWD: 'dólares taiwaneses', JPY: 'yenes' };
-const CALIDAD: Partial<Record<Cifra['calidad'], string>> = { preliminar: 'cifra preliminar', estimada: 'cifra estimada', proyecto: 'proyecto, no el monto final' };
+
+const CALIDAD: Partial<Record<Cifra['calidad'], string>> = {
+  preliminar: 'cifra preliminar',
+  estimada: 'cifra estimada',
+  proyecto: 'proyecto, no el monto final',
+};
+
 const millones = (x: { monto: number; moneda: Cifra['moneda'] }) => {
   const m = x.monto / 1e6;
   return `${m.toLocaleString('en-US', { maximumFractionDigits: m < 100 ? 1 : 0 })} millones de ${MONEDA[x.moneda]}`;
 };
+
 const cuando = (a: string) => (/^\d/.test(a) ? `en ${a}` : `en el ${a.toLowerCase()}`);
 const tipos = une([...new Set(cifras.map((x) => x.tipo))]);
 const titulo = cifras.length ? tipos[0]!.toUpperCase() + tipos.slice(1) : 'Ingresos o presupuesto';
 ---
-{(cifras.length > 0 || sinCifra) && <div class="dinero"><dt>{titulo}</dt><dd>
-  {cifras.length ? <>
-    {cifras.map((x) => <p>{x.titular}{cifras.some((y) => y.tipo !== x.tipo) && `, ${x.tipo}`}: <b>{millones(x)}</b> {cuando(x.anio)}{CALIDAD[x.calidad] && ` (${CALIDAD[x.calidad]})`}. {x.alcance}. {x.nota} <a href={x.url}>{x.fuente}</a>
-      {x.area_informatica && <span class="area">Su dirección de tecnologías: <b>{millones(x.area_informatica)}</b> {cuando(x.area_informatica.anio)}. No es el gasto en ciberseguridad, y puede haber gasto en tecnología en otras áreas. <a href={x.area_informatica.url}>Ver el presupuesto</a></span>}</p>)}
-    <p class="baja">Es para darte una idea de su tamaño. No es su ganancia ni lo que gasta en ciberseguridad. <a href={ruta('/criterios/#dinero')}>Cómo leerlo</a></p>
-  </> : sinCifra}
-</dd></div>}
+
+{(cifras.length > 0 || sinCifra) && (
+  <div class="dinero">
+    <dt>{titulo}</dt>
+    <dd>
+      {cifras.length ? (
+        <>
+          {cifras.map((x) => (
+            <p>
+              {x.titular}
+              {cifras.some((y) => y.tipo !== x.tipo) && `, ${x.tipo}`}: <b>{millones(x)}</b> {cuando(x.anio)}
+              {CALIDAD[x.calidad] && ` (${CALIDAD[x.calidad]})`}. {x.alcance}. {x.nota}{' '}
+              <a href={x.url}>{x.fuente}</a>
+              {x.area_informatica && (
+                <span class="area">
+                  Su dirección de tecnologías: <b>{millones(x.area_informatica)}</b>{' '}
+                  {cuando(x.area_informatica.anio)}. No es el gasto en ciberseguridad, y puede haber gasto en
+                  tecnología en otras áreas. <a href={x.area_informatica.url}>Ver el presupuesto</a>
+                </span>
+              )}
+            </p>
+          ))}
+          <p class="baja">
+            Es para darte una idea de su tamaño. No es su ganancia ni lo que gasta en ciberseguridad.{' '}
+            <a href={ruta('/criterios/#dinero')}>Cómo leerlo</a>
+          </p>
+        </>
+      ) : (
+        sinCifra
+      )}
+    </dd>
+  </div>
+)}

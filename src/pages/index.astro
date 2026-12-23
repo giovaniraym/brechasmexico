@@ -11,6 +11,7 @@ import { casos, recientes } from '../lib/datos';
 import { breve } from '../lib/marcador';
 import { ruta } from '../lib/ruta';
 import { item, pal } from '../lib/vistas';
+
 const PAGINAS = [
   ['/tus-datos/', '¿Quién tiene tus datos?', 'Marca a los que tengan los tuyos y mira en qué casos salen.'],
   ['/blog/', 'Qué hacen con ellos', 'Los engaños y extorsiones que se arman con datos como los tuyos.'],
@@ -18,64 +19,191 @@ const PAGINAS = [
   ['/reportar/', 'Reportar un caso', 'Si sabes de uno que falta, cuéntanos.'],
 ] as const;
 ---
+
 <Base>
   <div class="w intro">
     <HuellaAnimada />
-    <h1>Tus datos son tuyos. <mark>Hasta que se les filtran.</mark></h1>
-    <p>Registro público de filtraciones de datos personales en México. Se mantiene al día con el apoyo de todos.</p>
-    <a class="subrayado" href="#manifiesto">Leer el manifiesto <i class="ic down"></i></a>
+    <h1>
+      Tus datos son tuyos. <mark>Hasta que se les filtran.</mark>
+    </h1>
+    <p>
+      Registro público de filtraciones de datos personales en México. Se mantiene al día con el apoyo de
+      todos.
+    </p>
+    <a class="subrayado" href="#manifiesto">
+      Leer el manifiesto <i class="ic down"></i>
+    </a>
   </div>
 
   <Graves />
 
   <section class="w" id="registro" aria-label="El registro">
     <Buscador vista="/casos/" />
-    <div class="rej titulos-reg"><span>Fecha</span><span>Quién</span><span>Datos que se mencionan</span><span>Riesgo</span></div>
-    <div class="lista" set:html={recientes.slice(0, 10).map((c) => item(breve(c))).join('')} />
-    <a class="todas" href={ruta('/casos/')}>Ver los {casos.length} casos <i class="ic"></i></a>
-    <p class="pie-reg">Aquí van los diez más recientes con datos personales. Que alguien no aparezca no quiere decir que no haya tenido una brecha. <a href={ruta('/criterios/#riesgo')}>Cómo medimos el riesgo</a></p>
+    <div class="rej titulos-reg">
+      <span>Fecha</span>
+      <span>Quién</span>
+      <span>Datos que se mencionan</span>
+      <span>Riesgo</span>
+    </div>
+    <div
+      class="lista"
+      set:html={recientes
+        .slice(0, 10)
+        .map((c) => item(breve(c)))
+        .join('')}
+    />
+    <a class="todas" href={ruta('/casos/')}>
+      Ver los {casos.length} casos <i class="ic"></i>
+    </a>
+    <p class="pie-reg">
+      Aquí van los diez más recientes con datos personales. Que alguien no aparezca no quiere decir que no
+      haya tenido una brecha. <a href={ruta('/criterios/#riesgo')}>Cómo medimos el riesgo</a>
+    </p>
   </section>
 
   <section class="w entre-todos" id="entre-todos">
-    <div><h2>Este registro lo mantenemos entre todos</h2>
-    <p>Si sabes de un caso que falta, tienes una fuente o ves un error, avísanos. Buscamos fuentes públicas antes de publicar cualquier cosa.</p></div>
-    <ul><li><a class="fila-liga" href={ruta('/reportar/')}>Reportar un caso <i class="ic"></i></a></li><li><a class="fila-liga" href={ruta('/correccion/')}>Corregir o completar un caso <i class="ic"></i></a></li><li><a class="fila-liga" href={ruta('/responder/')}>Responder como institución o empresa <i class="ic"></i></a></li><li><a class="fila-liga" href={ruta('/contribuir/')}>Ayudar con los datos o el código <i class="ic"></i></a></li></ul>
+    <div>
+      <h2>Este registro lo mantenemos entre todos</h2>
+      <p>
+        Si sabes de un caso que falta, tienes una fuente o ves un error, avísanos. Buscamos fuentes públicas
+        antes de publicar cualquier cosa.
+      </p>
+    </div>
+    <ul>
+      <li>
+        <a class="fila-liga" href={ruta('/reportar/')}>
+          Reportar un caso <i class="ic"></i>
+        </a>
+      </li>
+      <li>
+        <a class="fila-liga" href={ruta('/correccion/')}>
+          Corregir o completar un caso <i class="ic"></i>
+        </a>
+      </li>
+      <li>
+        <a class="fila-liga" href={ruta('/responder/')}>
+          Responder como institución o empresa <i class="ic"></i>
+        </a>
+      </li>
+      <li>
+        <a class="fila-liga" href={ruta('/contribuir/')}>
+          Ayudar con los datos o el código <i class="ic"></i>
+        </a>
+      </li>
+    </ul>
   </section>
 
-  <section class="w"><div class="parte" id="manifiesto">
-    <h2>El manifiesto</h2>
-    <p class="entradilla">Tu CURP no se cambia como una contraseña. Tu historial médico tampoco. Cuando alguien los pierde, el problema te toca a ti, y muchas veces te enteras por las noticias.</p>
-    <p class="entradilla"><b>Si se filtran mis datos, esto exijo:</b></p>
-    <table class="exijo" role="table">
-      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Lo que exijo</th><th role="columnheader" scope="col">¿Ya es ley?</th><th role="columnheader" scope="col">Localizamos que se cumplió en</th></tr></thead>
-      <tbody role="rowgroup">{FRASES.map((f) => <tr role="row">
-        <th role="rowheader" scope="row">{f.t}</th>
-        <td role="cell"><b class={f.sello === 'Ya es ley' ? 'ley' : 'prop'}>{f.sello}</b>{f.para && <small>{f.para}</small>}</td>
-        <td role="cell">{f.real
-          ? <><span class="se-hizo" aria-hidden="true">Se cumplió en</span><strong>{f.real.a} de {f.real.b}</strong> <small>{f.real.de}</small><i class={nivel(f.real)} style={`--p:${(f.real.a / f.real.b) * 100}%`} /></>
-          : <><span aria-hidden="true">–</span><span class="oculto">Sin cifra</span></>}</td>
-      </tr>)}</tbody>
-    </table>
-    <p class="baja">Contamos solo lo que localizamos en las fuentes. <Fragment set:html={pal('No localizar', 'localizamos')} /> algo no prueba que se incumplió.</p>
-    <a class="subrayado" href={ruta('/manifiesto/')}>Ver los artículos y las autoridades <i class="ic"></i></a>
-  </div></section>
+  <section class="w">
+    <div class="parte" id="manifiesto">
+      <h2>El manifiesto</h2>
+      <p class="entradilla">
+        Tu CURP no se cambia como una contraseña. Tu historial médico tampoco. Cuando alguien los pierde, el
+        problema te toca a ti, y muchas veces te enteras por las noticias.
+      </p>
+      <p class="entradilla">
+        <b>Si se filtran mis datos, esto exijo:</b>
+      </p>
+      <table class="exijo" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">
+              Lo que exijo
+            </th>
+            <th role="columnheader" scope="col">
+              ¿Ya es ley?
+            </th>
+            <th role="columnheader" scope="col">
+              Localizamos que se cumplió en
+            </th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {FRASES.map((f) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">
+                {f.t}
+              </th>
+              <td role="cell">
+                <b class={f.sello === 'Ya es ley' ? 'ley' : 'prop'}>{f.sello}</b>
+                {f.para && <small>{f.para}</small>}
+              </td>
+              <td role="cell">
+                {f.real ? (
+                  <>
+                    <span class="se-hizo" aria-hidden="true">
+                      Se cumplió en
+                    </span>
+                    <strong>
+                      {f.real.a} de {f.real.b}
+                    </strong>{' '}
+                    <small>{f.real.de}</small>
+                    <i class={nivel(f.real)} style={`--p:${(f.real.a / f.real.b) * 100}%`} />
+                  </>
+                ) : (
+                  <>
+                    <span aria-hidden="true">–</span>
+                    <span class="oculto">Sin cifra</span>
+                  </>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="baja">
+        Contamos solo lo que localizamos en las fuentes.{' '}
+        <Fragment set:html={pal('No localizar', 'localizamos')} /> algo no prueba que se incumplió.
+      </p>
+      <a class="subrayado" href={ruta('/manifiesto/')}>
+        Ver los artículos y las autoridades <i class="ic"></i>
+      </a>
+    </div>
+  </section>
 
-  <section class="w"><div class="parte" id="que-hacer">
-    <h2>¿Se filtró un dato tuyo?</h2>
-    <p class="entradilla">Elige cuál y te decimos por dónde empezar.</p>
-    <ul class="fichas">{Object.entries(GUIAS).map(([k, g]) => <li><a href={ruta(`/guias/${k}/`)}>{g.c}</a></li>)}</ul>
-    <ul class="paginas">{PAGINAS.map(([h, t, d]) => <li><a href={ruta(h)}><strong>{t} <i class="ic"></i></strong><span>{d}</span></a></li>)}</ul>
-  </div></section>
+  <section class="w">
+    <div class="parte" id="que-hacer">
+      <h2>¿Se filtró un dato tuyo?</h2>
+      <p class="entradilla">Elige cuál y te decimos por dónde empezar.</p>
+      <ul class="fichas">
+        {Object.entries(GUIAS).map(([k, g]) => (
+          <li>
+            <a href={ruta(`/guias/${k}/`)}>{g.c}</a>
+          </li>
+        ))}
+      </ul>
+      <ul class="paginas">
+        {PAGINAS.map(([h, t, d]) => (
+          <li>
+            <a href={ruta(h)}>
+              <strong>
+                {t} <i class="ic"></i>
+              </strong>
+              <span>{d}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <Contexto />
 
-  <section class="w"><div class="parte viene" id="lo-que-viene">
-    <div>
-      <h2>Lo que viene</h2>
-      <p class="entradilla">Las fallas de seguridad que se encuentran se dispararon en 2026. La inteligencia artificial acelera a quien las busca y también a quien ataca.</p>
-      <p class="entradilla">Frenarla no nos va a proteger. Hacer auditorías, corregir a tiempo y guardar menos datos, sí ayuda.</p>
-      <a class="subrayado" href={ruta('/lo-que-viene/')}>Ver qué toca hacer <i class="ic"></i></a>
+  <section class="w">
+    <div class="parte viene" id="lo-que-viene">
+      <div>
+        <h2>Lo que viene</h2>
+        <p class="entradilla">
+          Las fallas de seguridad que se encuentran se dispararon en 2026. La inteligencia artificial acelera
+          a quien las busca y también a quien ataca.
+        </p>
+        <p class="entradilla">
+          Frenarla no nos va a proteger. Hacer auditorías, corregir a tiempo y guardar menos datos, sí ayuda.
+        </p>
+        <a class="subrayado" href={ruta('/lo-que-viene/')}>
+          Ver qué toca hacer <i class="ic"></i>
+        </a>
+      </div>
+      <Fallas />
     </div>
-    <Fallas />
-  </div></section>
+  </section>
 </Base>

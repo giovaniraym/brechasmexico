@@ -1,6 +1,6 @@
 name: Mejorar la web
 description: Algo no funciona, no se entiende o podría ser mejor.
-title: "Web: "
+title: 'Web: '
 labels: [web]
 body:
   - type: textarea

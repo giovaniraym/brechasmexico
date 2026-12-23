@@ -1,30 +1,89 @@
 ---
 // La huella que se dibuja y suelta sus cuadros al cargar y al pasar el cursor. Grande y solo en la portada.
 ---
+
 <svg class="hu" viewBox="0.64 -8.36 261.71 261.71" aria-hidden="true">
-<path class="hu-a" d="M28 188V122A100 100 0 0 1 228 122V144"/>
-<path class="hu-b" d="M66 234V122A62 62 0 0 1 190 122V174"/>
-<path class="hu-c" d="M104 184V122A24 24 0 0 1 152 122V206"/>
-<rect x="224" y="140" width="22" height="22" style="--x:-7px;--y:-19px"/>
-<rect class="hu-2" x="190" y="171" width="22" height="22" style="--x:-11px;--y:-20px"/>
-<rect class="hu-3" x="156" y="202" width="22" height="22" style="--x:-15px;--y:-19px"/>
+  <path class="hu-a" d="M28 188V122A100 100 0 0 1 228 122V144" />
+  <path class="hu-b" d="M66 234V122A62 62 0 0 1 190 122V174" />
+  <path class="hu-c" d="M104 184V122A24 24 0 0 1 152 122V206" />
+  <rect x="224" y="140" width="22" height="22" style="--x:-7px;--y:-19px" />
+  <rect class="hu-2" x="190" y="171" width="22" height="22" style="--x:-11px;--y:-20px" />
+  <rect class="hu-3" x="156" y="202" width="22" height="22" style="--x:-15px;--y:-19px" />
 </svg>
 <style is:global>
-.hu path{fill:none;stroke:currentColor;stroke-width:22;stroke-dashoffset:22}
-.hu rect{fill:var(--mapa,#0a9a58)}
-.hu-a{--l:402.16;stroke-dasharray:402.16}
-.hu-b{--l:358.78;stroke-dasharray:358.78}
-.hu-c{--l:221.40;stroke-dasharray:221.40}
-@media (prefers-reduced-motion:no-preference){
-.hu path{animation:hu-linea 1.5s cubic-bezier(.45,0,.25,1) backwards}
-.hu .hu-b{animation-duration:1.38s;animation-delay:.12s}
-.hu .hu-c{animation-duration:1.26s;animation-delay:.24s}
-.hu rect{animation:hu-oculto 1.5s,hu-suelta .7s cubic-bezier(.2,.8,.3,1) 1.5s backwards}
-.hu .hu-2{animation-delay:0s,1.64s}
-.hu .hu-3{animation-delay:0s,1.78s}
-}
-.hu.quieta :is(path,rect){animation:none}
-@keyframes hu-linea{0%{stroke-dashoffset:var(--l)}82%{stroke-dashoffset:0;animation-timing-function:step-end}100%{stroke-dashoffset:22}}
-@keyframes hu-oculto{0%,100%{opacity:0}}
-@keyframes hu-suelta{0%{transform:translate(var(--x),var(--y));fill:currentColor}45%{fill:var(--mapa,#0a9a58)}}
+  .hu path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 22;
+    stroke-dashoffset: 22;
+  }
+  .hu rect {
+    fill: var(--mapa, #0a9a58);
+  }
+  .hu-a {
+    --l: 402.16;
+    stroke-dasharray: 402.16;
+  }
+  .hu-b {
+    --l: 358.78;
+    stroke-dasharray: 358.78;
+  }
+  .hu-c {
+    --l: 221.4;
+    stroke-dasharray: 221.4;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hu path {
+      animation: hu-linea 1.5s cubic-bezier(0.45, 0, 0.25, 1) backwards;
+    }
+    .hu .hu-b {
+      animation-duration: 1.38s;
+      animation-delay: 0.12s;
+    }
+    .hu .hu-c {
+      animation-duration: 1.26s;
+      animation-delay: 0.24s;
+    }
+    .hu rect {
+      animation:
+        hu-oculto 1.5s,
+        hu-suelta 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) 1.5s backwards;
+    }
+    .hu .hu-2 {
+      animation-delay: 0s, 1.64s;
+    }
+    .hu .hu-3 {
+      animation-delay: 0s, 1.78s;
+    }
+  }
+  .hu.quieta :is(path, rect) {
+    animation: none;
+  }
+  @keyframes hu-linea {
+    0% {
+      stroke-dashoffset: var(--l);
+    }
+    82% {
+      stroke-dashoffset: 0;
+      animation-timing-function: step-end;
+    }
+    100% {
+      stroke-dashoffset: 22;
+    }
+  }
+  @keyframes hu-oculto {
+    0%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes hu-suelta {
+    0% {
+      transform: translate(var(--x), var(--y));
+      fill: currentColor;
+    }
+    45% {
+      fill: var(--mapa, #0a9a58);
+    }
+  }
 </style>

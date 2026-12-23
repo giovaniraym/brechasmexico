@@ -1,0 +1,13 @@
+# Se generan solos o son datos.
+dist
+.astro
+.wrangler
+package-lock.json
+datos
+datos-muestra
+editar
+respaldos
+# Trazos del mapa de México, de svg-maps.
+src/data/mapa.ts
+# Los textos se escriben a mano, sin que el formato los toque.
+*.md

@@ -3,22 +3,78 @@
 import { casos } from '../lib/datos';
 import { instituciones } from '../lib/instituciones';
 import { ruta } from '../lib/ruta';
+
 /** Sin `filtros`, el botón lleva a la lista completa con los filtros abiertos. */
-const { vista, filtros } = Astro.props as { vista: '/casos/' | '/instituciones/'; filtros?: { d: string; nombre: string; todos: string; opciones: [string, string][] }[] };
-const PESTANAS = [['/casos/', 'Casos', casos.length], ['/instituciones/', 'Instituciones', instituciones.length]] as const;
+const { vista, filtros } = Astro.props as {
+  vista: '/casos/' | '/instituciones/';
+  filtros?: { d: string; nombre: string; todos: string; opciones: [string, string][] }[];
+};
+
+const PESTANAS = [
+  ['/casos/', 'Casos', casos.length],
+  ['/instituciones/', 'Instituciones', instituciones.length],
+] as const;
 ---
+
 <form id="buscador" action={ruta(vista)}>
   <div class="barra-reg">
-    <nav class="vistas" aria-label="Cómo ver el registro">{PESTANAS.map(([h, t, n]) => <a href={ruta(h)} aria-current={h === vista ? 'true' : undefined}>{t} <span>{n}</span></a>)}</nav>
+    <nav class="vistas" aria-label="Cómo ver el registro">
+      {PESTANAS.map(([h, t, n]) => (
+        <a href={ruta(h)} aria-current={h === vista ? 'true' : undefined}>
+          {t} <span>{n}</span>
+        </a>
+      ))}
+    </nav>
     <div class="herramientas">
-      <div class="busca" role="search"><label for="q"><span class="oculto">Buscar</span><svg class="i" aria-hidden="true"><use href="#i-lupa" /></svg></label><input id="q" name="q" type="search" autocomplete="off" maxlength="100" enterkeyhint="search" aria-keyshortcuts="/" placeholder={vista === '/casos/' ? 'Empresa o dato…' : 'IMSS, Telcel…'} /><kbd aria-hidden="true">/</kbd></div>
-      {filtros
-        ? <button id="filtrar" type="button" aria-expanded="false" aria-controls="filtros"><svg class="i" aria-hidden="true"><use href="#i-filtros" /></svg>Filtros</button>
-        : <a id="filtrar" href={ruta(`${vista}?filtros=1`)}><svg class="i" aria-hidden="true"><use href="#i-filtros" /></svg>Filtros</a>}
+      <div class="busca" role="search">
+        <label for="q">
+          <span class="oculto">Buscar</span>
+          <svg class="i" aria-hidden="true">
+            <use href="#i-lupa" />
+          </svg>
+        </label>
+        <input
+          id="q"
+          name="q"
+          type="search"
+          autocomplete="off"
+          maxlength="100"
+          enterkeyhint="search"
+          aria-keyshortcuts="/"
+          placeholder={vista === '/casos/' ? 'Empresa o dato…' : 'IMSS, Telcel…'}
+        />
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      {filtros ? (
+        <button id="filtrar" type="button" aria-expanded="false" aria-controls="filtros">
+          <svg class="i" aria-hidden="true">
+            <use href="#i-filtros" />
+          </svg>
+          Filtros
+        </button>
+      ) : (
+        <a id="filtrar" href={ruta(`${vista}?filtros=1`)}>
+          <svg class="i" aria-hidden="true">
+            <use href="#i-filtros" />
+          </svg>
+          Filtros
+        </a>
+      )}
     </div>
   </div>
-  {filtros && <div id="filtros" hidden>
-    {filtros.map((f) => <select name={f.nombre} data-d={f.d} aria-label={f.todos}><option value="">{f.todos}</option>{f.opciones.map(([k, t]) => <option value={k}>{t}</option>)}</select>)}
-    <button id="limpiar" type="button">Limpiar filtros</button>
-  </div>}
+  {filtros && (
+    <div id="filtros" hidden>
+      {filtros.map((f) => (
+        <select name={f.nombre} data-d={f.d} aria-label={f.todos}>
+          <option value="">{f.todos}</option>
+          {f.opciones.map(([k, t]) => (
+            <option value={k}>{t}</option>
+          ))}
+        </select>
+      ))}
+      <button id="limpiar" type="button">
+        Limpiar filtros
+      </button>
+    </div>
+  )}
 </form>

@@ -2,18 +2,60 @@
 // Cada dato filtrado hace más creíble un engaño. No dice que un delito concreto venga de una filtración.
 import { ruta } from '../lib/ruta';
 ---
+
 <section class="w" id="engano">
   <h2>De la filtración al engaño</h2>
   <p class="lead">Entre más datos tuyos circulan, más fácil es que una mentira suene verdadera.</p>
   <ol class="llamada">
-    <li><small>Sin tus datos</small><p>“Señora, tenemos a su hijo.”</p></li>
-    <li><small>Con el nombre</small><p>“Señora, tenemos a <mark>Luis</mark>.”</p></li>
-    <li><small>Con el nombre, la escuela y el domicilio</small><p>“Señora, estamos aquí con <mark>Luis</mark>, afuera de <mark>su facultad de Derecho</mark>. Ya sabemos que viven en <mark>la Morelos</mark>.”</p></li>
+    <li>
+      <small>Sin tus datos</small>
+      <p>“Señora, tenemos a su hijo.”</p>
+    </li>
+    <li>
+      <small>Con el nombre</small>
+      <p>
+        “Señora, tenemos a <mark>Luis</mark>.”
+      </p>
+    </li>
+    <li>
+      <small>Con el nombre, la escuela y el domicilio</small>
+      <p>
+        “Señora, estamos aquí con <mark>Luis</mark>, afuera de <mark>su facultad de Derecho</mark>. Ya sabemos
+        que viven en <mark>la Morelos</mark>.”
+      </p>
+    </li>
   </ol>
   <p class="baja">Ejemplo inventado. Si te llaman así, cuelga y márcale tú a tu familiar.</p>
   <div class="hechos-reales">
-    <div><h3><a href={ruta('/caso/uv-extorsiones-2026/')}>Universitarios de Veracruz, 2026</a></h3><p>Los llamaban supuestos agentes que ya sabían su carrera y su dirección. A una familia le hicieron creer que tenían a su hijo y le pidieron 200 mil pesos. <a href="https://www.yucatan.com.mx/mexico/2026/09/28/extorsionan-universitarios-veracruz-filtracion-datos-alerta-yucatan-riesgo.html">Diario de Yucatán</a></p></div>
-    <div><h3>Policías auxiliares de la CDMX, 2025</h3><p>Reportaron llamadas de extorsión justo después de saberse que se vendían los datos de <a href={ruta('/caso/policia-auxiliar-2025/')}>más de 28 mil de ellos</a>. <a href="https://www.publimetro.com.mx/noticias/2025/07/29/policias-auxiliares-de-cdmx-son-victimas-de-llamadas-de-extorsion-tras-filtracion-de-sus-datos/">Publimetro México</a></p></div>
+    <div>
+      <h3>
+        <a href={ruta('/caso/uv-extorsiones-2026/')}>Universitarios de Veracruz, 2026</a>
+      </h3>
+      <p>
+        Los llamaban supuestos agentes que ya sabían su carrera y su dirección. A una familia le hicieron
+        creer que tenían a su hijo y le pidieron 200 mil pesos.{' '}
+        <a href="https://www.yucatan.com.mx/mexico/2026/09/28/extorsionan-universitarios-veracruz-filtracion-datos-alerta-yucatan-riesgo.html">
+          Diario de Yucatán
+        </a>
+      </p>
+    </div>
+    <div>
+      <h3>Policías auxiliares de la CDMX, 2025</h3>
+      <p>
+        Reportaron llamadas de extorsión justo después de saberse que se vendían los datos de{' '}
+        <a href={ruta('/caso/policia-auxiliar-2025/')}>más de 28 mil de ellos</a>.{' '}
+        <a href="https://www.publimetro.com.mx/noticias/2025/07/29/policias-auxiliares-de-cdmx-son-victimas-de-llamadas-de-extorsion-tras-filtracion-de-sus-datos/">
+          Publimetro México
+        </a>
+      </p>
+    </div>
   </div>
-  <p class="baja">En ninguno hay confirmación oficial de que las llamadas salieran de una filtración. Fraude y extorsión fueron los dos delitos más frecuentes de 2025, según el <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/envipe/ENVIPE2026_CP.pdf">INEGI</a>, que no mide cuántos empezaron así.</p>
+  <p class="baja">
+    En ninguno hay confirmación oficial de que las llamadas salieran de una filtración. Fraude y extorsión
+    fueron los dos delitos más frecuentes de 2025, según el{' '}
+    <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/envipe/ENVIPE2026_CP.pdf">
+      INEGI
+    </a>
+    , que no mide cuántos empezaron así.
+  </p>
 </section>

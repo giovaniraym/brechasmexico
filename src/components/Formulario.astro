@@ -8,59 +8,170 @@ import Huella from './Huella.astro';
 import { casos, fecha, numero } from '../lib/datos';
 import { FORMULARIOS, OTRA, TRAMPA, type Campo, type Tipo } from '../lib/formularios';
 import { ruta } from '../lib/ruta';
+
 const { tipo } = Astro.props as { tipo: Tipo };
 const f = FORMULARIOS[tipo];
 const campos = Object.entries(f.campos as Record<string, Campo>);
 const hoja = campos.length === 1 ? campos[0]! : null;
-const lista = campos.some(([, c]) => c.tipo === 'caso') ? [...casos].sort((a, b) => a.entidad.localeCompare(b.entidad, 'es')) : [];
+
+const lista = campos.some(([, c]) => c.tipo === 'caso')
+  ? [...casos].sort((a, b) => a.entidad.localeCompare(b.entidad, 'es'))
+  : [];
+
 const clave = FORMULARIOS_ABIERTOS ? TURNSTILE_PRUEBA || SITIO.turnstile : '';
 const abierto = !!clave;
 const buzon = tipo === 'reporte' ? 'reportes' : 'correcciones';
 const boton = abierto ? f.boton : 'Preparar el texto';
 ---
-<form class:list={['formulario', { hoja }]} data-tipo={tipo} data-clave={clave} data-prueba={!!TURNSTILE_PRUEBA && abierto} data-a={`${TURNSTILE_PRUEBA ? '' : SITIO.api}/api/formularios`} novalidate>
-  {!abierto && <p class="aparte"><b>El buzón todavía no está abierto.</b> Prepara el texto aquí, cópialo y mándalo a <Correo de={buzon} /></p>}
-  <noscript><p class="aparte">Este formulario necesita JavaScript.</p></noscript>
+
+<form
+  class:list={['formulario', { hoja }]}
+  data-tipo={tipo}
+  data-clave={clave}
+  data-prueba={!!TURNSTILE_PRUEBA && abierto}
+  data-a={`${TURNSTILE_PRUEBA ? '' : SITIO.api}/api/formularios`}
+  novalidate
+>
+  {!abierto && (
+    <p class="aparte">
+      <b>El buzón todavía no está abierto.</b> Prepara el texto aquí, cópialo y mándalo a{' '}
+      <Correo de={buzon} />
+    </p>
+  )}
+  <noscript>
+    <p class="aparte">Este formulario necesita JavaScript.</p>
+  </noscript>
   {hoja ? (
     <div class="papel">
       <label for="aviso">{hoja[1].t}</label>
-      <div class="timbre" aria-hidden="true"><svg class="ondas" viewBox="0 0 70 34"><path d="M0 5q8.75-6 17.5 0t17.5 0 17.5 0 17.5 0M0 13q8.75-6 17.5 0t17.5 0 17.5 0 17.5 0M0 21q8.75-6 17.5 0t17.5 0 17.5 0 17.5 0M0 29q8.75-6 17.5 0t17.5 0 17.5 0 17.5 0" /></svg><span><Huella /></span></div>
-      <textarea id="aviso" name={hoja[0]} rows="7" maxlength={hoja[1].max} required placeholder="Escribe aquí lo que pasó" aria-describedby="cuenta"></textarea>
+      <div class="timbre" aria-hidden="true">
+        <svg class="ondas" viewBox="0 0 70 34">
+          <path d="M0 5q8.75-6 17.5 0t17.5 0 17.5 0 17.5 0M0 13q8.75-6 17.5 0t17.5 0 17.5 0 17.5 0M0 21q8.75-6 17.5 0t17.5 0 17.5 0 17.5 0M0 29q8.75-6 17.5 0t17.5 0 17.5 0 17.5 0" />
+        </svg>
+        <span>
+          <Huella />
+        </span>
+      </div>
+      <textarea
+        id="aviso"
+        name={hoja[0]}
+        rows="7"
+        maxlength={hoja[1].max}
+        required
+        placeholder="Escribe aquí lo que pasó"
+        aria-describedby="cuenta"
+      ></textarea>
       <div class="humano"></div>
       <div class="cierre">
-        <p id="cuenta"><b data-cuenta>0</b> / {numero(hoja[1].max)}<span>Mínimo {hoja[1].min} letras</span></p>
-        <button class="boton">{boton}<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 10 14M20.5 3.5 14 20.5 10 14 3.5 10Z" /></svg></button>
+        <p id="cuenta">
+          <b data-cuenta>0</b> / {numero(hoja[1].max)}
+          <span>Mínimo {hoja[1].min} letras</span>
+        </p>
+        <button class="boton">
+          {boton}
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 3.5 10 14M20.5 3.5 14 20.5 10 14 3.5 10Z" />
+          </svg>
+        </button>
       </div>
     </div>
-  ) : campos.map(([k, c]) => (
+  ) : (
+    campos.map(([k, c]) => (
+      <label>
+        <span>
+          {c.t}
+          {!c.pide && !/si quieres/.test(c.t) && <small> (opcional)</small>}
+        </span>
+        {c.tipo === 'caso' ? (
+          <select name={k} required>
+            <option value="">Elige uno</option>
+            {tipo === 'correccion' && <option value={OTRA}>Otra página del sitio</option>}
+            {lista.map((x) => (
+              <option value={x.id}>
+                {x.entidad}, {fecha(x.fecha, x.prec)}
+              </option>
+            ))}
+          </select>
+        ) : c.tipo === 'elige' ? (
+          <select name={k} required={c.pide}>
+            <option value="">Elige una</option>
+            {c.opciones!.map((o) => (
+              <option>{o}</option>
+            ))}
+          </select>
+        ) : c.tipo ? (
+          <input
+            name={k}
+            type={c.tipo === 'correo' ? 'email' : 'text'}
+            maxlength={c.max}
+            required={c.pide}
+            autocomplete={c.tipo === 'correo' ? 'email' : 'off'}
+          />
+        ) : (
+          <textarea name={k} rows={c.pide ? 3 : 2} maxlength={c.max} required={c.pide}></textarea>
+        )}
+      </label>
+    ))
+  )}
+  <div class="oculto" aria-hidden="true">
     <label>
-      <span>{c.t}{!c.pide && !/si quieres/.test(c.t) && <small> (opcional)</small>}</span>
-      {c.tipo === 'caso' ? <select name={k} required><option value="">Elige uno</option>{tipo === 'correccion' && <option value={OTRA}>Otra página del sitio</option>}{lista.map((x) => <option value={x.id}>{x.entidad}, {fecha(x.fecha, x.prec)}</option>)}</select>
-        : c.tipo === 'elige' ? <select name={k} required={c.pide}><option value="">Elige una</option>{c.opciones!.map((o) => <option>{o}</option>)}</select>
-        : c.tipo ? <input name={k} type={c.tipo === 'correo' ? 'email' : 'text'} maxlength={c.max} required={c.pide} autocomplete={c.tipo === 'correo' ? 'email' : 'off'} />
-        : <textarea name={k} rows={c.pide ? 3 : 2} maxlength={c.max} required={c.pide}></textarea>}
+      Deja esto vacío
+      <input name={TRAMPA} tabindex="-1" autocomplete="off" />
     </label>
-  ))}
-  <div class="oculto" aria-hidden="true"><label>Deja esto vacío<input name={TRAMPA} tabindex="-1" autocomplete="off" /></label></div>
+  </div>
   {!hoja && <div class="humano"></div>}
   {hoja && <p class="estado" role="status"></p>}
-  {hoja
-    ? <p class="baja">Tu aviso llega a nuestro buzón de correo y la web no guarda copia. Por aquí no podemos contestarte. Ninguna vía es anónima del todo: tu dirección IP la ven Vercel y Cloudflare, pero no viene en el mensaje. Turnstile, de Cloudflare, revisa que no seas un programa. <a href={ruta('/privacidad/')}>Aviso de privacidad de {SITIO.responsable.nombre}</a></p>
-    : <p class="baja">{SITIO.responsable.nombre}, a cargo de {SITIO.nombre}, {tipo === 'respuesta' ? 'usa lo que mandes para comprobar quién responde y publicar la respuesta, con el nombre y cargo de quien firma. El correo no se publica.' : 'usa lo que mandes solo para revisar el caso y contestarte.'} <a href={ruta('/privacidad/')}>Aviso de privacidad</a></p>}
+  {hoja ? (
+    <p class="baja">
+      Tu aviso llega a nuestro buzón de correo y la web no guarda copia. Por aquí no podemos contestarte.
+      Ninguna vía es anónima del todo: tu dirección IP la ven Vercel y Cloudflare, pero no viene en el
+      mensaje. Turnstile, de Cloudflare, revisa que no seas un programa.{' '}
+      <a href={ruta('/privacidad/')}>Aviso de privacidad de {SITIO.responsable.nombre}</a>
+    </p>
+  ) : (
+    <p class="baja">
+      {SITIO.responsable.nombre}, a cargo de {SITIO.nombre},{' '}
+      {tipo === 'respuesta'
+        ? 'usa lo que mandes para comprobar quién responde y publicar la respuesta, con el nombre y cargo de quien firma. El correo no se publica.'
+        : 'usa lo que mandes solo para revisar el caso y contestarte.'}{' '}
+      <a href={ruta('/privacidad/')}>Aviso de privacidad</a>
+    </p>
+  )}
   {!hoja && <button class="boton">{boton}</button>}
   {!hoja && <p class="estado" role="status"></p>}
   <div class="copia" hidden>
-    <label><span>Tu texto</span><textarea id={`copia-${tipo}`} rows="8" readonly></textarea></label>
-    <button class="boton" type="button" data-copiar={`#copia-${tipo}`}>Copiar el mensaje</button>
-    <button class="boton claro" type="button" data-texto={SITIO.correos[buzon]}>Copiar la dirección</button>
-    <p class="baja">Pégalo en un correo nuevo y mándalo a <span class="dir"><Fragment set:html="<!--email_off-->" />{SITIO.correos[buzon]}<Fragment set:html="<!--/email_off-->" /></span>. Así sí veremos tu dirección de correo.</p>
+    <label>
+      <span>Tu texto</span>
+      <textarea id={`copia-${tipo}`} rows="8" readonly></textarea>
+    </label>
+    <button class="boton" type="button" data-copiar={`#copia-${tipo}`}>
+      Copiar el mensaje
+    </button>
+    <button class="boton claro" type="button" data-texto={SITIO.correos[buzon]}>
+      Copiar la dirección
+    </button>
+    <p class="baja">
+      Pégalo en un correo nuevo y mándalo a{' '}
+      <span class="dir">
+        <Fragment set:html="<!--email_off-->" />
+        {SITIO.correos[buzon]}
+        <Fragment set:html="<!--/email_off-->" />
+      </span>
+      . Así sí veremos tu dirección de correo.
+    </p>
   </div>
 </form>
 <div class="enviado" role="status" tabindex="-1"></div>
 <template id="ya-enviado">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
   <h2>{f.enviado}</h2>
   <p>{f.listo}</p>
-  <button class="boton claro" type="button">{f.otro}</button>
+  <button class="boton claro" type="button">
+    {f.otro}
+  </button>
 </template>
-<script>import '../scripts/formularios';</script>
+<script>
+  import '../scripts/formularios';
+</script>

@@ -3,6 +3,7 @@ import type { APIContext } from 'astro';
 import { SITIO } from '../config';
 import { casos, ESTADO, fecha, grupo } from '../lib/datos';
 import { ruta } from '../lib/ruta';
+
 export const GET = (ctx: APIContext) =>
   rss({
     title: SITIO.nombre,

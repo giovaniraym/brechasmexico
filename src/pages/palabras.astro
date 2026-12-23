@@ -4,9 +4,24 @@ import { PALABRAS } from '../data/palabras';
 import Pagina from '../layouts/Pagina.astro';
 import { conEnlaces } from '../lib/datos';
 ---
+
 <Pagina lectura titulo="Qué quiere decir cada palabra">
   <div class="w texto">
-    {PALABRAS.map((p) => <section id={p.id}><h2>{p.t}</h2><p set:html={conEnlaces(p.p).replace('[las autoridades de arriba](#autoridades)', '<a href="#autoridades">las autoridades que la ley señala</a>')} /></section>)}
+    {PALABRAS.map((p) => (
+      <section id={p.id}>
+        <h2>{p.t}</h2>
+        <p
+          set:html={conEnlaces(p.p).replace(
+            '[las autoridades de arriba](#autoridades)',
+            '<a href="#autoridades">las autoridades que la ley señala</a>',
+          )}
+        />
+      </section>
+    ))}
   </div>
-  <section class="w" id="autoridades"><h2>¿Quién es la autoridad?</h2><p class="baja">Depende de quién tenía tus datos.</p><Autoridades /></section>
+  <section class="w" id="autoridades">
+    <h2>¿Quién es la autoridad?</h2>
+    <p class="baja">Depende de quién tenía tus datos.</p>
+    <Autoridades />
+  </section>
 </Pagina>

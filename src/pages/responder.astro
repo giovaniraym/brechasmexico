@@ -4,26 +4,67 @@ import Formulario from '../components/Formulario.astro';
 import Pagina from '../layouts/Pagina.astro';
 import { FRASES } from '../data/frases';
 import { ruta } from '../lib/ruta';
+
 const EXIGE = FRASES.filter((f) => f.sello !== 'Nuestro compromiso');
 ---
-<Pagina lectura titulo="Responder como entidad" h1="Este espacio es de tu empresa o institución" bajada="Cuéntales a tus usuarios qué pasó y qué deben hacer. Es gratis y tu respuesta se publica completa dentro del caso.">
+
+<Pagina
+  lectura
+  titulo="Responder como entidad"
+  h1="Este espacio es de tu empresa o institución"
+  bajada="Cuéntales a tus usuarios qué pasó y qué deben hacer. Es gratis y tu respuesta se publica completa dentro del caso."
+>
   <div class="w dos">
     <Formulario tipo="respuesta" />
     <div>
       <h2>Lo que pide el manifiesto</h2>
-      <ul class="pide">{EXIGE.map((f) => <li><b>{f.t}</b><span><i class={f.sello === 'Ya es ley' ? 'ley' : undefined}>{f.sello}</i>{f.para && <small>{f.para}</small>}</span></li>)}</ul>
-      <p><a href={ruta('/manifiesto/')}>Ver los artículos y en cuántos casos se cumple</a></p>
+      <ul class="pide">
+        {EXIGE.map((f) => (
+          <li>
+            <b>{f.t}</b>
+            <span>
+              <i class={f.sello === 'Ya es ley' ? 'ley' : undefined}>{f.sello}</i>
+              {f.para && <small>{f.para}</small>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a href={ruta('/manifiesto/')}>Ver los artículos y en cuántos casos se cumple</a>
+      </p>
       <h2>Si dices que no ocurrió</h2>
-      <p>Cuenta qué revisaste y de qué fechas, si la muestra coincide con tus datos, si descartaste a proveedores y cuentas robadas, y quién lo comprobó.</p>
+      <p>
+        Cuenta qué revisaste y de qué fechas, si la muestra coincide con tus datos, si descartaste a
+        proveedores y cuentas robadas, y quién lo comprobó.
+      </p>
       <h2>Cómo comprobamos que eres tú</h2>
       <ol class="pasos">
-        <li><div><b>Publica la respuesta en tu sitio oficial</b>Pon el enlace en el formulario. Es la vía más rápida.</div></li>
-        <li><div><b>O usa un correo de tu dominio oficial</b>Contestaremos a un contacto que aparezca en tu sitio para confirmarlo.</div></li>
+        <li>
+          <div>
+            <b>Publica la respuesta en tu sitio oficial</b>Pon el enlace en el formulario. Es la vía más
+            rápida.
+          </div>
+        </li>
+        <li>
+          <div>
+            <b>O usa un correo de tu dominio oficial</b>Contestaremos a un contacto que aparezca en tu sitio
+            para confirmarlo.
+          </div>
+        </li>
       </ol>
-      <p>Si tienes dudas antes de responder, escribe a <Correo de="correcciones" /></p>
+      <p>
+        Si tienes dudas antes de responder, escribe a <Correo de="correcciones" />
+      </p>
       <h2>Qué puedes esperar</h2>
-      <p>No editamos tu respuesta ni cobramos por publicarla. Solo quitamos datos personales de terceros. Aparece como versión de la entidad, junto a las fuentes del caso.</p>
-      <p>Si lo confirmas, el caso pasa a “Confirmado”. Si lo niegas, a “En disputa”. Si lo niegas con pruebas que se puedan consultar, a “Desmentido con pruebas”, y lo decimos en el título. Responder no borra el caso.</p>
+      <p>
+        No editamos tu respuesta ni cobramos por publicarla. Solo quitamos datos personales de terceros.
+        Aparece como versión de la entidad, junto a las fuentes del caso.
+      </p>
+      <p>
+        Si lo confirmas, el caso pasa a “Confirmado”. Si lo niegas, a “En disputa”. Si lo niegas con pruebas
+        que se puedan consultar, a “Desmentido con pruebas”, y lo decimos en el título. Responder no borra el
+        caso.
+      </p>
       <p>No mandes contraseñas, muestras de los datos ni detalles que permitan otro ataque.</p>
     </div>
   </div>

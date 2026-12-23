@@ -21,10 +21,12 @@ function anima(destino: EventTarget | null) {
 document.addEventListener('pointerover', (ev) => {
   if (ev.pointerType !== 'mouse') return;
   // Moverse dentro del mismo enlace no cuenta como entrar otra vez.
-  const de = ev.relatedTarget instanceof Element ? ev.relatedTarget.closest('.hu, header .accion, .marca') : null;
+  const de =
+    ev.relatedTarget instanceof Element ? ev.relatedTarget.closest('.hu, header .accion, .marca') : null;
   if (de && de.contains(ev.target as Node)) return;
   anima(ev.target);
 });
+
 document.addEventListener('focusin', (ev) => {
   if ((ev.target as Element).matches(':focus-visible')) anima(ev.target);
 });

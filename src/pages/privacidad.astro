@@ -5,18 +5,35 @@ import Pagina from '../layouts/Pagina.astro';
 import { SITIO } from '../config';
 import { enlaceLey } from '../data/leyes';
 import { fecha } from '../lib/datos';
+
 const { nombre } = SITIO.responsable;
 const CAMBIO = '2026-12-23';
 ---
-<Pagina lectura titulo="Aviso de privacidad" h1="Qué hacemos con lo que nos mandas" bajada="Usamos lo que escribes para revisar un caso y contestarte. No lo vendemos ni lo usamos para publicidad.">
+
+<Pagina
+  lectura
+  titulo="Aviso de privacidad"
+  h1="Qué hacemos con lo que nos mandas"
+  bajada="Usamos lo que escribes para revisar un caso y contestarte. No lo vendemos ni lo usamos para publicidad."
+>
   <div class="w contribuir privacidad">
     <h2>Quién responde por tus datos</h2>
-    <p>{nombre}, a cargo de {SITIO.nombre}{DOMICILIO && `, con domicilio en ${DOMICILIO}`}. Para cualquier duda sobre tus datos, escribe a <Correo de="privacidad" />.</p>
+    <p>
+      {nombre}, a cargo de {SITIO.nombre}
+      {DOMICILIO && `, con domicilio en ${DOMICILIO}`}. Para cualquier duda sobre tus datos, escribe a{' '}
+      <Correo de="privacidad" />.
+    </p>
 
     <h2>Qué recibimos</h2>
     <ul class="fuentes">
-      <li><b>Si usas un formulario,</b> lo que escribes en él. Para reportar no pedimos tu nombre ni tu correo. Para corregir, tu correo es opcional. Si respondes por una entidad, también pedimos el nombre y cargo de quien firma y un correo oficial.</li>
-      <li><b>Si nos escribes por correo,</b> tu dirección, tu mensaje y lo que adjuntes.</li>
+      <li>
+        <b>Si usas un formulario,</b> lo que escribes en él. Para reportar no pedimos tu nombre ni tu correo.
+        Para corregir, tu correo es opcional. Si respondes por una entidad, también pedimos el nombre y cargo
+        de quien firma y un correo oficial.
+      </li>
+      <li>
+        <b>Si nos escribes por correo,</b> tu dirección, tu mensaje y lo que adjuntes.
+      </li>
     </ul>
     <p>No pedimos datos sensibles, como los de salud. No los mandes, ni tuyos ni de otras personas.</p>
 
@@ -25,30 +42,71 @@ const CAMBIO = '2026-12-23';
       <li>Para buscar fuentes de un caso, corregirlo o comprobar quién manda la respuesta de una entidad.</li>
       <li>Para contestarte, si nos dejas un correo.</li>
     </ul>
-    <p>No publicamos tu reporte ni decimos quién nos avisó. La respuesta de una entidad sí se publica completa, con el nombre y cargo de quien la firma. Su correo no.</p>
+    <p>
+      No publicamos tu reporte ni decimos quién nos avisó. La respuesta de una entidad sí se publica completa,
+      con el nombre y cargo de quien la firma. Su correo no.
+    </p>
 
     <h2>Por dónde pasa</h2>
     <ul class="fuentes">
-      <li>El sitio no guarda copia de los formularios. Los manda a nuestro buzón y ahí se quedan mientras sirven para revisar el caso.</li>
-      <li>Vercel aloja la web y cuenta las visitas. Al recibir la tuya ve datos técnicos, como tu dirección IP, con <a href="https://vercel.com/legal/privacy-policy">sus propias reglas</a>. No ve lo que escribes en los formularios.</li>
-      <li>Todo el tráfico de la web pasa por Cloudflare, así que ve tu dirección IP y las páginas que abres. También recibe los formularios, revisa con <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile</a> que no seas un programa y nos entrega los correos. Tiene <a href="https://www.cloudflare.com/privacypolicy/">sus propias reglas</a>.</li>
+      <li>
+        El sitio no guarda copia de los formularios. Los manda a nuestro buzón y ahí se quedan mientras sirven
+        para revisar el caso.
+      </li>
+      <li>
+        Vercel aloja la web y cuenta las visitas. Al recibir la tuya ve datos técnicos, como tu dirección IP,
+        con <a href="https://vercel.com/legal/privacy-policy">sus propias reglas</a>. No ve lo que escribes en
+        los formularios.
+      </li>
+      <li>
+        Todo el tráfico de la web pasa por Cloudflare, así que ve tu dirección IP y las páginas que abres.
+        También recibe los formularios, revisa con{' '}
+        <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile</a> que no seas un programa y
+        nos entrega los correos. Tiene{' '}
+        <a href="https://www.cloudflare.com/privacypolicy/">sus propias reglas</a>.
+      </li>
       <li>El buzón es de un proveedor de correo, que también guarda los mensajes.</li>
-      <li>Si conectas tu IA, usamos tu dirección IP para limitar cuántas consultas haces por minuto. No la guardamos, ni tampoco lo que preguntas.</li>
+      <li>
+        Si conectas tu IA, usamos tu dirección IP para limitar cuántas consultas haces por minuto. No la
+        guardamos, ni tampoco lo que preguntas.
+      </li>
     </ul>
 
     <h2 id="visitas">Cómo contamos las visitas</h2>
-    <p>Usamos <a href="https://vercel.com/docs/analytics/privacy-policy">Web Analytics, de Vercel</a>, para saber cuánta gente entra y qué páginas lee. No usa cookies. Nosotros vemos totales, no quién eres.</p>
+    <p>
+      Usamos <a href="https://vercel.com/docs/analytics/privacy-policy">Web Analytics, de Vercel</a>, para
+      saber cuánta gente entra y qué páginas lee. No usa cookies. Nosotros vemos totales, no quién eres.
+    </p>
     <ul class="fuentes">
-      <li><b>Qué guarda de cada visita:</b> la página, la fecha y la hora, el sitio desde el que llegaste, tu país, estado y ciudad aproximados, y tu tipo de aparato, sistema y navegador.</li>
-      <li><b>Cómo evita contarte dos veces:</b> crea un código con los datos técnicos de tu visita y lo descarta a las 24 horas.</li>
-      <li><b>Qué no le mandamos:</b> lo que buscas, lo que marcas en “¿Quién tiene tus datos?” ni lo que escribes en un formulario.</li>
+      <li>
+        <b>Qué guarda de cada visita:</b> la página, la fecha y la hora, el sitio desde el que llegaste, tu
+        país, estado y ciudad aproximados, y tu tipo de aparato, sistema y navegador.
+      </li>
+      <li>
+        <b>Cómo evita contarte dos veces:</b> crea un código con los datos técnicos de tu visita y lo descarta
+        a las 24 horas.
+      </li>
+      <li>
+        <b>Qué no le mandamos:</b> lo que buscas, lo que marcas en “¿Quién tiene tus datos?” ni lo que
+        escribes en un formulario.
+      </li>
     </ul>
-    <p><b>La página para reportar un caso no se cuenta.</b> Si de ahí pasas a otra página, tampoco le decimos que vienes de Reportar.</p>
+    <p>
+      <b>La página para reportar un caso no se cuenta.</b> Si de ahí pasas a otra página, tampoco le decimos
+      que vienes de Reportar.
+    </p>
     <p>No usamos anuncios. Tu navegador recuerda si elegiste el modo claro u oscuro, y eso no nos llega.</p>
 
     <h2>Qué puedes pedir</h2>
-    <p>Puedes pedirnos ver, corregir o borrar tus datos, u oponerte a que los usemos. Escribe a <Correo de="privacidad" /> y dinos qué quieres y sobre qué mensaje. Podemos pedirte algo que muestre que eres tú, como escribir desde el mismo correo.</p>
-    <p>La ley nos da <a href={enlaceLey('federal', 31)}>hasta 20 días hábiles para contestarte</a> y 15 más para cumplirlo.</p>
+    <p>
+      Puedes pedirnos ver, corregir o borrar tus datos, u oponerte a que los usemos. Escribe a{' '}
+      <Correo de="privacidad" /> y dinos qué quieres y sobre qué mensaje. Podemos pedirte algo que muestre que
+      eres tú, como escribir desde el mismo correo.
+    </p>
+    <p>
+      La ley nos da <a href={enlaceLey('federal', 31)}>hasta 20 días hábiles para contestarte</a> y 15 más
+      para cumplirlo.
+    </p>
     <p>Si no quieres que tengamos tu nombre ni tu correo, no los escribas en el formulario.</p>
 
     <h2>Si esto cambia</h2>

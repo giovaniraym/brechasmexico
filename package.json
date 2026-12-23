@@ -18,6 +18,9 @@
     "preview": "astro preview",
     "leyes": "node scripts/leyes.mjs",
     "test": "node --test pruebas/*.test.ts",
+    "formato": "prettier --write .",
+    "lint": "eslint .",
+    "revisar": "prettier --check . && eslint . && npm test && npm run build",
     "probar": "astro build && wrangler dev --assets dist",
     "publicar": "node scripts/publicar.mjs",
     "bd": "node scripts/bd.mjs",
@@ -36,8 +39,15 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
     "@types/fontkit": "^2.0.9",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
     "wrangler": "^4.177.0"
   },
   "engines": {

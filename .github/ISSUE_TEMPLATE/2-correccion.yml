@@ -1,11 +1,11 @@
 name: Un dato está mal
 description: Un error en un caso, o una fuente que le falta.
-title: "Corrección: "
+title: 'Corrección: '
 labels: [corrección]
 body:
   - type: markdown
     attributes:
-      value: "**No pegues datos filtrados,** ni muestras, ni capturas con nombres, ni enlaces a donde se descargan. Este issue es público."
+      value: '**No pegues datos filtrados,** ni muestras, ni capturas con nombres, ni enlaces a donde se descargan. Este issue es público.'
   - type: input
     id: caso
     attributes:

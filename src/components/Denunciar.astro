@@ -3,19 +3,39 @@ import Correo from './Correo.astro';
 import { DENUNCIA } from '../data/textos';
 import { enlaceLey } from '../data/leyes';
 ---
+
 <section id="denunciar" class="w">
-    <h2>Cómo denunciar</h2>
-    <div class="dos">
-      <div>
-        <h3>Contra una empresa</h3>
-        <p>Secretaría Anticorrupción y Buen Gobierno, área del sector privado:<br /><Correo dir="updp.privado@buengobierno.gob.mx" /></p>
-        <p>Puede denunciar cualquier persona (<a href={enlaceLey('reglamento', 129)}>Reglamento, artículo 129</a>). Pon tu nombre, los hechos, las pruebas que tengas y los datos de la empresa (<a href={enlaceLey('reglamento', 131)}>artículo 131</a>). Esos artículos no fijan un plazo: hazlo cuanto antes.</p>
-      </div>
-      <div>
-        <h3>Contra una institución pública federal</h3>
-        <p>Secretaría Anticorrupción y Buen Gobierno, área del sector público:<br /><Correo dir="updp.publico@buengobierno.gob.mx" /></p>
-        <p>Puede denunciar cualquier persona. Tienes un año, contado desde el día siguiente a los hechos (<a href={enlaceLey('general', 116)}>ley general, artículo 116</a>).</p>
-      </div>
+  <h2>Cómo denunciar</h2>
+  <div class="dos">
+    <div>
+      <h3>Contra una empresa</h3>
+      <p>
+        Secretaría Anticorrupción y Buen Gobierno, área del sector privado:
+        <br />
+        <Correo dir="updp.privado@buengobierno.gob.mx" />
+      </p>
+      <p>
+        Puede denunciar cualquier persona (<a href={enlaceLey('reglamento', 129)}>Reglamento, artículo 129</a>
+        ). Pon tu nombre, los hechos, las pruebas que tengas y los datos de la empresa (
+        <a href={enlaceLey('reglamento', 131)}>artículo 131</a>). Esos artículos no fijan un plazo: hazlo
+        cuanto antes.
+      </p>
     </div>
-    <p class="baja">Las direcciones las publicó <a href={DENUNCIA}>Economicón</a> en marzo de 2026. Confirma por correo si aceptan la denuncia por esa vía y qué formato piden. Esto es información general, no asesoría legal.</p>
+    <div>
+      <h3>Contra una institución pública federal</h3>
+      <p>
+        Secretaría Anticorrupción y Buen Gobierno, área del sector público:
+        <br />
+        <Correo dir="updp.publico@buengobierno.gob.mx" />
+      </p>
+      <p>
+        Puede denunciar cualquier persona. Tienes un año, contado desde el día siguiente a los hechos (
+        <a href={enlaceLey('general', 116)}>ley general, artículo 116</a>).
+      </p>
+    </div>
+  </div>
+  <p class="baja">
+    Las direcciones las publicó <a href={DENUNCIA}>Economicón</a> en marzo de 2026. Confirma por correo si
+    aceptan la denuncia por esa vía y qué formato piden. Esto es información general, no asesoría legal.
+  </p>
 </section>

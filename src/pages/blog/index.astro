@@ -5,26 +5,84 @@ import Tarjetas from '../../components/Tarjetas.astro';
 import Base from '../../layouts/Base.astro';
 import { entradas, foto, GRUPOS_BLOG, minutos, type Entrada } from '../../lib/blog';
 import { ruta } from '../../lib/ruta';
+
 const l = await entradas();
 const [primera, ...resto] = l;
 const grupos = Object.keys(GRUPOS_BLOG) as Entrada['data']['grupo'][];
 ---
-<Base blog titulo="Blog: qué hacen con tus datos" descripcion="Un dato filtrado sirve para que una mentira suene verdadera. Aquí está cómo pasa y cómo cuidarte.">
-  <div class="b titular-blog"><h1>¿Qué hacen con tus datos?</h1><p>Un dato filtrado sirve para que una mentira suene verdadera. Aquí está cómo pasa y cómo cuidarte.</p></div>
-  {primera && <a class="b primera" href={ruta(`/blog/${primera.id}/`)}>
-    <span class="foto"><Image src={foto(primera)} alt="" width={1200} height={800} fit="cover" widths={[640, 1200, 1600]} sizes="(max-width:900px) 100vw, 700px" loading="eager" fetchpriority="high" /></span>
-    <div><p>Empieza por aquí</p><h2>{primera.data.titulo}</h2><p class="lead">{primera.data.descripcion}</p><p class="min">{minutos(primera)} min de lectura</p></div>
-  </a>}
+
+<Base
+  blog
+  titulo="Blog: qué hacen con tus datos"
+  descripcion="Un dato filtrado sirve para que una mentira suene verdadera. Aquí está cómo pasa y cómo cuidarte."
+>
+  <div class="b titular-blog">
+    <h1>¿Qué hacen con tus datos?</h1>
+    <p>Un dato filtrado sirve para que una mentira suene verdadera. Aquí está cómo pasa y cómo cuidarte.</p>
+  </div>
+  {primera && (
+    <a class="b primera" href={ruta(`/blog/${primera.id}/`)}>
+      <span class="foto">
+        <Image
+          src={foto(primera)}
+          alt=""
+          width={1200}
+          height={800}
+          fit="cover"
+          widths={[640, 1200, 1600]}
+          sizes="(max-width:900px) 100vw, 700px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </span>
+      <div>
+        <p>Empieza por aquí</p>
+        <h2>{primera.data.titulo}</h2>
+        <p class="lead">{primera.data.descripcion}</p>
+        <p class="min">{minutos(primera)} min de lectura</p>
+      </div>
+    </a>
+  )}
   <section class="b" id="textos" aria-label="Todos los textos">
     <div class="elige">
-      <div role="group" aria-label="Tema"><button type="button" aria-pressed="true" data-g="">Todos</button>{grupos.map((g) => <button type="button" aria-pressed="false" data-g={g}>{GRUPOS_BLOG[g]}</button>)}</div>
-      <label><svg class="i" aria-hidden="true"><use href="#i-lupa" /></svg><input type="search" id="busca-blog" placeholder="CURP, INE, WhatsApp…" aria-label="Buscar en el blog" autocomplete="off" /></label>
+      <div role="group" aria-label="Tema">
+        <button type="button" aria-pressed="true" data-g="">
+          Todos
+        </button>
+        {grupos.map((g) => (
+          <button type="button" aria-pressed="false" data-g={g}>
+            {GRUPOS_BLOG[g]}
+          </button>
+        ))}
+      </div>
+      <label>
+        <svg class="i" aria-hidden="true">
+          <use href="#i-lupa" />
+        </svg>
+        <input
+          type="search"
+          id="busca-blog"
+          placeholder="CURP, INE, WhatsApp…"
+          aria-label="Buscar en el blog"
+          autocomplete="off"
+        />
+      </label>
       <input type="hidden" name="grupo" />
     </div>
     <Tarjetas lista={resto} />
-    <p class="nada" role="status" hidden>No hay un texto sobre eso.</p>
-    <button class="boton claro" id="mas-blog" type="button" hidden>Ver los {resto.length}</button>
+    <p class="nada" role="status" hidden>
+      No hay un texto sobre eso.
+    </p>
+    <button class="boton claro" id="mas-blog" type="button" hidden>
+      Ver los {resto.length}
+    </button>
   </section>
-  <div class="franja"><div class="b"><Engano /></div></div>
+  <div class="franja">
+    <div class="b">
+      <Engano />
+    </div>
+  </div>
 </Base>
-<script>import '../../scripts/blog';</script>
+<script>
+  import '../../scripts/blog';
+</script>

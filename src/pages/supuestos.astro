@@ -5,14 +5,35 @@ import { fecha, medio, supuestos } from '../lib/datos';
 import { ruta } from '../lib/ruta';
 import { llano } from '../lib/vistas';
 ---
-<Pagina titulo="Supuestos sin confirmar" regresa={["/casos/", "Todos los casos"]} indexar={false} bajada="Anuncios donde solo consta lo que dice el atacante. No son casos y no suman en ninguna cifra.">
+
+<Pagina
+  titulo="Supuestos sin confirmar"
+  regresa={['/casos/', 'Todos los casos']}
+  indexar={false}
+  bajada="Anuncios donde solo consta lo que dice el atacante. No son casos y no suman en ninguna cifra."
+>
   <div class="w todos">
     <div id="lista-supuestos">
-      <p class="aparte">Quien los publica suele querer cobrar o vender, y puede mentir. Aparecer aquí no quiere decir que haya pasado. ¿Es tu empresa o institución? <a href={ruta('/correccion/?caso=otra-pagina')}>Escríbenos</a> y lo revisamos.</p>
-      <ul class="supuestos">{supuestos.map((s) => (
-        <li data-t={llano(`${s.entidad} ${s.grupo ?? ''} ${s.dice ?? ''}`)}><b>{s.entidad}</b><span>{fecha(s.fecha, 'dia', true)}. {s.grupo ? `El grupo ${s.grupo}` : 'Un vendedor sin identificar'} afirma tener sus datos{s.dice && `: “${s.dice}”`}. Es lo que dice quien lo publicó. <a href={s.fuente}>{medio(s.fuente)}</a></span></li>
-      ))}</ul>
+      <p class="aparte">
+        Quien los publica suele querer cobrar o vender, y puede mentir. Aparecer aquí no quiere decir que haya
+        pasado. ¿Es tu empresa o institución? <a href={ruta('/correccion/?caso=otra-pagina')}>Escríbenos</a> y
+        lo revisamos.
+      </p>
+      <ul class="supuestos">
+        {supuestos.map((s) => (
+          <li data-t={llano(`${s.entidad} ${s.grupo ?? ''} ${s.dice ?? ''}`)}>
+            <b>{s.entidad}</b>
+            <span>
+              {fecha(s.fecha, 'dia', true)}. {s.grupo ? `El grupo ${s.grupo}` : 'Un vendedor sin identificar'}{' '}
+              afirma tener sus datos{s.dice && `: “${s.dice}”`}. Es lo que dice quien lo publicó.{' '}
+              <a href={s.fuente}>{medio(s.fuente)}</a>
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
-    <p class="acciones"><a href={ruta('/casos/')}>Ver los casos con fuentes</a></p>
+    <p class="acciones">
+      <a href={ruta('/casos/')}>Ver los casos con fuentes</a>
+    </p>
   </div>
 </Pagina>

@@ -1,11 +1,23 @@
 ---
 // Lo que se sabe de un caso, de un vistazo: cuántos, qué datos, qué respondió la entidad y qué ha pasado desde entonces.
-import { casos, CONFIRMACION, CONTEO, conEnlaces, datosDe, medio, sinLocalizar, slug, tiposDeDato, type Caso } from '../lib/datos';
+import {
+  casos,
+  CONFIRMACION,
+  CONTEO,
+  conEnlaces,
+  datosDe,
+  medio,
+  sinLocalizar,
+  slug,
+  tiposDeDato,
+  type Caso,
+} from '../lib/datos';
 import { cifra, pasos } from '../lib/ficha';
 import { explica } from '../lib/marcador';
 import { delicado, iconoDato, TRAZOS_DATO } from '../lib/piezas';
 import { ruta } from '../lib/ruta';
 import { pal, riesgo } from '../lib/vistas';
+
 const { c } = Astro.props as { c: Caso };
 // Los más delicados van primero.
 const datos = datosDe(c).sort((a, b) => +delicado(b) - +delicado(a));
@@ -14,35 +26,112 @@ const contiene = casos.find((x) => x.id === c.conteo.en);
 const aparte = c.conteo.estado !== 'cuenta' ? CONTEO[c.conteo.estado] : undefined;
 const sinDatos = c.conteo.estado === 'sin-datos';
 const n = sinDatos ? null : cifra(c.alcance);
-const sinCifra = /^(Alcance (desconocido|no informado)|Sin cifra verificada|Número de personas no informado|Sin datos personales acreditados|Datos personales no informados)$/.test(c.alcance);
+
+const sinCifra =
+  /^(Alcance (desconocido|no informado)|Sin cifra verificada|Número de personas no informado|Sin datos personales acreditados|Datos personales no informados)$/.test(
+    c.alcance,
+  );
+
 const segunOtro = (c.estado === 'presunta' || c.estado === 'disputada') && n;
 const callo = sinLocalizar(c).respuesta;
 const linea = pasos(c);
 ---
+
 <div class="foco">
   <div class="cuantos">
-    {n ? <p class="cifra">{n.antes && <small>{n.antes}</small>}<strong>{n.n}</strong>{n.que && <span>{n.que}</span>}</p>
-      : <p class="sin-cifra">{sinDatos ? CONTEO['sin-datos'].nombre : sinCifra ? 'No se sabe a cuántas personas afectó' : c.alcance}</p>}
+    {n ? (
+      <p class="cifra">
+        {n.antes && <small>{n.antes}</small>}
+        <strong>{n.n}</strong>
+        {n.que && <span>{n.que}</span>}
+      </p>
+    ) : (
+      <p class="sin-cifra">
+        {sinDatos
+          ? CONTEO['sin-datos'].nombre
+          : sinCifra
+            ? 'No se sabe a cuántas personas afectó'
+            : c.alcance}
+      </p>
+    )}
     {segunOtro && <p class="ojo">Según quien lo publicó o lo denunció.</p>}
     {sinDatos && !sinCifra && <p class="ojo">{c.alcance}</p>}
-    {aparte && <p class="ojo">{!sinDatos && <b>{aparte.nombre}. </b>}{c.conteo.nota ?? aparte.que} {contiene ? <a href={ruta(`/caso/${contiene.id}/`)}>Ver ese caso</a> : sinDatos ? 'Se cuenta aparte.' : 'No entra en las cifras.'}</p>}
+    {aparte && (
+      <p class="ojo">
+        {!sinDatos && <b>{aparte.nombre}. </b>}
+        {c.conteo.nota ?? aparte.que}{' '}
+        {contiene ? (
+          <a href={ruta(`/caso/${contiene.id}/`)}>Ver ese caso</a>
+        ) : sinDatos ? (
+          'Se cuenta aparte.'
+        ) : (
+          'No entra en las cifras.'
+        )}
+      </p>
+    )}
   </div>
-  {datos.length > 0 && <div class="salio">
-    <p class="rotulo"><b>Datos que se mencionan</b><a href={ruta('/criterios/#riesgo')} set:html={riesgo(c.riesgo).replace(/>([^<]+)</, (_, t) => `>Riesgo ${t.toLowerCase()}<`)} /></p>
-    <ul>{datos.map((d) => {
-      const Caja = conPagina.has(d) ? 'a' : 'span';
-      return <li><Caja class:list={{ fuerte: delicado(d) }} href={conPagina.has(d) ? ruta(`/dato/${slug(d)}/`) : undefined}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d={TRAZOS_DATO[iconoDato(d)]} /></svg>{d}</Caja></li>;
-    })}</ul>
-    {datos.some(delicado) && <p class="clave-datos">En rojo, lo que más daño puede hacer.</p>}
-  </div>}
+  {datos.length > 0 && (
+    <div class="salio">
+      <p class="rotulo">
+        <b>Datos que se mencionan</b>
+        <a
+          href={ruta('/criterios/#riesgo')}
+          set:html={riesgo(c.riesgo).replace(/>([^<]+)</, (_, t) => `>Riesgo ${t.toLowerCase()}<`)}
+        />
+      </p>
+      <ul>
+        {datos.map((d) => {
+          const Caja = conPagina.has(d) ? 'a' : 'span';
+          return (
+            <li>
+              <Caja
+                class:list={{ fuerte: delicado(d) }}
+                href={conPagina.has(d) ? ruta(`/dato/${slug(d)}/`) : undefined}
+              >
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={TRAZOS_DATO[iconoDato(d)]} />
+                </svg>
+                {d}
+              </Caja>
+            </li>
+          );
+        })}
+      </ul>
+      {datos.some(delicado) && <p class="clave-datos">En rojo, lo que más daño puede hacer.</p>}
+    </div>
+  )}
 </div>
 <div class:list={['dijo', { callo }]}>
-  <p><b>{callo ? 'No localizamos una respuesta de la entidad' : CONFIRMACION[c.confirmacion.estado]}</b></p>
+  <p>
+    <b>{callo ? 'No localizamos una respuesta de la entidad' : CONFIRMACION[c.confirmacion.estado]}</b>
+  </p>
   {!callo && <p set:html={explica(c.respuesta)} />}
 </div>
 <section class="linea-caso">
   <h2>Qué ha pasado</h2>
-  <ol>{linea.map((p) => <li class={p.como}><b>{p.t}</b><span>{p.que}</span>{p.nota && <small set:html={explica(p.nota)} />}</li>)}</ol>
-  {c.legal && <p class="baja"><Fragment set:html={conEnlaces(c.legal.detalle)} />{c.legal.fuente && <> <a href={c.legal.fuente}>{medio(c.legal.fuente)}</a></>}</p>}
-  {linea.some((p) => p.como === 'vacio') && <p class="baja">Que <Fragment set:html={pal('no lo localicemos', 'localizamos')} /> no prueba que no haya pasado.</p>}
+  <ol>
+    {linea.map((p) => (
+      <li class={p.como}>
+        <b>{p.t}</b>
+        <span>{p.que}</span>
+        {p.nota && <small set:html={explica(p.nota)} />}
+      </li>
+    ))}
+  </ol>
+  {c.legal && (
+    <p class="baja">
+      <Fragment set:html={conEnlaces(c.legal.detalle)} />
+      {c.legal.fuente && (
+        <>
+          {' '}
+          <a href={c.legal.fuente}>{medio(c.legal.fuente)}</a>
+        </>
+      )}
+    </p>
+  )}
+  {linea.some((p) => p.como === 'vacio') && (
+    <p class="baja">
+      Que <Fragment set:html={pal('no lo localicemos', 'localizamos')} /> no prueba que no haya pasado.
+    </p>
+  )}
 </section>

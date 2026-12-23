@@ -2,6 +2,7 @@
 // `paginas` es la página del PDF donde empieza cada artículo. Si cambia el PDF, corre `node scripts/leyes.mjs`.
 // Cotejado con los textos vigentes el 21 de diciembre de 2026.
 const D = 'https://www.diputados.gob.mx/LeyesBiblio';
+
 export const LEYES = {
   general: {
     corto: 'Ley general',
@@ -9,7 +10,24 @@ export const LEYES = {
     quien: 'Gobierno, partidos y otras instituciones públicas.',
     texto: 'Última reforma, 14 de noviembre de 2025. Cámara de Diputados.',
     url: `${D}/pdf/LGPDPPSO.pdf`,
-    paginas: { 3: 2, 17: 6, 27: 8, 53: 13, 122: 30, 31: 9, 32: 9, 33: 10, 34: 10, 35: 10, 116: 28, 118: 29, 132: 31, 133: 32, 134: 32, 135: 32 },
+    paginas: {
+      3: 2,
+      17: 6,
+      27: 8,
+      53: 13,
+      122: 30,
+      31: 9,
+      32: 9,
+      33: 10,
+      34: 10,
+      35: 10,
+      116: 28,
+      118: 29,
+      132: 31,
+      133: 32,
+      134: 32,
+      135: 32,
+    },
   },
   federal: {
     corto: 'Ley federal',
@@ -17,7 +35,21 @@ export const LEYES = {
     quien: 'Empresas y otros particulares.',
     texto: 'Última reforma, 14 de noviembre de 2025. Cámara de Diputados.',
     url: `${D}/pdf/LFPDPPP.pdf`,
-    paginas: { 1: 1, 2: 2, 10: 5, 18: 6, 19: 6, 31: 8, 52: 14, 53: 14, 54: 14, 55: 15, 57: 15, 58: 15, 59: 16 },
+    paginas: {
+      1: 1,
+      2: 2,
+      10: 5,
+      18: 6,
+      19: 6,
+      31: 8,
+      52: 14,
+      53: 14,
+      54: 14,
+      55: 15,
+      57: 15,
+      58: 15,
+      59: 16,
+    },
   },
   reglamento: {
     corto: 'Reglamento',
@@ -30,7 +62,8 @@ export const LEYES = {
   lineamientos: {
     corto: 'Lineamientos',
     nombre: 'Lineamientos Generales de Protección de Datos Personales para el Sector Público',
-    quien: 'Gobierno federal y partidos. Los emitió el INAI, que ya no existe. No localizamos una norma que los derogue, pero tampoco pruebas de que la autoridad los aplique.',
+    quien:
+      'Gobierno federal y partidos. Los emitió el INAI, que ya no existe. No localizamos una norma que los derogue, pero tampoco pruebas de que la autoridad los aplique.',
     texto: 'Última reforma, 14 de junio de 2024. Copia de la Auditoría Superior de la Federación.',
     url: 'https://www.asf.gob.mx/uploads/2301_Proteccion_de_Datos/LGPDPSP_2024.pdf',
     paginas: { 3: 1, 66: 17, 67: 17, 68: 18 },
@@ -47,7 +80,8 @@ export const LEYES = {
     corto: 'Reglas para bancos',
     nombre: 'Disposiciones de carácter general aplicables a las instituciones de crédito',
     quien: 'Bancos.',
-    texto: 'Resolución de noviembre de 2018 que añadió el artículo 168 Bis 16. Diario Oficial de la Federación.',
+    texto:
+      'Resolución de noviembre de 2018 que añadió el artículo 168 Bis 16. Diario Oficial de la Federación.',
     url: 'https://sidof.segob.gob.mx/notas/docFuente/5544804',
     paginas: {},
   },
@@ -68,6 +102,7 @@ export const LEYES = {
     paginas: { '403 Bis': 105, '406 Ter': 106 },
   },
 } as const;
+
 export type Ley = keyof typeof LEYES;
 
 /** Enlace al texto oficial, en la página del artículo. */
@@ -78,7 +113,10 @@ export function enlaceLey(ley: Ley, art: string | number) {
   if (!p) throw new Error(`Falta la página del artículo ${art} (${l.corto}) en src/data/leyes.ts`);
   return `${l.url}#page=${p}`;
 }
+
 /** "[artículo 34](…)" para los textos que pasan por conEnlaces. */
-export const art = (ley: Ley, n: string | number, texto = `artículo ${n}`) => `[${texto}](${enlaceLey(ley, n)})`;
+export const art = (ley: Ley, n: string | number, texto = `artículo ${n}`) =>
+  `[${texto}](${enlaceLey(ley, n)})`;
+
 /** "[Ley general, artículo 34](…)" */
 export const cita = (ley: Ley, n: string | number) => art(ley, n, `${LEYES[ley].corto}, artículo ${n}`);

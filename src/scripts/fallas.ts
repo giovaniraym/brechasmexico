@@ -1,6 +1,7 @@
 // Al pasar por la gráfica de fallas, dice el mes y cuántas hubo.
 const n = new Intl.NumberFormat('es-MX');
 const f = new Intl.DateTimeFormat('es-MX', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 document.querySelectorAll<HTMLElement>('.fallas .plano').forEach((plano) => {
   const meses = plano.dataset.meses!.split(',').map(Number);
   const guia = Object.assign(document.createElement('div'), { className: 'guia', hidden: true });
@@ -16,5 +17,7 @@ document.querySelectorAll<HTMLElement>('.fallas .plano').forEach((plano) => {
   };
   plano.addEventListener('pointermove', mueve);
   plano.addEventListener('pointerdown', mueve);
-  plano.addEventListener('pointerleave', () => { guia.hidden = true; });
+  plano.addEventListener('pointerleave', () => {
+    guia.hidden = true;
+  });
 });

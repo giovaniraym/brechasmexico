@@ -9,7 +9,14 @@
   "workers_dev": false,
   "send_email": [{ "name": "CORREO" }],
   // El registro. El identificador no es un secreto: sin tu cuenta no abre nada. Lo pone "npm run bd crear".
-  "d1_databases": [{ "binding": "BD", "database_name": "brechas-mexico", "database_id": "PON-AQUI-EL-ID", "migrations_dir": "migraciones" }],
+  "d1_databases": [
+    {
+      "binding": "BD",
+      "database_name": "brechas-mexico",
+      "database_id": "PON-AQUI-EL-ID",
+      "migrations_dir": "migraciones"
+    }
+  ],
   // Consultas al MCP por minuto y por dirección IP. Quienes usan Claude o ChatGPT en la web comparten dirección, por eso no es más bajo.
   "ratelimits": [{ "name": "LIMITE_MCP", "namespace_id": "4107", "simple": { "limit": 100, "period": 60 } }],
   // Sin registros: quien reporta un caso puede estar en riesgo.

@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const enlace = z.string().regex(/^https?:\/\//);
+
 export const collections = {
   blog: defineCollection({
     loader: glob({ pattern: '*.md', base: './src/content/blog' }),

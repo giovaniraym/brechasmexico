@@ -12,6 +12,7 @@ export interface Institucion {
   /** Los ingresos que tienen sus casos son de otra institución. */
   sinDinero?: boolean;
 }
+
 export interface Grupos {
   instituciones: Institucion[];
   /** Un caso que nombra a varias por su nombre se le anota a cada una. */
@@ -19,9 +20,13 @@ export interface Grupos {
   /** No se sabe de quién eran los datos, o el caso habla de muchas a la vez. */
   aparte: string[];
 }
+
 /** Da la función que dice las instituciones de un caso. Vacío si no se sabe de quién eran los datos. */
 export function agrupa({ instituciones, reparto, aparte }: Grupos) {
   const sinDueno = new Set(aparte);
   const suNombre = new Map(instituciones.flatMap((i) => i.e.map((e) => [e, i.n] as const)));
-  return ({ entidad }: { entidad: string }) => (sinDueno.has(entidad) ? [] : reparto[entidad] ?? [suNombre.get(entidad) ?? entidad.replace(/ \(.*$/, '')]);
+  return ({ entidad }: { entidad: string }) =>
+    sinDueno.has(entidad)
+      ? []
+      : (reparto[entidad] ?? [suNombre.get(entidad) ?? entidad.replace(/ \(.*$/, '')]);
 }

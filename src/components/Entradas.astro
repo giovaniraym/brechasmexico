@@ -2,15 +2,32 @@
 import { Image } from 'astro:assets';
 import { foto, type Entrada } from '../lib/blog';
 import { ruta } from '../lib/ruta';
-interface Props { lista: Entrada[]; nivel?: 'h2' | 'h3'; breve?: boolean }
+
+interface Props {
+  lista: Entrada[];
+  nivel?: 'h2' | 'h3';
+  breve?: boolean;
+}
+
 const { lista, nivel: Titulo = 'h3', breve = false } = Astro.props;
 ---
+
 <ul class="entradas">
   {lista.map((e) => (
-    <li><a href={ruta(`/blog/${e.id}/`)}>
-      <Image src={foto(e)} alt="" width={640} height={427} fit="cover" widths={[240, 480, 800]} sizes="(max-width:640px) 120px, 400px" />
-      <Titulo>{e.data.titulo}</Titulo>
-      {!breve && <p>{e.data.descripcion}</p>}
-    </a></li>
+    <li>
+      <a href={ruta(`/blog/${e.id}/`)}>
+        <Image
+          src={foto(e)}
+          alt=""
+          width={640}
+          height={427}
+          fit="cover"
+          widths={[240, 480, 800]}
+          sizes="(max-width:640px) 120px, 400px"
+        />
+        <Titulo>{e.data.titulo}</Titulo>
+        {!breve && <p>{e.data.descripcion}</p>}
+      </a>
+    </li>
   ))}
 </ul>

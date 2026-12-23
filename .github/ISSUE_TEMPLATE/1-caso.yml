@@ -1,11 +1,11 @@
 name: Falta un caso
 description: Una filtración que ya es pública y no está en el registro.
-title: "Caso: "
+title: 'Caso: '
 labels: [caso]
 body:
   - type: markdown
     attributes:
-      value: "**No pegues datos filtrados,** ni muestras, ni capturas con nombres, ni enlaces a donde se descargan. Este issue es público."
+      value: '**No pegues datos filtrados,** ni muestras, ni capturas con nombres, ni enlaces a donde se descargan. Este issue es público.'
   - type: input
     id: entidad
     attributes:

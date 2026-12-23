@@ -1,0 +1,6 @@
+# En Windows, git cambia los finales de línea. Aquí siempre son los de Unix, para que el formato no falle.
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.ico binary
