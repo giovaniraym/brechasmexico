@@ -36,7 +36,7 @@ export function muro(marcados: string[]) {
     .join('');
 }
 
-const casosDe = <T extends Breve>(k: string, casos: T[]) => {
+export const casosDe = <T extends Breve>(k: string, casos: T[]) => {
   const m = MARCAS.find((x) => x[0] === k);
   return casos.filter((c) => (m ? m[1].test(c.entidad) : c.entidad === k));
 };

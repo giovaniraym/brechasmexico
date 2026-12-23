@@ -48,6 +48,15 @@ import { ruta } from '../lib/ruta';
     </div>
     <Alertas />
     <div id="saldo" set:html={saldo([], [])} />
+    <section class="preguntas" id="preguntas" hidden>
+      <h2>Pregúntales qué tienen de ti</h2>
+      <p>
+        Es tu derecho y es gratis. Te damos el correo ya escrito: complétalo, cópialo y mándalo tú. Lo que
+        escribas aquí no nos llega.
+      </p>
+      <div id="correos"></div>
+      <p class="ojo">Es información general, no asesoría legal.</p>
+    </section>
     <section class="accion-caso" id="que-hacer" hidden>
       <h2>¿Te afecta?</h2>
       <p>Empieza por el dato que tenían de ti.</p>

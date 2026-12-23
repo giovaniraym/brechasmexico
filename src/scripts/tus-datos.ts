@@ -1,6 +1,7 @@
 // “Mis empresas”. La lista se guarda en el navegador y no sale de ahí, salvo que alguien pida alertas.
-import { boton, enCorto, guiasPara, MARCAS, muro, saldo, suyos } from '../lib/quienes';
-import { llano } from '../lib/vistas';
+import { cajaDePregunta } from '../lib/pregunta';
+import { boton, casosDe, enCorto, guiasPara, MARCAS, muro, saldo, suyos } from '../lib/quienes';
+import { llano, type Breve } from '../lib/vistas';
 import { avisaDe } from './alertas';
 import { $, conCasos } from './casos';
 
@@ -25,11 +26,23 @@ function guarda() {
   }
 }
 
+/** Solo agrega y quita. Así no se pierde lo que alguien ya escribió en un correo. */
+function dibujaCorreos(l: string[], casos: Breve[]) {
+  const caja = $('correos');
+  const ya = new Map([...caja.querySelectorAll<HTMLElement>('[data-p]')].map((d) => [d.dataset.p!, d]));
+  for (const [k, d] of ya) if (!marcados.has(k)) d.remove();
+  for (const k of l) {
+    if (!ya.has(k)) caja.insertAdjacentHTML('beforeend', cajaDePregunta(k, casosDe(k, casos)));
+  }
+  $('preguntas').hidden = !caja.childElementCount;
+}
+
 const dibujaSaldo = () => {
   const l = [...marcados];
   avisaDe(l);
   conCasos((casos) => {
     $('saldo').innerHTML = saldo(l, casos);
+    dibujaCorreos(l, casos);
     $('van').textContent = l.length
       ? `${l.length} ${l.length === 1 ? 'marcado' : 'marcados'}, ${enCorto(l, casos)}`
       : 'Ninguno marcado';

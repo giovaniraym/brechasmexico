@@ -319,6 +319,41 @@ details.de-quien[open] {
   font-weight: 550;
 }
 
+.preguntas {
+  margin-top: 48px;
+}
+
+.preguntas > h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.preguntas p {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.preguntas .ojo {
+  font-size: 15px;
+}
+
+#correos {
+  margin-top: 14px;
+  border-top: 1px solid var(--linea);
+}
+
+.preguntas textarea {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.preguntas .boton {
+  margin-top: 12px;
+}
+
+.preguntas[hidden],
 .accion-caso[hidden],
 .accion-caso li[hidden] {
   display: none;
