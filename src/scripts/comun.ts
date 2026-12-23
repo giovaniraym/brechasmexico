@@ -1,10 +1,10 @@
 import './anima';
 // En todas las páginas: el modo oscuro, las palabras con explicación y los botones de copiar.
 const raiz = document.documentElement;
-const tema = document.querySelector<HTMLButtonElement>('#tema')!;
-const pinta = () => tema.setAttribute('aria-checked', String(raiz.dataset.theme === 'dark'));
+const temas = document.querySelectorAll<HTMLButtonElement>('.cambia-tema');
+const pinta = () => temas.forEach((b) => b.setAttribute('aria-checked', String(raiz.dataset.theme === 'dark')));
 pinta();
-tema.addEventListener('click', () => {
+for (const b of temas) b.addEventListener('click', () => {
   raiz.dataset.theme = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('tema', raiz.dataset.theme); } catch { /* sin almacenamiento */ }
   pinta();

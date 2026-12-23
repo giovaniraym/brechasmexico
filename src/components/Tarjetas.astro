@@ -1,0 +1,16 @@
+---
+// Las tarjetas del blog: foto, título y cuánto se tarda en leer.
+import { Image } from 'astro:assets';
+import { foto, GRUPOS_BLOG, minutos, type Entrada } from '../lib/blog';
+import { ruta } from '../lib/ruta';
+const { lista } = Astro.props as { lista: Entrada[] };
+---
+<ul class="tarjetas">
+  {lista.map((e) => (
+    <li data-grupo={e.data.grupo} data-busca={`${e.data.titulo} ${e.data.busqueda ?? ''} ${e.data.datos.join(' ')}`}><a href={ruta(`/blog/${e.id}/`)}>
+      <span class="foto"><Image src={foto(e)} alt="" width={640} height={427} fit="cover" widths={[320, 640, 960]} sizes="(max-width:640px) 100vw, 380px" /></span>
+      <h3>{e.data.titulo}</h3>
+      <p>{GRUPOS_BLOG[e.data.grupo]}<span>{minutos(e)} min</span></p>
+    </a></li>
+  ))}
+</ul>

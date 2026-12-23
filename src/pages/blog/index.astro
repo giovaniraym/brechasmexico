@@ -1,25 +1,30 @@
 ---
-// Cada grupo enseña tres textos con foto y los demás solo con su título, para no alargar la página.
+import { Image } from 'astro:assets';
 import Engano from '../../components/Engano.astro';
-import Entradas from '../../components/Entradas.astro';
-import Pagina from '../../layouts/Pagina.astro';
-import { entradas, GRUPOS_BLOG, type Entrada } from '../../lib/blog';
+import Tarjetas from '../../components/Tarjetas.astro';
+import Base from '../../layouts/Base.astro';
+import { entradas, foto, GRUPOS_BLOG, minutos, type Entrada } from '../../lib/blog';
 import { ruta } from '../../lib/ruta';
 const l = await entradas();
+const [primera, ...resto] = l;
 const grupos = Object.keys(GRUPOS_BLOG) as Entrada['data']['grupo'][];
 ---
-<Pagina titulo="Blog: qué hacen con tus datos" h1="¿Qué hacen con tus datos?" bajada="Un dato filtrado sirve para que una mentira suene verdadera. Aquí está cómo pasa y cómo cuidarte.">
-  {l.length === 0 && <div class="w"><p class="baja">Todavía no hay textos.</p></div>}
-  <div class="w"><p class="saltos">{grupos.map((g) => <a href={`#grupo-${g}`}>{GRUPOS_BLOG[g]}</a>)}</p></div>
-  <Engano />
-  {grupos.map((g) => {
-    const suyos = l.filter((e) => e.data.grupo === g);
-    return suyos.length > 0 && (
-      <section class="w" id={`grupo-${g}`}>
-        <h2>{GRUPOS_BLOG[g]}</h2>
-        <Entradas lista={suyos.slice(0, 3)} />
-        {suyos.length > 3 && <ul class="titulos">{suyos.slice(3).map((e) => <li><a href={ruta(`/blog/${e.id}/`)}>{e.data.titulo}</a></li>)}</ul>}
-      </section>
-    );
-  })}
-</Pagina>
+<Base blog titulo="Blog: qué hacen con tus datos" descripcion="Un dato filtrado sirve para que una mentira suene verdadera. Aquí está cómo pasa y cómo cuidarte.">
+  <div class="b titular-blog"><h1>¿Qué hacen con tus datos?</h1><p>Un dato filtrado sirve para que una mentira suene verdadera. Aquí está cómo pasa y cómo cuidarte.</p></div>
+  {primera && <a class="b primera" href={ruta(`/blog/${primera.id}/`)}>
+    <span class="foto"><Image src={foto(primera)} alt="" width={1200} height={800} fit="cover" widths={[640, 1200, 1600]} sizes="(max-width:900px) 100vw, 700px" loading="eager" fetchpriority="high" /></span>
+    <div><p>Empieza por aquí</p><h2>{primera.data.titulo}</h2><p class="lead">{primera.data.descripcion}</p><p class="min">{minutos(primera)} min de lectura</p></div>
+  </a>}
+  <section class="b" id="textos" aria-label="Todos los textos">
+    <div class="elige">
+      <div role="group" aria-label="Tema"><button type="button" aria-pressed="true" data-g="">Todos</button>{grupos.map((g) => <button type="button" aria-pressed="false" data-g={g}>{GRUPOS_BLOG[g]}</button>)}</div>
+      <label><svg class="i" aria-hidden="true"><use href="#i-lupa" /></svg><input type="search" id="busca-blog" placeholder="CURP, INE, WhatsApp…" aria-label="Buscar en el blog" autocomplete="off" /></label>
+      <input type="hidden" name="grupo" />
+    </div>
+    <Tarjetas lista={resto} />
+    <p class="nada" role="status" hidden>No hay un texto sobre eso.</p>
+    <button class="boton claro" id="mas-blog" type="button" hidden>Ver los {resto.length}</button>
+  </section>
+  <div class="franja"><div class="b"><Engano /></div></div>
+</Base>
+<script>import '../../scripts/blog';</script>

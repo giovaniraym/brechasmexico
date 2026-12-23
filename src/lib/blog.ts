@@ -6,6 +6,8 @@ import { ruta } from './ruta';
 
 export type Entrada = CollectionEntry<'blog'>;
 export const GRUPOS_BLOG: Record<Entrada['data']['grupo'], string> = { dato: 'Qué hacen con cada dato', engano: 'Los engaños', defensa: 'Cómo protegerte' };
+/** Cuánto se tarda en leer, a 200 palabras por minuto. */
+export const minutos = (e: Entrada) => Math.max(1, Math.round((e.body ?? '').split(/\s+/).length / 200));
 const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/blog/*.{jpg,jpeg,png,webp}', { eager: true });
 export function foto(e: Entrada): ImageMetadata {
   const n = e.data.imagen.split('/').at(-1)!;

@@ -3,6 +3,7 @@ import '@fontsource-variable/instrument-sans';
 import '../styles/global.css';
 import '../styles/acomodo.css';
 import '../styles/indice.css';
+import '../styles/blog.css';
 import letra from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import Analytics from '@vercel/analytics/astro';
 import Autoridades from '../components/Autoridades.astro';
@@ -14,8 +15,8 @@ import { PALABRAS } from '../data/palabras';
 import { actualizado, conEnlaces, fecha, muestra } from '../lib/datos';
 import { ruta } from '../lib/ruta';
 import { ICONOS } from '../lib/vistas';
-interface Props { titulo?: string; descripcion?: string; indexar?: boolean; /** Mide 1200 × 630. */ imagen?: string; imagenDice?: string; tipo?: 'website' | 'article'; /** Una sola columna angosta, para leer de corrido. */ lectura?: boolean }
-const { titulo, descripcion = SITIO.descripcion, indexar = true, imagen = ruta('/og/portada.png'), imagenDice = 'Tus datos son tuyos. Hasta que se les filtran. Brechas México', tipo = 'website', lectura = false } = Astro.props;
+interface Props { titulo?: string; descripcion?: string; indexar?: boolean; /** Mide 1200 × 630. */ imagen?: string; imagenDice?: string; tipo?: 'website' | 'article'; /** Una sola columna angosta, para leer de corrido. */ lectura?: boolean; /** El blog va a todo lo ancho, con su propio encabezado en lugar del menú. */ blog?: boolean }
+const { titulo, descripcion = SITIO.descripcion, indexar = true, imagen = ruta('/og/portada.png'), imagenDice = 'Tus datos son tuyos. Hasta que se les filtran. Brechas México', tipo = 'website', lectura = false, blog = false } = Astro.props;
 const t = titulo ? `${titulo} · ${SITIO.nombre}` : `${SITIO.nombre}: quién tiene tus datos y qué se filtró`;
 /** Mientras no hay dirección que dar, la página de conectar no se enlaza. */
 const oculta = (h: string) => h === '/conectar/' && !MCP_ABIERTO;
@@ -28,7 +29,7 @@ const aqui = Astro.url.pathname;
 const seccion = aqui.replace('/caso/', '/casos/').replace('/institucion/', '/instituciones/');
 const NAV = [
   ['El registro', [['/casos/', 'Casos', 'casos'], ['/instituciones/', 'Instituciones', 'gob'], ['/cifras/', 'Cifras', 'cifras']]],
-  ['Para ti', [['/tus-datos/', 'Tus datos', 'credencial'], ['/guias/', 'Qué hacer', 'guia'], ['/conectar/', 'Conectar tu IA', 'conectar']]],
+  ['Para ti', [['/tus-datos/', 'Tus datos', 'credencial'], ['/guias/', 'Qué hacer', 'guia'], ['/blog/', 'Blog', 'blog'], ['/conectar/', 'Conectar tu IA', 'conectar']]],
   ['El proyecto', [['/manifiesto/', 'Manifiesto', 'manifiesto'], ['/lo-que-viene/', 'Lo que viene', 'viene']]],
   ['Participa', [['/reportar/', 'Reportar un caso', 'reportar'], ['/contribuir/', 'Contribuir', 'git']]],
 ] as const;
@@ -41,13 +42,14 @@ const MENU = {
   cifras: 'M3.5 20h17M6.5 16.5v-5M12 16.5v-11M17.5 16.5v-8',
   viene: 'M3.5 17 9.5 11l4 4 7-8M15 7h5.5v5.5',
   conectar: 'M9 3v5M15 3v5M6 8h12v3.5a6 6 0 0 1-12 0ZM12 17.5V21',
+  blog: 'M4 5h12.5v14H6a2 2 0 0 1-2-2ZM16.5 9H20v8a2 2 0 0 1-2 2h-1.5M7 8.8h6.5M7 12.2h6.5M7 15.6h4',
   git: 'M7 8.5v7M7 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM7 15.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM17 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM17 9.5c0 3.8-3.5 4.5-10 4.5',
   reportar: 'M4 5h16v11.5h-8.5L7.5 20v-3.5H4ZM12 8v5M9.5 10.5h5',
 };
 const TRAZOS = { ...ICONOS, ...MENU, lupa: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM15.5 15.5 20.5 20.5', filtros: 'M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z' };
 const PIE = [
   ['El registro', [['/casos/', 'Casos'], ['/instituciones/', 'Instituciones'], ['/cifras/', 'Cifras']]],
-  ['Para ti', [['/tus-datos/', '¿Quién tiene tus datos?'], ['/guias/', 'Qué hacer'], ['/blog/', 'Qué hacen con ellos'], ['/conectar/', 'Conectar tu IA'], ['/rss.xml', 'Canal RSS']]],
+  ['Para ti', [['/tus-datos/', '¿Quién tiene tus datos?'], ['/guias/', 'Qué hacer'], ['/blog/', 'Blog'], ['/conectar/', 'Conectar tu IA'], ['/rss.xml', 'Canal RSS']]],
   ['El proyecto', [['/manifiesto/', 'Manifiesto'], ['/lo-que-viene/', 'Lo que viene'], ['/criterios/', 'Cómo trabajamos'], ['/palabras/', 'Glosario'], ['/privacidad/', 'Aviso de privacidad']]],
   ['Participa', [['/reportar/', 'Reportar un caso'], ['/contribuir/', 'Contribuir'], ['/correccion/', 'Pedir una corrección'], ['/responder/', 'Responder como entidad']]],
 ] as const;
@@ -86,17 +88,22 @@ const PIE = [
     </Fragment>}
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={{ blog }}>
     <a class="salto" href="#contenido">Ir al contenido</a>
     <svg class="oculto" aria-hidden="true">{Object.entries(TRAZOS).map(([k, d]) => <symbol id={`i-${k}`} viewBox="0 0 24 24"><path d={d} pathLength="1" /></symbol>)}</svg>
-    <header class="w">
+    {blog && <header class="cabeza"><div class="b">
+      <p><a class="marca" href={ruta('/')}><Huella />{SITIO.nombre}</a><a class="al-blog" href={ruta('/blog/')} aria-current={aqui === ruta('/blog/') ? 'page' : undefined}>Blog</a></p>
+      <a class="al-registro" href={ruta('/casos/')}>Ver los casos</a>
+      <button class="cambia-tema" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><i></i></button>
+    </div></header>}
+    {!blog && <header class="w">
       <a class="marca" href={ruta('/')}><Huella />{SITIO.nombre}</a>
       <nav aria-label="Principal">
         {NAV.map(([grupo, l], k) => <div class="grupo" role="group" aria-labelledby={`g-${k}`}><b id={`g-${k}`}>{grupo}</b>{l.map(([h, n, e]) => !oculta(h) && <a class="accion" href={ruta(h)} aria-current={aqui === ruta(h) ? 'page' : seccion.startsWith(ruta(h)) ? 'true' : undefined}><svg class="i" aria-hidden="true"><use href={`#i-${e}`} /></svg>{n}</a>)}</div>)}
-        <button id="tema" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><i></i></button>
+        <button id="tema" class="cambia-tema" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><i></i></button>
       </nav>
       <p class="al-dia">Actualizado el {fecha(actualizado)}, con el apoyo de todos. <a href={ruta('/contribuir/')}>Ayúdanos</a></p>
-    </header>
+    </header>}
     <main id="contenido" class:list={{ lectura }}>{muestra && <p class="es-muestra">Esta copia usa una muestra de datos. El registro completo está en <a href={SITIO.url}>{new URL(SITIO.url).host}</a>.</p>}<slot /></main>
     <footer>
       <Huella />
