@@ -5,7 +5,8 @@ export const NAV = [
   [
     'El registro',
     [
-      ['/casos/', 'Casos', 'casos'],
+      ['/casos/', 'Brechas', 'casos'],
+      ['/empresas/', 'Empresas', 'emp'],
       ['/instituciones/', 'Instituciones', 'gob'],
       ['/cifras/', 'Cifras', 'cifras'],
     ],
@@ -41,7 +42,8 @@ export const PIE = [
   [
     'El registro',
     [
-      ['/casos/', 'Casos'],
+      ['/casos/', 'Brechas'],
+      ['/empresas/', 'Empresas'],
       ['/instituciones/', 'Instituciones'],
       ['/cifras/', 'Cifras'],
     ],

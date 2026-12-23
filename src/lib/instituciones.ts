@@ -89,6 +89,17 @@ export const instituciones: Ficha[] = [...mapa]
   })
   .sort((a, b) => b.n - a.n || b.casos[0]!.fecha.localeCompare(a.casos[0]!.fecha));
 
+/** Las escuelas, también las privadas, van con las instituciones. */
+export const esEmpresa = (i: Ficha) => i.tipos.includes('empresas');
+
+/** Las dos vistas de la tabla que juntan los casos por quién tenía los datos. */
+export const VISTAS = {
+  '/empresas/': instituciones.filter(esEmpresa),
+  '/instituciones/': instituciones.filter((i) => !esEmpresa(i)),
+};
+
+export const vistaDe = (i: Ficha) => (esEmpresa(i) ? '/empresas/' : '/instituciones/');
+
 const repetidas = instituciones.map((i) => i.slug).filter((s, i, a) => a.indexOf(s) !== i);
 if (repetidas.length) throw new Error(`Hay instituciones con la misma dirección: ${repetidas.join(', ')}`);
 

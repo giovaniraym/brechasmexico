@@ -18,7 +18,9 @@ import {
 import {
   claseDe,
   dineroDeInstitucion,
+  esEmpresa,
   instituciones,
+  vistaDe,
   institucionesDe,
   noConsta,
   terceroDe,
@@ -68,8 +70,9 @@ function aclara(c: Caso) {
   imagenDice={`${i.nombre}, ${casosN(i.casos.length)} en el registro`}
 >
   <article class="w una">
-    <a class="regresa" href={ruta('/instituciones/')}>
-      <i class="ic back"></i>Todas las instituciones
+    <a class="regresa" href={ruta(vistaDe(i))}>
+      <i class="ic back"></i>
+      {esEmpresa(i) ? 'Todas las empresas' : 'Todas las instituciones'}
     </a>
     <h1 class="con-icono">
       <Fragment set:html={icono(claseDe(i))} />

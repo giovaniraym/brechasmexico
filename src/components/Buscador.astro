@@ -1,19 +1,26 @@
 ---
-// Las pestañas, el buscador y los filtros del registro. Es el mismo en la portada y en las dos listas.
+// Las pestañas, el buscador y los filtros del registro. Es el mismo en la portada y en las tres listas.
 import { casos } from '../lib/datos';
-import { instituciones } from '../lib/instituciones';
+import { VISTAS } from '../lib/instituciones';
 import { ruta } from '../lib/ruta';
 
 /** Sin `filtros`, el botón lleva a la lista completa con los filtros abiertos. */
 const { vista, filtros } = Astro.props as {
-  vista: '/casos/' | '/instituciones/';
+  vista: '/casos/' | keyof typeof VISTAS;
   filtros?: { d: string; nombre: string; todos: string; opciones: [string, string][] }[];
 };
 
 const PESTANAS = [
-  ['/casos/', 'Casos', casos.length],
-  ['/instituciones/', 'Instituciones', instituciones.length],
+  ['/casos/', 'Brechas', casos.length],
+  ['/empresas/', 'Empresas', VISTAS['/empresas/'].length],
+  ['/instituciones/', 'Instituciones', VISTAS['/instituciones/'].length],
 ] as const;
+
+const EJEMPLO = {
+  '/casos/': 'Empresa o dato…',
+  '/empresas/': 'Telcel, Bimbo…',
+  '/instituciones/': 'IMSS, UNAM…',
+};
 ---
 
 <form id="buscador" action={ruta(vista)}>
@@ -41,7 +48,7 @@ const PESTANAS = [
           maxlength="100"
           enterkeyhint="search"
           aria-keyshortcuts="/"
-          placeholder={vista === '/casos/' ? 'Empresa o dato…' : 'IMSS, Telcel…'}
+          placeholder={EJEMPLO[vista]}
         />
         <kbd aria-hidden="true">/</kbd>
       </div>

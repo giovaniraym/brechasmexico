@@ -12,6 +12,7 @@ const PAGINAS = [
   '/casos/',
   '/cifras/',
   '/criterios/',
+  '/empresas/',
   '/instituciones/',
   '/manifiesto/',
   '/palabras/',

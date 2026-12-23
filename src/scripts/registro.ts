@@ -1,4 +1,4 @@
-// Buscar, filtrar y ordenar cualquiera de las dos listas del registro. Las filas ya vienen en la página.
+// Buscar, filtrar y ordenar cualquiera de las tres listas del registro. Las filas ya vienen en la página.
 import { ruta } from '../lib/ruta';
 import { esc, llano } from '../lib/vistas';
 
@@ -11,6 +11,8 @@ const panel = $('#filtros')!;
 const campos = [...panel.querySelectorAll('select')];
 const mas = $('#mas')!;
 const { uno, varios } = lista.dataset as { uno: string; varios: string };
+/** Las otras dos juntan los casos por empresa o por institución. */
+const porCasos = uno === 'caso';
 const TOPE = 40;
 let todas = false;
 let orden = '';
@@ -63,8 +65,7 @@ function dibuja() {
   for (const f of filas) f.hidden = !visibles.has(f);
   lista.append(...(orden ? [...filas].sort(compara) : filas));
   mas.hidden = todas || hay.length <= TOPE;
-  mas.firstChild!.textContent = `Ver los ${hay.length}`;
-  if (varios === 'instituciones') mas.firstChild!.textContent = `Ver las ${hay.length}`;
+  mas.firstChild!.textContent = `Ver ${porCasos ? 'los' : 'las'} ${hay.length}`;
   $('.titulos-reg')!.hidden = !hay.length;
   // Si buscan una institución con varios casos, su página los tiene juntos.
   let i = 0;
@@ -78,7 +79,7 @@ function dibuja() {
   const bajo =
     p.length && s ? ` Hasta abajo hay ${s === 1 ? 'un supuesto' : `${s} supuestos`} sin confirmar.` : '';
   const enCasos =
-    varios === 'instituciones' && p.length
+    !porCasos && p.length
       ? ` <a href="${ruta('/casos/')}?q=${encodeURIComponent(q.value.trim())}">Buscar “${esc(q.value.trim())}” en los casos</a>`
       : '';
   $('#cuantos')!.innerHTML =

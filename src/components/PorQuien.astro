@@ -1,0 +1,106 @@
+---
+// La lista de empresas y la de instituciones: la misma tabla, cada una en su página.
+import Buscador from './Buscador.astro';
+import Pagina from '../layouts/Pagina.astro';
+import { casosN, conDatos, llano, primeroConDatos } from '../lib/datos';
+import { fila, sinInstitucion, TIPOS, VISTAS } from '../lib/instituciones';
+import { breve } from '../lib/marcador';
+import { ruta } from '../lib/ruta';
+import { item, NOMBRE_ESTADO } from '../lib/vistas';
+
+const texto = (l: string[]) => [...new Set(llano(l.join(' ')).split(/[^\p{L}\p{N}.]+/u))].join(' ');
+const { vista } = Astro.props as { vista: keyof typeof VISTAS };
+const lista = VISTAS[vista];
+const empresas = vista === '/empresas/';
+const nombre = empresas ? 'empresas' : 'instituciones';
+
+const filtros = [
+  {
+    d: 'k',
+    nombre: 'tipo',
+    todos: 'Todas',
+    opciones: Object.entries(TIPOS).filter(
+      ([k]) => k !== 'empresas' && lista.some((i) => (i.tipos as string[]).includes(k)),
+    ),
+  },
+];
+---
+
+<Pagina
+  titulo={empresas ? 'Empresas' : 'Instituciones'}
+  descripcion={`${lista.length} ${nombre} con filtraciones de datos en México, cada una con sus casos, lo que respondió y sus ingresos o presupuesto.`}
+>
+  <div class="w">
+    <Buscador vista={vista} filtros={filtros} />
+    <p id="cuantos" role="status"></p>
+    <p class="leyenda-inst">
+      Cada cuadro es un caso:{' '}
+      {Object.entries(NOMBRE_ESTADO)
+        .filter(([k]) => lista.some((i) => i.casos.some((c) => c.estado === k)))
+        .map(([k, n]) => (
+          <span>
+            <i class={k}></i>
+            {n}
+          </span>
+        ))}
+    </p>
+    <div class="rej inst titulos-reg">
+      <button type="button" data-o="a" aria-pressed="false">
+        Quién <i class="ic down"></i>
+      </button>
+      <button type="button" data-o="n" aria-pressed="true">
+        Casos <i class="ic down"></i>
+      </button>
+      <button type="button" data-o="f" aria-pressed="false">
+        El último <i class="ic down"></i>
+      </button>
+    </div>
+    <div class="lista" id="lista" data-uno={empresas ? 'empresa' : 'institución'} data-varios={nombre}>
+      {primeroConDatos(lista, (i) => i.casos.some(conDatos)).map((i, k) => (
+        <div
+          hidden={k >= 40}
+          data-d={+i.casos.some(conDatos)}
+          data-n={i.casos.length}
+          data-f={i.casos[0]!.fecha}
+          data-a={llano(i.nombre)}
+          data-k={i.tipos.join(' ')}
+          data-t={texto([i.nombre, ...i.casos.flatMap((c) => [c.entidad, ...c.estados])])}
+          set:html={fila(i)}
+        />
+      ))}
+    </div>
+    <button class="todas" type="button" id="mas">
+      <span>Ver las {lista.length}</span> <i class="ic down"></i>
+    </button>
+    <p class="pie-reg">
+      Al final van las que solo tienen ataques donde no consta que salieran datos personales. Salir más veces
+      no quiere decir que cuiden peor tus datos: de las grandes se sabe más.{' '}
+      {empresas
+        ? 'Las escuelas privadas y sus plataformas van con las instituciones.'
+        : 'Las secretarías de un estado van con su gobierno.'}{' '}
+      <a href={ruta('/criterios/#instituciones')}>Cómo las juntamos</a>
+    </p>
+    {!empresas && (
+      <section class="otra" id="aparte">
+        <h2>De varias a la vez o de origen desconocido</h2>
+        <p>
+          En {casosN(sinInstitucion.length)} no se sabe de quién eran los datos, o se habla de muchas
+          instituciones juntas. No se los anotamos a ninguna.
+        </p>
+        <details>
+          <summary class="fila-liga">
+            Ver los {sinInstitucion.length} <i class="ic down"></i>
+          </summary>
+          <div class="lista">
+            {primeroConDatos(sinInstitucion, conDatos).map((c) => (
+              <div data-t={texto([c.entidad, c.titulo, c.hechos])} set:html={item(breve(c))} />
+            ))}
+          </div>
+        </details>
+      </section>
+    )}
+  </div>
+</Pagina>
+<script>
+  import '../scripts/registro';
+</script>

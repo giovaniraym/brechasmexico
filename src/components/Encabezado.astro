@@ -3,13 +3,15 @@
 import { SITIO } from '../config';
 import { NAV } from '../data/menu';
 import { actualizado, fecha } from '../lib/datos';
+import { instituciones, vistaDe } from '../lib/instituciones';
 import { oculta } from '../lib/menu';
 import { ruta } from '../lib/ruta';
 import Huella from './Huella.astro';
 
 const aqui = Astro.url.pathname;
-/** La ficha de un caso va con la lista de casos, y la de una institución con las instituciones. */
-const seccion = aqui.replace('/caso/', '/casos/').replace('/institucion/', '/instituciones/');
+/** La ficha de un caso va con la lista de casos, y la de una empresa o institución con su lista. */
+const suya = instituciones.find((i) => aqui === ruta(`/institucion/${i.slug}/`));
+const seccion = suya ? ruta(vistaDe(suya)) : aqui.replace('/caso/', '/casos/');
 ---
 
 <header class="w">
