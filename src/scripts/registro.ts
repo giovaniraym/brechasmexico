@@ -41,9 +41,12 @@ ver?.addEventListener('click', (e) => {
 
 const compara = (a: HTMLElement, b: HTMLElement) => {
   const [x, y] = [a.dataset[orden]!, b.dataset[orden]!];
+  // Los que no tienen datos personales van al final, sin importar el orden elegido.
   return (
+    +b.dataset.d! - +a.dataset.d! ||
     (orden === 'a' ? x.localeCompare(y) : orden === 'f' ? y.localeCompare(x) : +y - +x) *
-      (alReves ? -1 : 1) || filas.indexOf(a) - filas.indexOf(b)
+      (alReves ? -1 : 1) ||
+    filas.indexOf(a) - filas.indexOf(b)
   );
 };
 

@@ -3,7 +3,7 @@ import crudo from '@datos/instituciones.json';
 import { agrupa, type Grupos } from './agrupa';
 import { reparto } from './piezas';
 import { clase, itemInstitucion } from './vistas';
-import { casos, datosDe, RIESGO, slug, cuenta, dineroDe, type Caso, type Cifra } from './datos';
+import { casos, conDatos, datosDe, RIESGO, slug, cuenta, dineroDe, type Caso, type Cifra } from './datos';
 
 export const TIPOS = {
   gobierno: 'Gobierno',
@@ -121,6 +121,7 @@ export const fila = (i: Ficha) =>
     n: i.casos.length,
     estados: reparto(i.casos),
     ultimo: i.casos[0]!,
+    sinDatos: !i.casos.some(conDatos),
   });
 
 /** En estos, `proveedor` es la misma empresa con otro nombre, o no es un proveedor. */

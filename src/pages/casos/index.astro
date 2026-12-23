@@ -1,7 +1,7 @@
 ---
 import Buscador from '../../components/Buscador.astro';
 import Pagina from '../../layouts/Pagina.astro';
-import { casos, porAclarar, recientes, RIESGO, supuestos } from '../../lib/datos';
+import { casos, conDatos, porAclarar, primeroConDatos, recientes, RIESGO, supuestos } from '../../lib/datos';
 import { instituciones, TIPOS, tiposDe } from '../../lib/instituciones';
 import { breve, buscable } from '../../lib/marcador';
 import { ruta } from '../../lib/ruta';
@@ -59,7 +59,7 @@ const filtros = [
       </button>
     </div>
     <div class="lista" id="lista" data-uno="caso" data-varios="casos">
-      {casos.map((c, k) => (
+      {primeroConDatos(casos, conDatos).map((c, k) => (
         <div
           hidden={k >= 40}
           data-t={buscable(c)}
@@ -68,6 +68,7 @@ const filtros = [
           data-p={c.estado}
           data-k={tiposDe('', [c]).join(' ')}
           data-f={c.fecha}
+          data-d={+conDatos(c)}
           data-e={NIVEL_PRUEBA.indexOf(c.estado)}
           data-g={RIESGO[c.riesgo].nivel}
           set:html={item(breve(c))}
@@ -79,7 +80,8 @@ const filtros = [
     </button>
     <p class="pie-reg">
       Estos son los casos que tenemos documentados. Que alguien no aparezca no quiere decir que no haya tenido
-      una brecha. La fecha es la del hecho o la de su publicación.{' '}
+      una brecha. Primero van los casos con datos personales y al final los ataques donde no consta que
+      salieran. La fecha es la del hecho o la de su publicación.{' '}
       <a href={ruta('/criterios/')}>Cómo decidimos qué entra</a>
     </p>
     {supuestos.length > 0 && (

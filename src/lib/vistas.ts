@@ -162,6 +162,8 @@ export interface FilaInstitucion {
   n: number;
   estados: { estado: string; n: number }[];
   ultimo: Pick<Breve, 'fecha' | 'prec'>;
+  /** En ninguno de sus casos consta que salieran datos personales. */
+  sinDatos: boolean;
 }
 
 /** Un cuadro por caso, del color de su sello. Lo que dicen va siempre escrito al lado. */
@@ -197,7 +199,7 @@ function enCorto(l: FilaInstitucion['estados']) {
 
 /** Una institución en la lista: quién, cuántos casos y cuándo fue el último. */
 export const itemInstitucion = (i: FilaInstitucion) =>
-  `<a class="row rej inst" href="${ruta(`/institucion/${i.slug}/`)}"><strong>${icono(i.clase)}<span>${esc(i.nombre)}</span></strong><span class="n"><b>${i.n}</b>${cuadros(i.estados)}<small>${i.n === 1 ? NOMBRE_ESTADO[i.estados[0]!.estado] : enCorto(i.estados)}</small></span><time datetime="${i.ultimo.fecha}">${fechaCorta(i.ultimo)}</time></a>`;
+  `<a class="row rej inst" href="${ruta(`/institucion/${i.slug}/`)}"><strong>${icono(i.clase)}<span>${esc(i.nombre)}</span></strong><span class="n"><b>${i.n}</b>${cuadros(i.estados)}<small>${i.n === 1 ? NOMBRE_ESTADO[i.estados[0]!.estado] : enCorto(i.estados)}${i.sinDatos ? '. No consta que salieran datos' : ''}</small></span><time datetime="${i.ultimo.fecha}">${fechaCorta(i.ultimo)}</time></a>`;
 
 /** El corte de los datos: los días del último año se cuentan hasta aquí. */
 export function titulo(anio: string, casos: Breve[], corte: string) {

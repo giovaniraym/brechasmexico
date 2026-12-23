@@ -190,6 +190,13 @@ export const CONTEO: Record<Exclude<Caso['conteo']['estado'], 'cuenta'>, { nombr
   contenido: { nombre: 'Parte de otro caso', que: 'Ya se cuenta dentro de otro más grande.' },
 };
 
+/** Los que sí mencionan datos personales van antes. Cada grupo conserva su orden. */
+export const conDatos = (c: Caso) => c.conteo.estado !== 'sin-datos';
+export const primeroConDatos = <T>(l: T[], si: (x: T) => boolean) => [
+  ...l.filter(si),
+  ...l.filter((x) => !si(x)),
+];
+
 /** Ataques sin datos personales acreditados. Salen en la lista principal con su etiqueta y se cuentan aparte. */
 export const porAclarar = casos.filter(
   (c) => c.conteo.estado === 'sin-datos' && c.estado !== 'desmentida' && +c.fecha.slice(0, 4) >= ENFOQUE,

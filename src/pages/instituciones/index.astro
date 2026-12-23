@@ -1,7 +1,7 @@
 ---
 import Buscador from '../../components/Buscador.astro';
 import Pagina from '../../layouts/Pagina.astro';
-import { casosN, llano } from '../../lib/datos';
+import { casosN, conDatos, llano, primeroConDatos } from '../../lib/datos';
 import { fila, instituciones, sinInstitucion, TIPOS } from '../../lib/instituciones';
 import { breve } from '../../lib/marcador';
 import { ruta } from '../../lib/ruta';
@@ -41,9 +41,10 @@ const filtros = [{ d: 'k', nombre: 'tipo', todos: 'Todas', opciones: Object.entr
       </button>
     </div>
     <div class="lista" id="lista" data-uno="institución" data-varios="instituciones">
-      {instituciones.map((i, k) => (
+      {primeroConDatos(instituciones, (i) => i.casos.some(conDatos)).map((i, k) => (
         <div
           hidden={k >= 40}
+          data-d={+i.casos.some(conDatos)}
           data-n={i.casos.length}
           data-f={i.casos[0]!.fecha}
           data-a={llano(i.nombre)}
@@ -57,8 +58,9 @@ const filtros = [{ d: 'k', nombre: 'tipo', todos: 'Todas', opciones: Object.entr
       <span>Ver las {instituciones.length}</span> <i class="ic down"></i>
     </button>
     <p class="pie-reg">
-      Salir más veces no quiere decir que cuiden peor tus datos: de las grandes se sabe más. Las secretarías
-      de un estado van con su gobierno. <a href={ruta('/criterios/#instituciones')}>Cómo las juntamos</a>
+      Al final van las que solo tienen ataques donde no consta que salieran datos personales. Salir más veces
+      no quiere decir que cuiden peor tus datos: de las grandes se sabe más. Las secretarías de un estado van
+      con su gobierno. <a href={ruta('/criterios/#instituciones')}>Cómo las juntamos</a>
     </p>
     <section class="otra" id="aparte">
       <h2>De varias a la vez o de origen desconocido</h2>
@@ -71,7 +73,7 @@ const filtros = [{ d: 'k', nombre: 'tipo', todos: 'Todas', opciones: Object.entr
           Ver los {sinInstitucion.length} <i class="ic down"></i>
         </summary>
         <div class="lista">
-          {sinInstitucion.map((c) => (
+          {primeroConDatos(sinInstitucion, conDatos).map((c) => (
             <div data-t={texto([c.entidad, c.titulo, c.hechos])} set:html={item(breve(c))} />
           ))}
         </div>
