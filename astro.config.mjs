@@ -14,12 +14,13 @@ export default defineConfig({
   trailingSlash: 'always',
   // Un caso que cambió de dirección: la anterior y la nueva.
   redirects: { '/caso/hcg-pacientes-2026/': '/caso/hcg-pacientes-2025/' },
-  integrations: [sitemap({ filter: (p) => !/\/(supuestos|sin-conexion)\/$/.test(p) }), sinConexion()],
+  integrations: [sitemap({ filter: (p) => !/\/(supuestos|sin-conexion|alertas)\/$/.test(p) }), sinConexion()],
   // Lo que cambia en cada computadora va en .env, que git ignora. El ejemplo está en .env.example.
   env: {
     schema: {
       DOMICILIO: envField.string({ context: 'server', access: 'public', default: '' }),
       FORMULARIOS_ABIERTOS: envField.boolean({ context: 'server', access: 'public', default: false }),
+      ALERTAS_ABIERTAS: envField.boolean({ context: 'server', access: 'public', default: false }),
       MCP_ABIERTO: envField.boolean({ context: 'server', access: 'public', default: false }),
       TURNSTILE_PRUEBA: envField.string({ context: 'server', access: 'public', default: '' }),
     },

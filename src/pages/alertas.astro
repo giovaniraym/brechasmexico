@@ -1,0 +1,88 @@
+---
+// A donde llevan los enlaces de los correos. La clave de cada persona va después del “#”: el navegador no se la manda a Vercel.
+import { ALERTAS_ABIERTAS, TURNSTILE_PRUEBA } from 'astro:env/server';
+import { SITIO } from '../config';
+import Pagina from '../layouts/Pagina.astro';
+import { ruta } from '../lib/ruta';
+
+// Si se cierran, los enlaces de quienes ya las tenían siguen sirviendo, pero en Tus datos ya no está el formulario.
+const pedir = ruta(ALERTAS_ABIERTAS ? '/tus-datos/#alertas' : '/tus-datos/');
+---
+
+<Pagina lectura indexar={false} titulo="Tus alertas" regresa={['/tus-datos/', '¿Quién tiene tus datos?']}>
+  <section
+    class="w tus-alertas"
+    id="tus-alertas"
+    data-a={`${TURNSTILE_PRUEBA ? '' : SITIO.api}/api/alertas`}
+    aria-live="polite"
+  >
+    <div data-paso="espera">
+      <p class="lead">Un momento…</p>
+      <noscript>
+        <p>Esta página necesita JavaScript.</p>
+      </noscript>
+    </div>
+    <div data-paso="confirmar" hidden>
+      <p class="lead">Te vamos a escribir solo cuando registremos un caso nuevo de:</p>
+      <p class="fichas" data-lista></p>
+      <button class="boton grande" type="button" data-hace="confirmar">
+        Activar mis alertas
+      </button>
+    </div>
+    <div data-paso="activas" hidden>
+      <div class="enviado">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+        <h2>Ya están activas</h2>
+        <p>
+          Si hay un caso nuevo de <b data-une></b>, te escribimos desde alertas@brechasmexico.com.
+        </p>
+        <button class="boton" type="button" data-hace="ver">
+          Cambiar mi lista
+        </button>
+      </div>
+    </div>
+    <div data-paso="cambiar" hidden>
+      <p class="lead">Marca de quiénes quieres recibir avisos.</p>
+      <div id="muro"></div>
+      <div class="guardar">
+        <button class="boton grande" type="button" data-hace="cambiar">
+          Guardar mi lista
+        </button>
+        <p class="estado" role="status"></p>
+      </div>
+      <div class="adios">
+        <h2>¿Ya no quieres avisos?</h2>
+        <p>Borramos tu correo y tu lista de nuestra base.</p>
+        <button class="boton claro" type="button" data-hace="baja">
+          Darme de baja
+        </button>
+      </div>
+    </div>
+    <div data-paso="baja" hidden>
+      <div class="enviado">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+        <h2>Ya no te vamos a escribir</h2>
+        <p>Borramos tu correo y tu lista de nuestra base. Si fue sin querer, puedes volver a pedirlas.</p>
+        <a class="boton claro" href={pedir}>
+          Pedir alertas otra vez
+        </a>
+      </div>
+    </div>
+    <div data-paso="vencido" hidden>
+      <p class="lead">Este enlace ya venció o ya se usó.</p>
+      <a class="boton" href={pedir}>
+        Pedir alertas otra vez
+      </a>
+    </div>
+    <div data-paso="falla" hidden>
+      <p class="lead">No hubo conexión. Vuelve a abrir el enlace de tu correo.</p>
+    </div>
+  </section>
+</Pagina>
+<script>
+  import '../scripts/tus-alertas';
+</script>

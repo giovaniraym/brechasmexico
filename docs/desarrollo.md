@@ -9,9 +9,11 @@ flowchart LR
   BD[("Registro completo<br/>Cloudflare D1")] -->|al armar la web| V["Web estática<br/>Astro, en Vercel"]
   BD --> W["Worker de Cloudflare"]
   P["Quien visita la web"] --> V
-  P -->|formularios| W
+  P -->|formularios y alertas| W
   IA["Claude, ChatGPT<br/>y otros asistentes"] -->|MCP, solo lectura| W
   W -->|correo| B["Buzón del proyecto"]
+  W <--> A[("Quién pidió alertas<br/>otra base, cifrada")]
+  W -->|avisos, con Resend| P
 ```
 
 La web es estática: lee la base una vez, al armarse, y no en cada visita. Sin la base usa la muestra, y cada página lo avisa.
@@ -23,14 +25,14 @@ La web es estática: lee la base una vez, al armarse, y no en cada visita. Sin l
 | `npm run dev` | Abre el sitio mientras lo editas |
 | `npm run formato` | Acomoda el código con Prettier |
 | `npm run lint` | Busca errores comunes con ESLint |
-| `npm test` | Prueba los formularios, el MCP y la muestra |
+| `npm test` | Prueba los formularios, las alertas, el MCP y la muestra |
 | `npm run build` | Revisa tipos y enlaces, y deja el sitio en `dist/` |
 | `npm run revisar` | Todo lo anterior, sin cambiar nada. Es lo mismo que corre GitHub |
 | `npm run probar` | La web, los formularios y el MCP juntos. Lee antes [Los datos y la base](datos.md#probar-sin-cuenta) |
 | `npm run cve` | Vuelve a contar las fallas de seguridad de `/cve/` y `/lo-que-viene/`. Baja unos 250 MB de la NVD y tarda un par de minutos |
 | `npm run leyes` | Avisa si algún artículo de ley cambió de página |
 
-Los de la base (`npm run bd`) están en [Los datos y la base](datos.md). Los de publicar, en [Publicarla](publicar.md).
+Los de la base (`npm run bd`) están en [Los datos y la base](datos.md). Los de las alertas (`npm run alertas`), en [Las alertas por correo](alertas.md). Los de publicar, en [Publicarla](publicar.md).
 
 ## Dónde está cada cosa
 
@@ -47,9 +49,11 @@ src/
   styles/         Los estilos. index.css dice en qué orden van
 worker/
   index.ts        Recibe los formularios
+  alertas/        Las alertas por correo: pedirlas, la cola y el envío
   mcp.ts          El protocolo del servidor MCP
   mcp/            Lo que ese servidor lee y las herramientas que ofrece
 migraciones/      La forma de las tablas, sin datos
+migraciones-alertas/  Lo mismo para la base de las alertas
 datos-muestra/    31 casos para que todo funcione sin la base
 scripts/          La base, las revisiones y la publicación
 pruebas/          Las pruebas
@@ -59,6 +63,8 @@ Los archivos que más se cambian:
 
 - `src/lib/esquema.ts`: qué campos tiene un caso y sus reglas.
 - `src/lib/agrupa.ts`: a qué institución se le anota cada caso.
+- `src/lib/marcas.ts`: los nombres que se pueden marcar en Tus datos y a qué casos les tocan.
+- `src/lib/alertas.ts`: cómo se ve cada correo de las alertas.
 - `src/lib/formularios.ts`: los campos de los tres formularios.
 - `src/lib/tarjeta.ts`: la imagen que sale al compartir un enlace. Se dibuja al armar la web, una por caso y por institución.
 - `src/lib/vistas.ts`: lo que se dibuja igual al compilar y en el navegador. Al empezar un año, agrégalo a `ANIOS`.

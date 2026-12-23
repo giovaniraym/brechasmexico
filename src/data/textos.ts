@@ -177,15 +177,6 @@ export const GUIAS: Record<
   },
 };
 
-export const MAPA: Record<string, RegExp> = {
-  identidad: /CURP|Identificación|Pasaporte|RFC|NSS|Licencia|Actas|Visa|Biométricos|Fotografía|Facturas/,
-  tarjeta: /Tarjeta/,
-  cuenta: /Cuenta bancaria|financieros|Saldo/,
-  contrasena: /Contraseña|Claves|Usuario/,
-  salud: /Salud|sangre|Póliza|médicos|menores/,
-  contacto: /Correo|Teléfono|Contacto|Domicilio/,
-};
-
 export const DOMINIOS: Record<string, string> = {
   'mefiltraron.com': 'MeFiltraron',
   'tvazteca.com': 'TV Azteca',

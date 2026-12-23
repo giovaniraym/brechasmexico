@@ -1,28 +1,16 @@
 // La base de datos del registro, desde la terminal. Cómo se usa: npm run bd
-import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { createInterface } from 'node:readline/promises';
-import { fileURLToPath } from 'node:url';
+import { preguntaAvisos } from './avisos.mjs';
 import { ARCHIVOS, canonico, enArchivos, enFilas } from './piezas.mjs';
+import * as cf from './wrangler.mjs';
+import { alto, corre, creaBase, esSi, LOCAL, pregunta, q, RAIZ } from './wrangler.mjs';
 
-const RAIZ = fileURLToPath(new URL('../', import.meta.url));
 const COMPLETOS = join(RAIZ, 'datos');
 const EDITAR = join(RAIZ, 'editar');
 const RESPALDOS = join(RAIZ, 'respaldos');
 const ESTADO = join(COMPLETOS, '.estado.json');
-const LOCAL = process.env.BD === 'local';
 const DONDE = LOCAL ? 'la base de prueba de tu computadora' : 'la base de Cloudflare';
 /** Con más bajas que estas, casi seguro es un error y no una corrección. */
 const BAJAS = 5;
@@ -40,58 +28,8 @@ const AYUDA = `
   Ahí también puedes cargar la muestra: npm run bd:local muestra
 `;
 
-class Alto extends Error {}
-
-const alto = (m) => {
-  throw new Alto(m);
-};
-
-function wrangler(...args) {
-  if (args.includes('--remote') && readFileSync(CONFIG, 'utf8').includes(PENDIENTE)) {
-    alto('Todavía no hay base en Cloudflare. Corre: npm run bd crear');
-  }
-  const r = spawnSync(process.execPath, [join(RAIZ, 'node_modules/wrangler/bin/wrangler.js'), ...args], {
-    cwd: RAIZ,
-    encoding: 'utf8',
-    maxBuffer: 256e6,
-    env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' },
-  });
-  if (r.status !== 0) {
-    const m = `${r.stdout}\n${r.stderr}`;
-    if (/no such table/.test(m)) {
-      alto(`${DONDE} todavía no tiene tablas. Corre: npm run bd${LOCAL ? ':local' : ''} crear`);
-    }
-    if (/La base cambió desde/.test(m)) {
-      alto('Alguien guardó otra cosa mientras tanto. No se escribió nada. Corre: npm run bd bajar');
-    }
-    if (/not authenticated|CLOUDFLARE_API_TOKEN|Authentication error/i.test(m)) {
-      alto('Falta entrar a tu cuenta. Corre: npx wrangler login');
-    }
-    if (/Couldn't find a D1 DB|database_id/i.test(m)) {
-      alto('La base no está en wrangler.jsonc. Corre: npm run bd crear');
-    }
-    alto(`wrangler no pudo terminar:\n${m.trim()}`);
-  }
-  return r.stdout;
-}
-
-const D1 = ['d1', 'execute', 'BD', LOCAL ? '--local' : '--remote', '--json', '--yes'];
-
-function consulta(sql) {
-  const s = wrangler(...D1, '--command', sql);
-  return JSON.parse(s.slice(s.search(/^\[/m))).map((r) => r.results);
-}
-
-function ejecuta(sql) {
-  const dir = mkdtempSync(join(tmpdir(), 'brechas-'));
-  const f = join(dir, 'cambios.sql');
-  try {
-    writeFileSync(f, sql);
-    wrangler(...D1, '--file', f);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-}
+const consulta = (sql) => cf.consulta('BD', sql);
+const ejecuta = (sql) => cf.ejecuta('BD', sql);
 
 const enBase = () => {
   const [casos, piezas, [{ v }]] = consulta(
@@ -141,16 +79,6 @@ function escribe(datos, version) {
 }
 
 const sinGuardar = () => existsSync(join(COMPLETOS, 'casos.json')) && huella(enDisco()) !== estado()?.huella;
-
-async function pregunta(q) {
-  if (!process.stdin.isTTY) return '';
-  const r = createInterface({ input: process.stdin, output: process.stdout });
-  try {
-    return (await r.question(q)).trim();
-  } finally {
-    r.close();
-  }
-}
 
 const corto = (v) => {
   const s = typeof v === 'string' ? v : (JSON.stringify(v) ?? '(nada)');
@@ -238,7 +166,6 @@ async function revisa(datos) {
 }
 
 const hoy = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
-const q = (s) => `'${String(s).replaceAll("'", "''")}'`;
 
 const altaCaso = (f) =>
   `INSERT INTO casos (id, orden, ficha) VALUES (${q(f.id)}, ${f.orden}, ${q(f.ficha)});`;
@@ -271,38 +198,13 @@ function respaldo(base, porque) {
   );
 }
 
-const CONFIG = join(RAIZ, 'wrangler.jsonc');
-const PENDIENTE = 'PON-AQUI-EL-ID';
-
 const ORDENES = {
   crear() {
-    if (LOCAL) {
-      wrangler('d1', 'migrations', 'apply', 'BD', '--local');
-      console.log('Listo: la base de prueba tiene sus tablas.');
-      return;
-    }
-    const texto = readFileSync(CONFIG, 'utf8');
-    if (texto.includes(PENDIENTE)) {
-      const busca = () => {
-        const s = wrangler('d1', 'list', '--json');
-        return JSON.parse(s.slice(s.search(/^\[/m))).find((b) => b.name === 'brechas-mexico')?.uuid;
-      };
-      let id = busca();
-      if (!id) {
-        wrangler('d1', 'create', 'brechas-mexico');
-        id = busca();
-      }
-      if (!/^[0-9a-f-]{36}$/.test(id ?? '')) {
-        alto(
-          'No se pudo leer el identificador de la base. Cópialo del panel de Cloudflare a wrangler.jsonc, en database_id.',
-        );
-      }
-      writeFileSync(CONFIG, texto.replace(PENDIENTE, id));
-      console.log('Base creada. Su identificador quedó en wrangler.jsonc');
-    }
-    wrangler('d1', 'migrations', 'apply', 'BD', '--remote');
+    creaBase('BD');
     console.log(
-      'Listo: la base tiene sus tablas. Para llenarla la primera vez: npm run bd guardar "Primera carga"',
+      LOCAL
+        ? 'Listo: la base de prueba tiene sus tablas.'
+        : 'Listo: la base tiene sus tablas. Para llenarla la primera vez: npm run bd guardar "Primera carga"',
     );
   },
 
@@ -461,7 +363,7 @@ const ORDENES = {
     const motivo =
       resto.join(' ').trim() || (await pregunta('\n¿Por qué lo cambias? Queda en el historial: '));
     if (!motivo) alto('Falta el motivo: npm run bd guardar "por qué lo cambias"');
-    if (!si && !/^s[ií]?$/i.test(await pregunta(`\nMotivo: ${motivo}\n¿Guardar? (s/n): `))) {
+    if (!si && !esSi(await pregunta(`\nMotivo: ${motivo}\n¿Guardar? (s/n): `))) {
       alto('No se guardó nada.');
     }
 
@@ -493,6 +395,20 @@ const ORDENES = {
     console.log(
       `\nGuardado. La base tiene ${queda.casos.length} casos.${LOCAL ? '' : ' Para que se vea en la web, corre: npm run publicar'}`,
     );
+    if (primera) return;
+    const caso = ([, , x]) => JSON.parse(x.fila.ficha);
+    try {
+      await preguntaAvisos(
+        d.casos.altas.map(caso).filter((c) => c.estado !== 'desmentida'),
+        d.casos.cambios
+          .filter(([, a]) => JSON.parse(a.valor).estado !== 'desmentida')
+          .map(caso)
+          .filter((c) => c.estado === 'desmentida'),
+      );
+    } catch (e) {
+      // El caso ya quedó guardado: un problema con las alertas no lo cambia.
+      console.log(`\nEl caso sí se guardó, pero no se pudo preguntar por las alertas: ${e.message}`);
+    }
   },
 
   historial(id) {
@@ -553,15 +469,4 @@ const ORDENES = {
   },
 };
 
-const [orden, ...args] = process.argv.slice(2);
-
-try {
-  if (!orden || !Object.hasOwn(ORDENES, orden)) {
-    console.log(AYUDA);
-    process.exitCode = orden ? 1 : 0;
-  } else await ORDENES[orden](...args);
-} catch (e) {
-  if (!(e instanceof Alto)) throw e;
-  console.error(`\n${e.message}`);
-  process.exitCode = 1;
-}
+await corre(ORDENES, AYUDA);

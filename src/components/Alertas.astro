@@ -1,0 +1,67 @@
+---
+// Pedir avisos de los que están marcados en “¿Quién tiene tus datos?”. Lo mueve scripts/alertas.ts.
+import { ALERTAS_ABIERTAS, TURNSTILE_PRUEBA } from 'astro:env/server';
+import { SITIO } from '../config';
+import { TRAMPA } from '../lib/formularios';
+import { ruta } from '../lib/ruta';
+import { une } from '../lib/vistas';
+const { marcados } = Astro.props as { marcados: string[] };
+---
+
+{ALERTAS_ABIERTAS && (
+  <div class="alertas" id="alertas">
+    <form
+      data-clave={TURNSTILE_PRUEBA || SITIO.turnstile}
+      data-a={`${TURNSTILE_PRUEBA ? '' : SITIO.api}/api/alertas`}
+      novalidate
+    >
+      <h2>Que te avisemos si sale un caso nuevo</h2>
+      <p id="avisar-de">
+        Te escribimos solo cuando registremos uno de <b>{une(marcados)}</b>.
+      </p>
+      <div class="pide">
+        <label class="oculto" for="correo-alertas">
+          Tu correo
+        </label>
+        <input
+          id="correo-alertas"
+          name="correo"
+          type="email"
+          maxlength="200"
+          autocomplete="email"
+          placeholder="tu@correo.com"
+          required
+        />
+        <button class="boton">Avisarme</button>
+      </div>
+      <div class="oculto" aria-hidden="true">
+        <label>
+          Deja esto vacío
+          <input name={TRAMPA} tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+      <div class="humano"></div>
+      <p class="estado" role="status"></p>
+      <p class="chico">
+        Guardamos tu correo cifrado y esta lista. Con un clic te das de baja y los borramos.{' '}
+        <a href={ruta('/privacidad/#alertas')}>Aviso de privacidad</a>
+      </p>
+    </form>
+    <div class="ya" role="status" tabindex="-1" hidden>
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 5.5h18v13H3ZM3.5 6.5 12 13l8.5-6.5" />
+      </svg>
+      <div>
+        <h2>Abre tu correo para confirmar</h2>
+        <p>
+          Te mandamos un enlace a <b data-a-quien></b>. Las alertas empiezan cuando lo confirmes. Si no lo
+          ves, revisa el spam.
+        </p>
+        <p data-tarde hidden>
+          Hoy ya enviamos todos los correos que podemos. El tuyo llega mañana.
+        </p>
+        <button type="button">Usar otro correo</button>
+      </div>
+    </div>
+  </div>
+)}

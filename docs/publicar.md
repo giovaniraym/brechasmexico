@@ -19,13 +19,14 @@ La web va en Vercel. Los formularios y el servidor MCP van en Cloudflare, en `ap
    | `DOMICILIO` | El que sale en el aviso de privacidad, a la vista de todos |
    | `FORMULARIOS_ABIERTOS` | `true`, cuando el Worker ya tenga sus tres secretos |
    | `MCP_ABIERTO` | `true`, cuando el Worker ya conteste |
+   | `ALERTAS_ABIERTAS` | `true`, cuando termines los pasos de [Las alertas por correo](alertas.md) |
 
 3. En Settings, Domains, agrega tu dominio. Copia los registros que te dé Vercel al DNS de Cloudflare, en modo DNS only. No cambies los servidores de nombres ni los registros de correo.
 4. En Settings, Git, crea un Deploy Hook para `main` y ponlo en tu `.env`, en `VERCEL_HOOK`. Lo usa `npm run publicar` después de guardar un cambio en la base.
 
 Cambiar una variable no cambia la web hasta que se vuelve a armar.
 
-Las visitas se cuentan con [Web Analytics](https://vercel.com/docs/analytics), que se activa en tu proyecto de Vercel. Solo cuenta en producción y con el registro completo. De cada dirección se manda la página, sin lo que va después del `?`. `/reportar/` no se cuenta. Si cambias esto, cambia también `/privacidad/`.
+Las visitas se cuentan con [Web Analytics](https://vercel.com/docs/analytics), que se activa en tu proyecto de Vercel. Solo cuenta en producción y con el registro completo. De cada dirección se manda la página, sin lo que va después del `?`. `/reportar/` y `/alertas/` no se cuentan. Si cambias esto, cambia también `/privacidad/`.
 
 ## Los formularios y el MCP, en Cloudflare
 
@@ -51,4 +52,4 @@ Para probar los formularios sin publicar, lee [Los formularios](formularios.md).
 - Ninguna clave va en un archivo. Las de Cloudflare van como secretos del Worker, y las de Vercel en sus variables. Lo que ves en `src/config.ts` es público a propósito.
 - Vercel solo arma la rama `main`, porque así lo dice `vercel.json`. Los pull requests no se publican solos.
 - Si Vercel pide permiso para desplegar un pull request de otra persona, no lo des sin leerlo. Ese código podría leer tus variables.
-- `database_id` no es un secreto, pero en el repositorio se queda como `PON-AQUI-EL-ID`. No subas tu copia de `wrangler.jsonc`.
+- `database_id` no es un secreto, pero en el repositorio se queda como `PON-AQUI-EL-ID`, y el de las alertas como `FALTA-CREAR-ALERTAS`. No subas tu copia de `wrangler.jsonc`.

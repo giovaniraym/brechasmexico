@@ -1,0 +1,124 @@
+/* Alertas por correo */
+.alertas {
+  scroll-margin-top: 16px;
+  margin-top: 22px;
+  padding: 24px 26px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+}
+.alertas h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.alertas p {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.alertas [hidden] {
+  display: none;
+}
+.pide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-top: 16px;
+}
+.pide input {
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 6px;
+  background: var(--fondo);
+  font-size: 17px;
+}
+.pide .boton {
+  margin: 0;
+  padding-inline: 22px;
+  font-size: 17px;
+}
+.pide .boton:disabled {
+  opacity: 0.45;
+}
+.alertas .humano:not(:empty) {
+  margin-top: 10px;
+}
+.alertas .estado,
+.guardar .estado {
+  font-weight: 600;
+}
+.alertas .estado:empty {
+  display: none;
+}
+.alertas .chico {
+  margin-top: 12px;
+  color: var(--suave);
+  font-size: 14px;
+}
+.alertas .ya {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 18px;
+  outline: 0;
+}
+.alertas .ya svg {
+  width: 52px;
+  height: 52px;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--m);
+}
+.alertas .ya b {
+  overflow-wrap: anywhere;
+}
+.alertas .ya button {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tus-alertas .fichas {
+  margin-top: 16px;
+}
+.boton.grande {
+  min-height: 52px;
+  padding-inline: 24px;
+  font-size: 17px;
+}
+.guardar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
+}
+.guardar .estado {
+  margin-top: 18px;
+}
+.adios {
+  margin-top: 52px;
+  padding-top: 28px;
+  border-top: 1px solid var(--linea);
+}
+.adios h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.adios p {
+  margin-top: 6px;
+}
+@media (max-width: 600px) {
+  .alertas {
+    margin-inline: -8px;
+    padding: 22px 20px;
+  }
+  .alertas .ya {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 430px) {
+  .pide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pide .boton {
+    justify-content: center;
+  }
+}

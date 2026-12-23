@@ -17,6 +17,7 @@ Registro ciudadano de filtraciones de datos personales en México, caso por caso
 
 - **El registro:** casos e instituciones, con buscador y filtros. Los [criterios](https://brechasmexico.com/criterios/) explican cómo se revisa cada uno.
 - **Ayuda:** [quién tiene tus datos](https://brechasmexico.com/tus-datos/), [qué hacer](https://brechasmexico.com/guias/) si se filtró uno tuyo y un [blog](https://brechasmexico.com/blog/) sobre los engaños que se arman con ellos.
+- **Alertas por correo:** marca tus instituciones y recibe un aviso cuando se registre un caso nuevo de alguna.
 - **Formularios:** para reportar, corregir o responder como entidad. Reportar no pide nombre ni correo.
 - **Un servidor MCP:** para preguntarle al registro desde Claude, ChatGPT u otro asistente.
 
@@ -68,6 +69,7 @@ Lo más importante: **nunca subas datos filtrados,** ni muestras, ni enlaces a d
 - [Los datos y la base](docs/datos.md): qué campos tiene un caso y cómo se guarda un cambio.
 - [El servidor MCP](docs/mcp.md): cómo conectar un asistente y qué puede preguntar.
 - [Los formularios](docs/formularios.md): qué mandan, a dónde llega y cómo probarlos.
+- [Las alertas por correo](docs/alertas.md): qué guardan, cómo se envían y cómo ponerlas en marcha.
 - [Publicarla](docs/publicar.md): Vercel, Cloudflare y las variables, por si quieres hacer algo parecido.
 
 ## Crédito

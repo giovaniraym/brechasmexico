@@ -26,6 +26,8 @@
     "publicar": "node scripts/publicar.mjs",
     "bd": "node scripts/bd.mjs",
     "bd:local": "node --env-file=scripts/local.env scripts/bd.mjs",
+    "alertas": "node scripts/alertas.mjs",
+    "alertas:local": "node --env-file=scripts/local.env scripts/alertas.mjs",
     "worker": "wrangler deploy",
     "vercel": "node scripts/vercel.mjs && npm run build && node scripts/listo.mjs"
   },

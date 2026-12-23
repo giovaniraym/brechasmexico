@@ -1,14 +1,18 @@
 // La página ya viene dibujada. Esto solo la mueve cuando alguien marca o busca.
 import { boton, enCorto, guiasPara, MARCADOS, MARCAS, muro, saldo, suyos } from '../lib/quienes';
 import { llano } from '../lib/vistas';
+import { avisaDe } from './alertas';
 import { $, conCasos } from './casos';
 
 const mio = $<HTMLInputElement>('mio');
 const marcados = new Set(MARCADOS);
 
-const dibujaSaldo = () =>
+avisaDe(MARCADOS);
+
+const dibujaSaldo = () => {
+  const l = [...marcados];
+  avisaDe(l);
   conCasos((casos) => {
-    const l = [...marcados];
     $('saldo').innerHTML = saldo(l, casos);
     $('van').textContent = l.length
       ? `${l.length} ${l.length === 1 ? 'marcado' : 'marcados'}, ${enCorto(l, casos)}`
@@ -25,6 +29,7 @@ const dibujaSaldo = () =>
       li.style.order = String(i);
     }
   }, 'saldo');
+};
 
 const dibujaHallados = () =>
   conCasos((casos) => {

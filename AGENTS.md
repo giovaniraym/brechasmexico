@@ -8,5 +8,6 @@ Lee [docs/desarrollo.md](docs/desarrollo.md) antes de cambiar algo, y [CONTRIBUT
 - Lo que entra a `main` se publica solo. Trabaja en una rama.
 - No cambies las direcciones de la web.
 - No uses `mailto:`. Para un correo está `src/components/Correo.astro`.
+- Las alertas guardan correos: solo cifrados, en su propia base y sin escribirlos en la terminal, en un registro ni en un archivo. Lee [docs/alertas.md](docs/alertas.md) antes de cambiarlas.
 - `/reportar/` no carga ningún contador de visitas, y los formularios no guardan nada. Quien reporta puede estar en riesgo.
 - Antes de terminar, corre `npm run formato` y `npm run revisar`.

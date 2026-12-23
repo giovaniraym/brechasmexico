@@ -3,3 +3,5 @@
 TURNSTILE_SECRETO=1x0000000000000000000000000000000AA
 DESTINO=tu-correo@example.com
 REMITENTE=formularios@example.com
+# Quita el # para probar las alertas sin enviar correos: salen en la terminal. La clave la agrega npm run alertas:local llave.
+# ALERTAS_PRUEBA=1

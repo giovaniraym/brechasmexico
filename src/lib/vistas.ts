@@ -1,5 +1,5 @@
 // Lo que se dibuja igual al compilar y en el navegador. No importa el registro completo.
-import { ruta } from './ruta';
+import { ruta } from './ruta.ts';
 
 /** Lo mínimo de cada caso para buscar, contar y dibujar la portada. */
 export interface Breve {

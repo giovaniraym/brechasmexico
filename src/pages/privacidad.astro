@@ -1,5 +1,5 @@
 ---
-import { DOMICILIO } from 'astro:env/server';
+import { ALERTAS_ABIERTAS, DOMICILIO } from 'astro:env/server';
 import Correo from '../components/Correo.astro';
 import Pagina from '../layouts/Pagina.astro';
 import { SITIO } from '../config';
@@ -32,6 +32,12 @@ const CAMBIO = '2026-12-23';
         Para corregir, tu correo es opcional. Si respondes por una entidad, también pedimos el nombre y cargo
         de quien firma y un correo oficial.
       </li>
+      {ALERTAS_ABIERTAS && (
+        <li>
+          <b>Si pides alertas,</b> tu correo y los nombres que marcaste.{' '}
+          <a href="#alertas">Lee cómo los cuidamos</a>.
+        </li>
+      )}
       <li>
         <b>Si nos escribes por correo,</b> tu dirección, tu mensaje y lo que adjuntes.
       </li>
@@ -73,6 +79,43 @@ const CAMBIO = '2026-12-23';
       </li>
     </ul>
 
+    {ALERTAS_ABIERTAS && (
+      <Fragment>
+        <h2 id="alertas">Si pides alertas por correo</h2>
+        <p>
+          Usamos tu correo solo para avisarte de casos nuevos de los que marcaste. Esa lista puede decir en
+          qué banco, escuela u hospital estás, así que la tratamos como un dato delicado.
+        </p>
+        <ul class="fuentes">
+          <li>
+            <b>Qué guardamos:</b> tu correo cifrado, los nombres que marcaste y la fecha en que confirmaste.
+            No guardamos tu nombre ni tu dirección IP.
+          </li>
+          <li>
+            <b>Dónde:</b> en una base de Cloudflare, separada del registro de casos. La clave para leer tu
+            correo no está en esa base.
+          </li>
+          <li>
+            <b>Quién los envía:</b> <a href="https://resend.com/legal/privacy-policy">Resend</a>, desde
+            Estados Unidos. Recibe tu correo y el texto de cada aviso, que dice de quién es el caso. En
+            nuestro plan conserva ese registro 30 días. No medimos si abres los correos ni qué enlaces tocas.
+          </li>
+          <li>
+            <b>Si no confirmas,</b> borramos lo que escribiste 48 horas después de mandarte el enlace.
+          </li>
+          <li>
+            <b>Si te das de baja,</b> borramos en ese momento tu correo y tu lista de nuestra base. Las copias
+            automáticas de Cloudflare se borran solas en 7 días y el registro de Resend en 30.
+          </li>
+          <li>
+            <b>Si tu correo ya no existe o marcas un aviso como spam,</b> te damos de baja. Resend conserva
+            esa dirección para no volver a escribirle.
+          </li>
+        </ul>
+        <p>Cada aviso trae un enlace para cambiar tu lista y otro para darte de baja.</p>
+      </Fragment>
+    )}
+
     <h2 id="visitas">Cómo contamos las visitas</h2>
     <p>
       Usamos <a href="https://vercel.com/docs/analytics/privacy-policy">Web Analytics, de Vercel</a>, para
@@ -89,12 +132,12 @@ const CAMBIO = '2026-12-23';
       </li>
       <li>
         <b>Qué no le mandamos:</b> lo que buscas, lo que marcas en “¿Quién tiene tus datos?” ni lo que
-        escribes en un formulario.
+        escribes en un formulario{ALERTAS_ABIERTAS && ' o al pedir alertas'}.
       </li>
     </ul>
     <p>
       <b>La página para reportar un caso no se cuenta.</b> Si de ahí pasas a otra página, tampoco le decimos
-      que vienes de Reportar.
+      que vienes de Reportar.{ALERTAS_ABIERTAS && ' La página de tus alertas tampoco se cuenta.'}
     </p>
     <p>No usamos anuncios.</p>
 

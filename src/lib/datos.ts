@@ -5,7 +5,7 @@ import crudo from '@datos/casos.json';
 import ingresosCrudos from '@datos/ingresos.json';
 import respuestasCrudas from '@datos/respuestas.json';
 import { CONTORNOS } from '../data/mapa';
-import { DOMINIOS, MAPA } from '../data/textos';
+import { DOMINIOS } from '../data/textos';
 import {
   Cantidades,
   conCantidad,
@@ -19,6 +19,7 @@ import {
 } from './esquema';
 import { SIN_DUENO, slug } from './vistas';
 
+export { guiasDe } from './guias';
 export { slug };
 export type { Caso, Cifra, Estado, Riesgo } from './esquema';
 
@@ -174,7 +175,6 @@ export function cuenta(lista: Caso[], f: (c: Caso) => string | string[]) {
   return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'));
 }
 
-export const guiasDe = (c: Caso) => Object.keys(MAPA).filter((k) => c.datos.some((d) => MAPA[k]!.test(d)));
 export const entidades = cuenta(casos, grupo).sort((a, b) => a[0].localeCompare(b[0], 'es'));
 
 /** Por qué un caso no entra en las cifras. Conserva su página y su lugar en la lista. */

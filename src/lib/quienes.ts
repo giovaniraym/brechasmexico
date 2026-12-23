@@ -1,5 +1,6 @@
 // “¿Quién tiene tus datos?”: los nombres para marcar y lo que sale al marcarlos. Se dibuja igual al compilar y en el navegador.
 import { masRepetidos, SELLO, sello, sellos } from './piezas';
+import { GRUPOS_DE_MARCAS, MARCAS } from './marcas';
 import { ruta } from './ruta';
 import {
   casosN,
@@ -15,69 +16,7 @@ import {
   type Breve,
 } from './vistas';
 
-/** Nombres de uso diario, por tipo. Cada uno junta los casos donde aparece. */
-export const GRUPOS_DE_MARCAS: [string, [string, RegExp][]][] = [
-  [
-    'Gobierno',
-    [
-      ['SAT', /\bSAT\b/],
-      ['IMSS', /\bIMSS\b/],
-      ['INE', /\bINE\b/],
-      ['ISSSTE', /ISSSTE/],
-      ['Infonavit', /Infonavit/],
-      ['SEP', /\bSEP\b/],
-      ['CURP (RENAPO)', /RENAPO|^IMSS y otras/],
-      ['CFE', /^CFE/],
-      ['Pemex', /Pemex/],
-      ['Llave CDMX', /Llave CDMX/],
-    ],
-  ],
-  [
-    'Bancos y seguros',
-    [
-      ['BBVA', /BBVA/],
-      ['Banorte', /Banorte/],
-      ['Santander', /Santander/],
-      ['Banco Azteca', /Banco Azteca/],
-      ['American Express', /American Express/],
-      ['Buró de Crédito', /^Buró de Crédito/],
-      ['Quálitas', /Quálitas/],
-      ['Clip', /^Clip$/],
-      ['Bitso', /Bitso/],
-    ],
-  ],
-  [
-    'Teléfono e internet',
-    [
-      ['Telcel', /Telcel/],
-      ['Telmex', /Telmex/],
-      ['Izzi', /Izzi/],
-      ['Virgin Mobile', /Virgin/],
-      ['Facebook', /Facebook/],
-    ],
-  ],
-  [
-    'Compras y viajes',
-    [
-      ['Mercado Libre', /Mercado Libre/],
-      ['Coppel', /Coppel/],
-      ['Ticketmaster', /Ticketmaster/],
-      ['Volaris', /Volaris/],
-      ['Aeroméxico', /Aeroméxico/],
-    ],
-  ],
-  [
-    'Escuela y salud',
-    [
-      ['UNAM', /UNAM/],
-      ['Tec de Monterrey', /^Tecnológico de Monterrey/],
-      ['Hospital Español', /Hospital Español/],
-    ],
-  ],
-];
-
-export const MARCAS = GRUPOS_DE_MARCAS.flatMap(([, l]) => l);
-export const MARCADOS = ['SAT', 'IMSS', 'INE'];
+export { MARCADOS, MARCAS } from './marcas';
 
 export const boton = (k: string, si: boolean) =>
   `<button class="ficha-quien" type="button" data-k="${esc(k)}" aria-pressed="${si}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${esc(k)}</button>`;

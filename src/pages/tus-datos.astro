@@ -1,4 +1,5 @@
 ---
+import Alertas from '../components/Alertas.astro';
 import Pagina from '../layouts/Pagina.astro';
 import { GUIAS } from '../data/textos';
 import { enLista } from '../lib/marcador';
@@ -37,6 +38,7 @@ const guias = guiasPara(suyos(MARCADOS, enLista));
         <i class="ic down"></i>
       </a>
     </div>
+    <Alertas marcados={MARCADOS} />
     <div id="saldo" set:html={saldo(MARCADOS, enLista)} />
     <section class="accion-caso" id="que-hacer">
       <h2>¿Te afecta?</h2>

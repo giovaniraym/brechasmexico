@@ -75,7 +75,7 @@ const jsonld = enScript({
   tipo="article"
 >
   <script slot="head" type="application/ld+json" is:inline set:html={jsonld} />
-  <article class="w una">
+  <article class="w una" data-estado={c.estado}>
     <a class="regresa" href={ruta('/casos/')}>
       <i class="ic back"></i>Todos los casos
     </a>

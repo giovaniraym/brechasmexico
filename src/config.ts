@@ -12,6 +12,8 @@ export const SITIO = {
     reportes: 'reportes@brechasmexico.com',
     correcciones: 'correcciones@brechasmexico.com',
     privacidad: 'privacidad@brechasmexico.com',
+    // Desde aquí salen las alertas. Se envían con Resend: ver docs/alertas.md.
+    alertas: 'alertas@brechasmexico.com',
   },
   // Quién responde por los datos que manda la gente. Su domicilio va en el archivo .env.
   responsable: { nombre: 'Giovani Ramirez' },
