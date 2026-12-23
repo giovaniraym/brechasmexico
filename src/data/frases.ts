@@ -20,6 +20,19 @@ const revisados = cuenta(negados, (c) => c.aviso.negativa!.explica === 'consta')
 const concluidos = cuenta(recientes, (c) => c.investigacion.estado === 'concluida');
 const sinDenuncia = cuenta(recientes, (c) => c.investigacion.estado === 'no-localizada');
 
+/** En cuántos casos localizamos un aviso. Lo usan la tabla de frases y Cifras oficiales. */
+export const AVISOS = {
+  casos: base.length,
+  avisados,
+  parciales: cuenta(base, (c) => c.aviso.personas.estado === 'consta' && c.aviso.personas.parcial),
+  empresas: base.length - publicos.length,
+  empresasAvisaron: avisados - cuenta(publicos, (c) => c.aviso.personas.estado === 'consta'),
+  publicos: publicos.length,
+  publicosAvisaron: cuenta(publicos, (c) => c.aviso.personas.estado === 'consta'),
+  alaAutoridad,
+  aOtra,
+};
+
 const seVe = (a: number, b: number) =>
   a / b < 0.1
     ? 'En los hechos casi no se ve.'

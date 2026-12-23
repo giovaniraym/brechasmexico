@@ -522,6 +522,50 @@
           "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-004-2019.pdf"
         ]
       }
+    ],
+    "avisos": [
+      {
+        "caso": "sfp-declaranet-2020",
+        "resolucion": 1,
+        "pagina": 76,
+        "que": "La base tenía datos de 1,628,771 personas. Cuando el INAI lo investigó, se había avisado a 303,281 y faltaban 1,325,490."
+      },
+      {
+        "caso": "sedena-2022",
+        "resolucion": 0,
+        "pagina": 82,
+        "que": "El INAI revisó los datos de una persona. Sedena no presentó prueba de haberle avisado, ni a ella ni al INAI."
+      },
+      {
+        "caso": "conafe-2020",
+        "resolucion": 0,
+        "pagina": 73,
+        "que": "No demostró haber avisado a las personas ni al INAI."
+      },
+      {
+        "caso": "issste-2020",
+        "resolucion": 0,
+        "pagina": 82,
+        "que": "De 45 derechohabientes de un hospital de Pachuca, demostró haber avisado a 9."
+      },
+      {
+        "caso": "embajada-guatemala-2019",
+        "resolucion": 0,
+        "pagina": 90,
+        "que": "Avisó a quienes seguían en la embajada. No demostró haber avisado a todos los que ya se habían ido."
+      },
+      {
+        "caso": "imjuve-2023",
+        "resolucion": 0,
+        "pagina": 36,
+        "que": "Avisó a 9,305 personas, pero después de que el INAI le pidió información."
+      },
+      {
+        "caso": "colbach-2024",
+        "resolucion": 0,
+        "pagina": 18,
+        "que": "Avisó al INAI el 15 de abril y a las personas hasta el 27 de mayo. El plazo era de 72 horas."
+      }
     ]
   }
 }

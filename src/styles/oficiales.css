@@ -39,8 +39,32 @@
   color: var(--grave);
 }
 
-.oficiales .contra + h2 {
-  margin-top: 48px;
+.oficiales h3 + .contra {
+  margin-top: 16px;
+}
+
+.oficiales .contra + .aclara {
+  max-width: 66ch;
+  margin-top: 18px;
+}
+
+.sin-aviso {
+  margin: 24px 0 16px;
+  border-top: 1px solid var(--tinta);
+}
+
+.sin-aviso li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 84px;
+  gap: 4px 28px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--linea);
+  line-height: 1.45;
+}
+
+.sin-aviso li > a {
+  font-size: 15px;
+  text-align: right;
 }
 
 .oficiales > .fuentes {
@@ -279,6 +303,15 @@
 
   .contra .falta {
     padding: 22px 0 26px 16px;
+  }
+
+  .sin-aviso li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sin-aviso li > a {
+    justify-self: start;
+    text-align: left;
   }
 
   .anios-bx summary {

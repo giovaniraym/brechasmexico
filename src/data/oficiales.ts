@@ -33,6 +33,17 @@ export const TOTAL_BANXICO = {
 /** Las resoluciones contra instituciones públicas que localizamos, y los casos en los que hubo una filtración. */
 export const INAI = datos.inai;
 
+/** Los casos en los que el INAI concluyó que no se avisó a las personas, no a todas o no a tiempo. */
+export const SIN_AVISO = INAI.avisos.map((a) => {
+  const c = INAI.casos.find((x) => x.caso === a.caso)!;
+  return {
+    ...a,
+    entidad: c.entidad,
+    anio: a.caso.slice(-4),
+    url: `${c.resoluciones[a.resolucion]}#page=${a.pagina}`,
+  };
+});
+
 /** Segundo Informe de Labores 2025-2026, en la copia de la Secretaría de Gobernación. */
 export const INFORME_SABG =
   'http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/10/asun_5151046_20261006_1791324268.pdf';

@@ -31,3 +31,10 @@ test('las partes de las resoluciones del INAI suman el total', () => {
     filtraciones,
   );
 });
+
+test('cada falta de aviso apunta a una resolución de la lista', () => {
+  for (const a of datos.inai.avisos) {
+    const caso = datos.inai.casos.find((c: { caso: string }) => c.caso === a.caso);
+    assert.ok(caso?.resoluciones[a.resolucion], a.caso);
+  }
+});

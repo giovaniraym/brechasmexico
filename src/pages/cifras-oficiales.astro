@@ -1,7 +1,8 @@
 ---
-// Lo que publican Banxico, la Secretaría Anticorrupción y el INAI, y lo que le falta a cada cifra.
+// Si de verdad avisan cuando se filtran datos, y lo que publican Banxico, la Secretaría Anticorrupción y el INAI.
+import { AVISOS } from '../data/frases';
 import { enlaceLey } from '../data/leyes';
-import { BANXICO, CORTE_BANXICO, INAI, INFORME_SABG, TOTAL_BANXICO } from '../data/oficiales';
+import { BANXICO, CORTE_BANXICO, INAI, INFORME_SABG, SIN_AVISO, TOTAL_BANXICO } from '../data/oficiales';
 import Pagina from '../layouts/Pagina.astro';
 import { casos, fecha, numero } from '../lib/datos';
 import { barra } from '../lib/marcador';
@@ -23,11 +24,90 @@ const partes = [
 
 <Pagina
   titulo="Cifras oficiales"
-  h1="¿Cuántas filtraciones hay en México? No hay cifra oficial"
-  bajada="No localizamos ninguna autoridad que publique el total. Esto es lo que sí publican, y lo que le falta a cada cifra."
-  descripcion="No localizamos ninguna autoridad que publique cuántas filtraciones de datos hay en México. Esto sí publican Banxico, la Secretaría Anticorrupción y el INAI."
+  h1="¿De verdad te avisan cuando filtran tus datos?"
+  bajada={`La ley obliga a avisarte si te afecta de forma significativa. En ${AVISOS.casos - AVISOS.avisados} de ${AVISOS.casos} casos confirmados no localizamos que lo hicieran.`}
+  descripcion="La ley obliga a avisarte cuando filtran tus datos. Revisamos en cuántos casos consta que lo hicieron, si avisaron a la autoridad y qué cifras oficiales hay en México."
 >
+  <section class="w oficiales" id="avisan">
+    <dl class="contra">
+      <div>
+        <dt>Empresas</dt>
+        <dd>
+          {AVISOS.empresasAvisaron} de {AVISOS.empresas}
+        </dd>
+        <dd>
+          casos en los que localizamos un aviso a las personas.{' '}
+          <a href={enlaceLey('federal', 19)}>Ley federal, artículo 19</a>.
+        </dd>
+      </div>
+      <div class="falta">
+        <dt>Gobierno y partidos</dt>
+        <dd>
+          {AVISOS.publicosAvisaron} de {AVISOS.publicos}
+        </dd>
+        <dd>
+          casos en los que localizamos un aviso a las personas.{' '}
+          <a href={enlaceLey('general', 34)}>Ley general, artículo 34</a>.
+        </dd>
+      </div>
+    </dl>
+    <p class="aclara">
+      Son los casos confirmados desde 2020 en los que se sabe qué datos salieron. En {AVISOS.parciales} de los{' '}
+      {AVISOS.avisados} con aviso, solo se avisó a una parte. Muchas veces quien dice que avisó es la propia
+      entidad.
+    </p>
+    <p class="nota">
+      Que no lo localicemos no prueba que no avisaran: pudieron hacerlo en privado. Si te llegó un aviso,{' '}
+      <a href={ruta('/correccion/')}>dinos cuál</a> y lo corregimos.
+    </p>
+  </section>
+
+  <section class="w oficiales" id="no-avisaron">
+    <h2>En {SIN_AVISO.length} casos, el INAI concluyó que fallaron</h2>
+    <p class="baja">
+      Aquí no es que falte el dato. La autoridad revisó y resolvió que no demostraron haber avisado a las
+      personas, que no fue a todas o que fue tarde.
+    </p>
+    <ul class="sin-aviso">
+      {SIN_AVISO.map((a) => (
+        <li>
+          <b>{existe(a.caso) ? <a href={ruta(`/caso/${a.caso}/`)}>{a.entidad}</a> : a.entidad}</b>
+          <span>{a.que}</span>
+          <a href={a.url} aria-label={`Resolución sobre ${a.entidad}, página ${a.pagina}`}>
+            Página {a.pagina}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="aclara">
+      Son resoluciones de 2019 a 2024, todas contra instituciones públicas. No sabemos si después avisaron a
+      quienes faltaban.
+    </p>
+  </section>
+
   <section class="w oficiales" id="total">
+    <h2>
+      ¿Y a la autoridad? Consta en {AVISOS.alaAutoridad} de {AVISOS.publicos}
+    </h2>
+    <p class="baja">
+      Son los casos de gobierno y partidos en los que localizamos un aviso a la autoridad de datos. En otros{' '}
+      {AVISOS.aOtra} consta un aviso o una denuncia ante otra, como una fiscalía.
+    </p>
+    <ul class="fuentes">
+      <li>
+        <b>Las instituciones públicas</b> deben avisarle si la filtración te afecta de forma significativa.{' '}
+        <a href={enlaceLey('general', 34)}>Ley general, artículo 34</a>.
+      </li>
+      <li>
+        <b>Las empresas</b> solo tienen que avisarte a ti. La ley no les pide avisar a la autoridad de datos.{' '}
+        <a href={enlaceLey('federal', 19)}>Ley federal, artículo 19</a>.
+      </li>
+      <li>
+        <b>La autoridad</b> no tiene que publicar cuántos avisos le llegan, hasta donde vimos. No localizamos
+        esa obligación en ninguna de las dos leyes.
+      </li>
+    </ul>
+    <h3>Por eso no se sabe el total</h3>
     <dl class="contra">
       <div>
         <dt>España, en 2025</dt>
@@ -49,21 +129,6 @@ const partes = [
         </dd>
       </div>
     </dl>
-    <h2>Por qué no se sabe</h2>
-    <ul class="fuentes">
-      <li>
-        <b>Las empresas</b> solo tienen que avisarte a ti. La ley no les pide avisar a la autoridad de datos.{' '}
-        <a href={enlaceLey('federal', 19)}>Ley federal, artículo 19</a>.
-      </li>
-      <li>
-        <b>Las instituciones públicas</b> sí deben avisar también a la autoridad, si te afecta de forma
-        significativa. <a href={enlaceLey('general', 34)}>Ley general, artículo 34</a>.
-      </li>
-      <li>
-        <b>La autoridad</b> no tiene que publicar cuántos avisos le llegan, hasta donde vimos. No localizamos
-        esa obligación en ninguna de las dos leyes.
-      </li>
-    </ul>
     <p class="pide">
       Bastaría con publicar cada mes cuántos avisos llegan, de qué sector y a cuántas personas afectan.
     </p>
