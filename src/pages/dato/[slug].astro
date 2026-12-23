@@ -1,0 +1,19 @@
+---
+import { GUIAS, MAPA } from '../../data/textos';
+import Pagina from '../../layouts/Pagina.astro';
+import { contados, casosN, slug, tiposDeDato } from '../../lib/datos';
+import { breve } from '../../lib/marcador';
+import { ruta } from '../../lib/ruta';
+import { item } from '../../lib/vistas';
+export const getStaticPaths = () => tiposDeDato.map(([d]) => ({ params: { slug: slug(d) }, props: { d } }));
+const { d } = Astro.props as { d: string };
+const l = contados.filter((c) => c.datos.includes(d));
+const guia = Object.keys(MAPA).find((k) => MAPA[k]!.test(d));
+const conf = l.filter((c) => c.estado === 'confirmada').length;
+---
+<Pagina titulo={`Casos con ${d}`} h1={d} bajada={`${casosN(l.length)} ${l.length === 1 ? 'menciona' : 'mencionan'} este dato. ${conf ? `En ${conf} la entidad o una autoridad reconoce el incidente.` : 'En ninguno la entidad o una autoridad lo reconoce.'}`}>
+  <div class="w">
+    {guia && <a class="boton" href={ruta(`/guias/${guia}/`)}>{GUIAS[guia]!.t}: qué hacer</a>}
+    <div class="lista" set:html={l.map((c) => item(breve(c))).join('')} />
+  </div>
+</Pagina>

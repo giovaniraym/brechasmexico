@@ -1,0 +1,63 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import { casos, CONTEO, contados, cuantosFalta, desmentidos, ESTADO, medio, reclamos, supuestos, type Estado as T } from '../lib/datos';
+import { ruta } from '../lib/ruta';
+const entre = (a: string, b: string) => casos.filter((c) => c.fecha.slice(0, 4) >= a && c.fecha.slice(0, 4) <= b).length;
+const viejos = entre('2000', '2009');
+const una = cuantosFalta('fuente', casos);
+const publimetro = casos.filter((c) => c.fuentes.every((u) => medio(u).startsWith('Publimetro'))).length;
+---
+<Pagina titulo="Cómo trabajamos" h1="Cómo se decide qué entra" bajada="Cada caso necesita una fuente pública. Lo que solo dice un atacante se marca como tal.">
+  <div class="w texto">
+    <div><h2>Qué tan probado está</h2>{(Object.keys(ESTADO) as T[]).map((k) => <><h3>{ESTADO[k].nombre}</h3><p>{ESTADO[k].que}</p></>)}<p>Negarlo no basta para desmentirlo. Un caso pasa a “Desmentido con pruebas” cuando hay algo que se pueda consultar. Entonces conserva su página y su lugar en la lista, con el desmentido en el título, y deja de contar en las cifras. {desmentidos.length === 0 && 'Hoy ninguno cumple.'}</p><p>“Confirmado” quiere decir que hubo un incidente. No confirma la cifra de afectados que diga un atacante, y hay casos confirmados sin datos personales acreditados. A veces la entidad reconoce el ataque, pero no la fuga de datos. Cada caso lo indica.</p></div>
+  </div>
+  <div class="w dos">
+    <div><h2 id="conteo">Qué cuenta en las cifras</h2><p>Entran {contados.length} de los {casos.length} casos. Los ataques en los que no consta que salieran datos personales aparecen en la misma lista y se cuentan aparte. Todos conservan su página y su etiqueta.</p>{Object.entries(CONTEO).map(([k, x]) => <><h3>{x.nombre} ({casos.filter((c) => c.conteo.estado === k).length})</h3><p>{x.que}</p></>)}</div>
+    <div><h2 id="riesgo">Qué mide el riesgo</h2><p>Mide el daño posible por el tipo de dato, no qué tan probado está el caso ni cuánta gente afecta.</p>
+      <h3>Muy alto</h3><p>Salud, biométricos, tarjeta bancaria, víctimas o denunciantes, menores, policías y militares, o una identificación o pasaporte junto con fotografía.</p>
+      <h3>Alto</h3><p>CURP, NSS, identificación, pasaporte, visa, licencia, actas, contraseñas sin cifrar, claves de acceso, cuentas, datos financieros, salario, patrimonio, saldo, domicilio, ubicación, datos judiciales, póliza, tipo de sangre o religión.</p>
+      <h3>Medio</h3><p>Cualquier otro dato personal, como nombre, teléfono, correo o RFC.</p>
+      <h3>Bajo</h3><p>Solo documentos internos, contratos o código.</p>
+      <h3>Sin evaluar</h3><p>No se sabe qué datos salieron o no se acreditan datos personales.</p></div>
+  </div>
+  <div class="w dos">
+    <div><h2>Qué se revisó</h2><ul class="fuentes">
+      <li>El índice diario de Publimetro México, de julio de 2022 a diciembre de 2026.</li>
+      <li>Los boletines semanales de MeFiltraron con sección de México, de octubre de 2025 a diciembre de 2026.</li>
+      <li>DataBreaches.net y Have I Been Pwned.</li>
+      <li>Prensa nacional y estatal, con búsquedas por año, por institución y por tipo de dato.</li>
+      <li>Empresas que operan en México, por sector y por nombre, sobre todo de 2020 a 2026.</li>
+      <li>{reclamos} anuncios de atacantes, uno por uno. En {supuestos.length} solo consta lo que dice el atacante. Van {supuestos.length ? <a href={ruta('/casos/#supuestos')}>al final de la lista</a> : 'al final de la lista'} y no suman.</li>
+      <li>Comunicados del INAI y de gobiernos, avisos a la Bolsa Mexicana de Valores y resoluciones electorales.</li>
+      <li>59 resoluciones del INAI, casi todas sobre organismos públicos, de 2017 a 2024. Pudimos leer 53.</li>
+      <li>Los incidentes que publica Banxico sin nombrar a la institución. Los agrupamos en un caso por año.</li>
+      <li>Ataques que antes dejábamos fuera, como páginas alteradas, caídas y robos de dinero. Ahora entran con su etiqueta y no suman.</li></ul>
+      <p>No se descargó ningún archivo filtrado. Las cifras son de las fuentes citadas.</p></div>
+    <div><h2 id="instituciones">Cómo juntamos los casos por institución</h2><p>Van juntos si son la misma institución o una parte de ella, aunque la prensa use otro nombre. Las secretarías y las policías de un estado o un municipio van con su gobierno. Las fiscalías, los congresos, los tribunales, las universidades y los organismos descentralizados van aparte.</p><p>Si un caso nombra a varias, se le anota a cada una. Si solo se la menciona, o no consta que los datos salieran de ella, el caso sale en su página en un apartado distinto y no se le cuenta.</p></div>
+    <div><h2 id="dinero">Ingresos y presupuestos</h2><p>En cada caso ponemos lo que la entidad maneja al año, cuando localizamos una cifra pública. Sirve para darse una idea de su tamaño. No es su ganancia, y no sabemos cuánto gasta en ciberseguridad.</p><p>Son cifras de 2025 o 2026, no del año del caso. Un presupuesto no es un ingreso, y un gobierno estatal no es lo mismo que una de sus secretarías, así que cada cifra dice qué es y qué abarca. Tampoco dicen nada sobre si el caso está probado.</p></div>
+    <div><h2>Qué falta</h2><ul class="fuentes">
+      <li>{una} de los {casos.length} casos siguen sin una segunda fuente independiente, y {publimetro} dependen solo de Publimetro. Buscamos otra y no la localizamos.</li>
+      <li>Muchos casos parten del trabajo de un periodista, Ignacio Gómez Villaseñor, de Publimetro. En una revisión de 294 casos, en 88 lo mencionan todas las fuentes que pudimos leer. Eso no prueba que sea el único origen.</li>
+      <li>Buscamos en cada caso si alguien lo confirmó, si se investigó y si hubo sanción. “No localizada” quiere decir que no la encontramos, no que no exista.</li>
+      <li>De 2000 a 2009 hay {viejos} {viejos === 1 ? 'caso' : 'casos'}. La ley de datos para empresas es de 2010, y antes casi no quedaba registro público.</li>
+      <li>De 2010 a 2023 hay {entre('2010', '2023')} casos y desde 2024 hay {entre('2024', '9999')}. Hoy más periodistas y firmas siguen el tema, así que la diferencia no prueba por sí sola que haya más ataques.</li>
+      <li>Los estados están cubiertos de manera desigual. Hay más casos de la Ciudad de México, Guanajuato, Yucatán y Jalisco, donde la prensa local sigue el tema.</li>
+      <li>Algunas páginas no se pudieron leer porque son de pago o bloquean el acceso automático.</li>
+      <li>Las cifras cuentan a veces registros, cuentas o documentos, no personas.</li>
+      <li>Si solo se conoce el año, el caso se cuenta en enero.</li></ul></div>
+  </div>
+  <div class="w">
+    <h2 id="logos">Por qué no hay logos</h2>
+    <p>No mostramos logos ni escudos del gobierno. Es una decisión preventiva: la ley no prohíbe informar con ellos, pero la “Ley Antimemes” se aprobó sin una excepción expresa para el periodismo ni la sátira.</p>
+    <p>Tampoco usamos logos de empresas. Este sitio es independiente y no tiene relación con las entidades que aparecen en él.</p>
+    <h2 id="creditos">En qué nos basamos</h2>
+    <p>La organización de este sitio está adaptada de <a href="https://brechas.es">brechas.es</a>, el registro de España que hizo Miguel Ángel Durán, midudev. Su <a href="https://github.com/midudev/brechas.es">código es abierto</a>, con licencia MIT. No participa en este proyecto. Los casos, los datos y los textos de aquí son nuestros.</p>
+    <h2>Qué queda fuera</h2><ul class="fuentes">
+      <li>Los anuncios de atacantes que alguien desmintió o que no son de México.</li>
+      <li>Cuentas de redes sociales robadas y mensajes falsos. No muestran que una institución perdiera datos.</li>
+      <li>La multa de 42.8 millones a la Federación Mexicana de Futbol por el Fan ID. Fue por el uso de datos, no por una brecha.</li>
+      <li>El caso Vivanuncios de 2015. DataBreaches corrigió su nota porque un competidor había copiado los datos.</li>
+      <li>Incidentes mundiales sin alcance conocido en México, como el de Adidas en 2025.</li>
+      <li>Listas de contraseñas de equipos infectados, salvo cuando afectaban a un portal público concreto.</li></ul>
+  </div>
+</Pagina>

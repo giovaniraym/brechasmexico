@@ -1,0 +1,39 @@
+name: Falta un caso
+description: Una filtración que ya es pública y no está en el registro.
+title: "Caso: "
+labels: [caso]
+body:
+  - type: markdown
+    attributes:
+      value: "**No pegues datos filtrados,** ni muestras, ni capturas con nombres, ni enlaces a donde se descargan. Este issue es público."
+  - type: input
+    id: entidad
+    attributes:
+      label: ¿De qué institución o empresa?
+    validations:
+      required: true
+  - type: input
+    id: fecha
+    attributes:
+      label: ¿Cuándo se supo?
+      placeholder: Octubre de 2026
+  - type: textarea
+    id: hechos
+    attributes:
+      label: ¿Qué pasó?
+      description: Di qué tipo de datos son, no los datos.
+    validations:
+      required: true
+  - type: textarea
+    id: fuentes
+    attributes:
+      label: Fuentes
+      description: Enlaces públicos, uno por línea.
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Antes de mandarlo
+      options:
+        - label: No incluí datos filtrados ni enlaces a ellos.
+          required: true

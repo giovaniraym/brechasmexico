@@ -1,0 +1,29 @@
+---
+import Buscador from '../../components/Buscador.astro';
+import Pagina from '../../layouts/Pagina.astro';
+import { casosN, llano } from '../../lib/datos';
+import { fila, instituciones, sinInstitucion, TIPOS } from '../../lib/instituciones';
+import { breve } from '../../lib/marcador';
+import { ruta } from '../../lib/ruta';
+import { item, NOMBRE_ESTADO } from '../../lib/vistas';
+const texto = (l: string[]) => [...new Set(llano(l.join(' ')).split(/[^\p{L}\p{N}.]+/u))].join(' ');
+const filtros = [{ d: 'k', nombre: 'tipo', todos: 'Todas', opciones: Object.entries(TIPOS) }];
+---
+<Pagina titulo="Instituciones y empresas" descripcion={`${instituciones.length} instituciones y empresas con filtraciones de datos en México, cada una con sus casos, lo que respondió y sus ingresos o presupuesto.`}>
+  <div class="w">
+    <Buscador vista="/instituciones/" filtros={filtros} />
+    <p id="cuantos" role="status"></p>
+    <p class="leyenda-inst">Cada cuadro es un caso: {Object.entries(NOMBRE_ESTADO).filter(([k]) => instituciones.some((i) => i.casos.some((c) => c.estado === k))).map(([k, n]) => <span><i class={k}></i>{n}</span>)}</p>
+    <div class="rej inst titulos-reg"><button type="button" data-o="a" aria-pressed="false">Quién <i class="ic down"></i></button><button type="button" data-o="n" aria-pressed="true">Casos <i class="ic down"></i></button><button type="button" data-o="f" aria-pressed="false">El último <i class="ic down"></i></button></div>
+    <div class="lista" id="lista" data-uno="institución" data-varios="instituciones">{instituciones.map((i, k) => <div hidden={k >= 40} data-n={i.casos.length} data-f={i.casos[0]!.fecha} data-a={llano(i.nombre)} data-k={i.tipos.join(' ')} data-t={texto([i.nombre, ...i.casos.flatMap((c) => [c.entidad, ...c.estados])])} set:html={fila(i)} />)}</div>
+    <button class="todas" type="button" id="mas"><span>Ver las {instituciones.length}</span> <i class="ic down"></i></button>
+    <p class="pie-reg">Salir más veces no quiere decir que cuiden peor tus datos: de las grandes se sabe más. Las secretarías de un estado van con su gobierno. <a href={ruta('/criterios/#instituciones')}>Cómo las juntamos</a></p>
+    <section class="otra" id="aparte">
+      <h2>De varias a la vez o de origen desconocido</h2>
+      <p>En {casosN(sinInstitucion.length)} no se sabe de quién eran los datos, o se habla de muchas instituciones juntas. No se los anotamos a ninguna.</p>
+      <details><summary class="fila-liga">Ver los {sinInstitucion.length} <i class="ic down"></i></summary>
+        <div class="lista">{sinInstitucion.map((c) => <div data-t={texto([c.entidad, c.titulo, c.hechos])} set:html={item(breve(c))} />)}</div></details>
+    </section>
+  </div>
+</Pagina>
+<script>import '../../scripts/registro';</script>

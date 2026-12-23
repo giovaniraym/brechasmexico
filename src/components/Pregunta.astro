@@ -1,0 +1,22 @@
+---
+// La carta para pedirle a una institución qué datos tuyos tiene, y cómo denunciar si es pública.
+import { art } from '../data/leyes';
+import { carta, conEnlaces, pasoUnAnio, type Caso } from '../lib/datos';
+import { ruta } from '../lib/ruta';
+/** La carta menciona la fecha de este caso. */
+const { c, nombre, dentro } = Astro.props as { c: Caso; nombre: string; /** Va dentro de otro bloque. */ dentro?: boolean };
+const Caja = dentro ? 'div' : 'section';
+const Titulo = dentro ? 'h3' : 'h2';
+---
+<Caja class:list={{ gris: !dentro }} id="preguntar">
+  <Titulo>Pregunta a {nombre} qué tiene de ti</Titulo>
+  <p>Tienes derecho a saber qué datos tuyos guarda y si esto te afectó. Completa la carta y mándala al contacto de su aviso de privacidad.</p>
+  <button class="boton" type="button" data-copiar="#carta">Copiar la carta</button>
+  <details><summary>Ver la carta</summary>
+    <label for="carta" class="oculto">Carta</label><textarea id="carta" rows="12">{carta(c)}</textarea>
+  </details>
+  <details><summary>También puedes pedir que los borren</summary><p>Si ya no los necesitan. Piénsalo antes si es tu seguro social, tu hospital, tu escuela o tu banco: podrías perder acceso a trámites.</p></details>
+  {c.tipo !== 'empresa' && <details><summary>Denunciar ante la autoridad</summary>
+    <p>{pasoUnAnio(c) ? 'Ya pasó un año desde la fecha del caso. La ley da un año para denunciar, con excepciones si la falta continúa. Pregunta a la autoridad antes de descartarlo.' : 'La ley da un año para denunciar, contado desde el día siguiente a los hechos.'} <Fragment set:html={conEnlaces(`${art('general', 116, 'Ley general, artículo 116')}.`)} /> <a href={ruta('/guias/#denunciar')}>Cómo denunciar</a></p>
+  </details>}
+</Caja>

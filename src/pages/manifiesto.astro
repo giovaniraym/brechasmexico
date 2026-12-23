@@ -1,0 +1,20 @@
+---
+import Autoridades from '../components/Autoridades.astro';
+import Tabla from '../components/Tabla.astro';
+import Pagina from '../layouts/Pagina.astro';
+import { ruta } from '../lib/ruta';
+import { pal } from '../lib/vistas';
+---
+<Pagina titulo="Manifiesto" h1="Que nos avisen, que se investigue y que se publique" descripcion="Lo que pedimos cuando se filtran nuestros datos, qué parte ya es ley y qué pasa en los hechos." bajada="Tu CURP no se cambia como una contraseña. Tu historial médico tampoco. Cuando alguien los pierde, el problema te toca a ti, y muchas veces te enteras por las noticias.">
+  <section class="w" id="pedimos">
+    <h2>Si se filtran mis datos</h2>
+    <p class="baja">Primero va lo que ya es ley. La barra muestra en cuántos casos localizamos que se hizo.</p>
+    <Tabla />
+    <p class="baja nota">Es lo que localizamos, y <Fragment set:html={pal('no localizar', 'localizamos')} /> algo no prueba que se incumplió. La obligación empieza cuando la filtración se confirma y te afecta <Fragment set:html={pal('de forma significativa', 'significativa')} />.</p>
+  </section>
+  <section class="w" id="autoridades"><h2>¿Quién es la autoridad?</h2><p class="baja">Depende de quién tenía tus datos.</p><Autoridades /></section>
+  <section class="w dos">
+    <div><h2>Si te pasó</h2><p>Pregunta qué datos tuyos salieron y guarda la respuesta. También puedes denunciar.</p><a class="boton" href={ruta('/guias/')}>Qué hacer</a></div>
+    <div><h2>Si es tu empresa o institución</h2><p>Explica qué pasó y qué haces por las personas afectadas. Publicamos tu respuesta completa, junto al caso.</p><a class="boton" href={ruta('/responder/')}>Responder</a></div>
+  </section>
+</Pagina>

@@ -1,0 +1,12 @@
+---
+import { CONTORNOS, MARCO } from '../data/mapa';
+import { porEstado } from '../lib/marcador';
+const mayor = Math.max(...porEstado.values());
+const tono = (n: number) => (n ? Math.round(14 + 86 * Math.sqrt(n / mayor)) : 0);
+---
+<svg id="mapa" viewBox={MARCO} role="group" aria-label="Casos por estado">
+  {CONTORNOS.map(([e, d]) => {
+    const n = porEstado.get(e) ?? 0;
+    return <path d={d} data-e={e} tabindex="0" role="button" aria-label={`${e}: ${n} casos`} style={`fill:color-mix(in oklab,var(--grave) ${tono(n)}%,var(--placa))`}><title>{e}: {n}</title></path>;
+  })}
+</svg>

@@ -1,0 +1,24 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import { GUIAS } from '../data/textos';
+import { enLista } from '../lib/marcador';
+import { enCorto, guiasPara, MARCADOS, muro, saldo, suyos } from '../lib/quienes';
+import { ruta } from '../lib/ruta';
+const guias = guiasPara(suyos(MARCADOS, enLista));
+---
+<Pagina lectura titulo="¿Quién tiene tus datos?" bajada="Marca a los que tengan los tuyos y mira en qué casos salen. Dejamos tres de ejemplo.">
+  <section class="w">
+    <div class="quienes">
+      <form class="otro" action={ruta('/casos/')}><label class="oculto" for="mio">Busca una empresa o institución</label><input id="mio" name="q" type="search" autocomplete="off" placeholder="Banco, escuela, hospital…" /><button class="boton">Buscar en todos</button><div id="hallados" aria-live="polite"></div></form>
+      <div id="muro" set:html={muro(MARCADOS)} />
+      <p class="pie-quienes"><span id="van" role="status">{MARCADOS.length} marcados, {enCorto(MARCADOS, enLista)}</span><button type="button" id="quitar">Quitar todos</button></p>
+      <a class="flota" id="flota" href="#saldo"><span>Salen en {enCorto(MARCADOS, enLista)}</span><i class="ic down"></i></a>
+    </div>
+    <div id="saldo" set:html={saldo(MARCADOS, enLista)} />
+    <section class="accion-caso" id="que-hacer">
+      <h2>¿Te afecta?</h2><p>Empieza por el dato que tenían de ti.</p>
+      <ul>{Object.entries(GUIAS).map(([k, g]) => <li data-g={k} hidden={!guias.includes(k)} style={`order:${guias.indexOf(k)}`}><a href={ruta(`/guias/${k}/`)}>{g.c} <i class="ic"></i></a></li>)}</ul>
+    </section>
+  </section>
+</Pagina>
+<script>import '../scripts/tus-datos';</script>

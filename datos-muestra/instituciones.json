@@ -1,0 +1,99 @@
+{
+ "instituciones": [
+  {
+   "n": "IMSS",
+   "e": [
+    "IMSS y otras 13 organizaciones",
+    "IMSS Yucatán (personal)"
+   ],
+   "m": [
+    "renapo-2026"
+   ]
+  },
+  {
+   "n": "INE",
+   "e": [
+    "INE"
+   ],
+   "m": [
+    "gobierno-ia-2026"
+   ],
+   "nota": "Hasta 2014 se llamó IFE."
+  },
+  {
+   "n": "Pemex",
+   "e": [
+    "Pemex (refinería Deer Park)"
+   ]
+  },
+  {
+   "n": "Presidencia de la República",
+   "e": [
+    "Presidencia de la República"
+   ]
+  },
+  {
+   "n": "Secretaría Anticorrupción y Buen Gobierno",
+   "e": [
+    "Secretaría de la Función Pública"
+   ],
+   "nota": "Hasta 2024 fue la Secretaría de la Función Pública. TrabajaEn es su portal de plazas."
+  },
+  {
+   "n": "Secretaría de Marina",
+   "e": [
+    "Puerto Inteligente Seguro (Secretaría de Marina)"
+   ]
+  },
+  {
+   "n": "Gobierno de la Ciudad de México",
+   "e": [
+    "Policía Auxiliar de la Ciudad de México"
+   ],
+   "m": [
+    "gobierno-ia-2026"
+   ]
+  },
+  {
+   "n": "Ayuntamiento de Coacalco",
+   "e": [
+    "Municipio de Coacalco"
+   ]
+  },
+  {
+   "n": "Hospital Civil de Guadalajara",
+   "e": [
+    "Hospital Civil de Guadalajara"
+   ]
+  },
+  {
+   "n": "Banorte",
+   "e": [
+    "Banorte"
+   ],
+   "m": []
+  },
+  {
+   "n": "Telcel",
+   "e": [
+    "Telcel"
+   ],
+   "m": []
+  },
+  {
+   "n": "PRI",
+   "e": [
+    "PRI"
+   ]
+  }
+ ],
+ "reparto": {
+  "Gobierno de Sinaloa y Culiacán": [
+   "Gobierno de Sinaloa",
+   "Ayuntamiento de Culiacán"
+  ]
+ },
+ "aparte": [
+  "SAT, INE y gobiernos estatales"
+ ]
+}

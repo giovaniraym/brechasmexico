@@ -1,0 +1,15 @@
+{
+ "sinaloa-2026": {
+  "n": 815553,
+  "unidad": "personas",
+  "nota": "Solo los contribuyentes. Los avalúos y los trabajadores se pueden repetir con ellos."
+ },
+ "kio-2026": {
+  "n": 701175,
+  "unidad": "registros"
+ },
+ "deer-park-2022": {
+  "n": 250,
+  "unidad": "personas"
+ }
+}

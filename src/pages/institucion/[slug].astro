@@ -1,0 +1,85 @@
+---
+import Dinero from '../../components/Dinero.astro';
+import Pregunta from '../../components/Pregunta.astro';
+import Base from '../../layouts/Base.astro';
+import { GUIAS } from '../../data/textos';
+import { casosN, CONFIRMACION, CONTEO, cuenta, datosDe, ESTADO, guiasDe, hablo, respuestasDe, type Caso } from '../../lib/datos';
+import { claseDe, dineroDeInstitucion, instituciones, institucionesDe, terceroDe, type Ficha } from '../../lib/instituciones';
+import { explica } from '../../lib/marcador';
+import { masRepetidos, SELLO, sello, sellos } from '../../lib/piezas';
+import { ruta } from '../../lib/ruta';
+import { fechaCorta, fechaLarga, icono, queSalio, riesgo, une } from '../../lib/vistas';
+export const getStaticPaths = () => instituciones.map((i) => ({ params: { slug: i.slug }, props: { i } }));
+const { i } = Astro.props as { i: Ficha };
+const uno = i.casos.length === 1;
+const ataques = i.casos.filter((c) => c.conteo.estado === 'sin-datos').length;
+/** Los casos donde sí se habla de datos personales. */
+const conDatos = i.casos.filter((c) => c.conteo.estado !== 'sin-datos' && c.estado !== 'desmentida');
+const respondio = i.casos.filter((c) => hablo(c) || respuestasDe(c).length > 0);
+const calladas = i.casos.length - respondio.length;
+const guias = cuenta(i.casos, guiasDe).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
+const dinero = dineroDeInstitucion(i);
+/** Lo que hace falta saber para no leer mal un caso: de qué área es, si hubo un tercero y si se comparte con otras. */
+function aclara(c: Caso) {
+  const otras = institucionesDe(c).filter((x) => x !== i).map((x) => x.nombre);
+  const tercero = terceroDe(c);
+  return [c.entidad !== i.nombre && !otras.length && c.entidad, tercero && `Involucra a un tercero: ${tercero}`, otras.length > 0 && `El mismo caso incluye a ${une(otras)}`].filter(Boolean).join('. ');
+}
+---
+<Base titulo={`${i.nombre}: ${casosN(i.casos.length)} en el registro`} descripcion={`Los casos de ${i.nombre} en el registro, qué datos se mencionan, qué respondió y cuánto dinero maneja.`}>
+  <article class="w una">
+    <a class="regresa" href={ruta('/instituciones/')}><i class="ic back"></i>Todas las instituciones</a>
+    <h1 class="con-icono"><Fragment set:html={icono(claseDe(i))} />{i.nombre}</h1>
+    {i.nota && <p class="baja nota-inst">{i.nota}</p>}
+    <div class="foco">
+      <div class="cuantos">
+        <p class="cifra"><strong>{i.casos.length}</strong><span>{uno ? 'caso en el registro' : 'casos en el registro'}</span></p>
+        <Fragment set:html={sellos(i.casos)} />
+        {ataques > 0 && <p class="ojo">{uno ? 'No consta' : ataques === i.casos.length ? 'En ninguno consta' : `En ${ataques === 1 ? 'uno' : ataques} de ellos no consta`} que salieran datos personales.</p>}
+      </div>
+      <Fragment set:html={masRepetidos(conDatos.map(datosDe))} />
+    </div>
+    <section class="sus-casos">
+      <h2>{uno ? 'Su caso' : 'Sus casos'}</h2>
+      <ol>{i.casos.map((c) => {
+        const nota = aclara(c);
+        return <li class={SELLO[c.estado]}><span class="pal" aria-hidden="true" set:html={sello(c.estado)} />
+          <a href={ruta(`/caso/${c.id}/`)}>
+            <p class="cuando"><time datetime={c.fecha}>{fechaLarga(c)}</time><span>{ESTADO[c.estado].nombre}</span></p>
+            <h3>{c.titulo}</h3>
+            <p class="que">{c.conteo.estado === 'sin-datos' ? CONTEO['sin-datos'].nombre : datosDe(c).length ? queSalio(datosDe(c)) : 'Las fuentes no dicen qué datos'}<Fragment set:html={riesgo(c.riesgo).replace(/>([^<]+)</, (_, t) => `>${t === 'Sin evaluar' ? 'Riesgo sin evaluar' : `Riesgo ${t.toLowerCase()}`}<`)} /></p>
+            {nota && <p class="nota-caso">{nota}</p>}
+          </a></li>;
+      })}</ol>
+    </section>
+    <section class="sus-respuestas">
+      <h2>Qué ha respondido</h2>
+      {[respondio.slice(0, 3), respondio.slice(3)].map((l, k) => {
+        if (!l.length) return;
+        const Caja = k ? 'details' : 'div';
+        return <Caja>{k > 0 && <summary>Ver {l.length === 1 ? 'la otra' : `las otras ${l.length}`}</summary>}{l.map((c) => <div class="dijo">
+          <p><b>{CONFIRMACION[c.confirmacion.estado]}</b>{!uno && <a href={ruta(`/caso/${c.id}/`)}>Caso del {fechaCorta(c)}</a>}</p>
+          <p set:html={explica(c.respuesta)} />
+          {respuestasDe(c).length > 0 && <p>Nos escribió, y su respuesta completa está en el caso.</p>}
+        </div>)}</Caja>;
+      })}
+      {calladas > 0 && <div class="dijo callo"><p>{uno ? 'No localizamos una respuesta.' : respondio.length ? `En ${calladas === 1 ? 'el otro caso' : `los otros ${calladas} casos`} no localizamos una respuesta.` : `No localizamos una respuesta en ninguno de los ${calladas} casos.`}</p></div>}
+    </section>
+    <section class="accion-caso" id="que-hacer">
+      {guias.length > 0 && <><h2>¿Te afecta?</h2><p>Empieza por el dato que tenían de ti.</p><ul>{guias.map((k) => <li><a href={ruta(`/guias/${k}/`)}>{GUIAS[k]!.c} <i class="ic"></i></a></li>)}</ul></>}
+      <div class:list={{ solo: !guias.length }}><Pregunta c={i.casos[0]!} nombre={i.nombre} dentro /></div>
+    </section>
+    {(dinero.cifras.length > 0 || dinero.sinCifra) && <section class="su-dinero">
+      <h2>Cuánto dinero maneja</h2>
+      <dl><Dinero {...dinero} /></dl>
+    </section>}
+    <div class="mas-caso">
+      {i.menciones.length > 0 && <details><summary>También se le menciona en {casosN(i.menciones.length)}</summary><div>
+        <p class="baja">{i.menciones.length === 1 ? 'Es de varias instituciones o no consta que los datos salieran de aquí. No suma en su cuenta.' : 'Son de varias instituciones o no consta que los datos salieran de aquí. No suman en su cuenta.'}</p>
+        {i.menciones.map((c) => <a class="fila-liga" href={ruta(`/caso/${c.id}/`)}>{c.titulo} <i class="ic"></i></a>)}
+      </div></details>}
+      <a class="fila-liga" href={ruta('/responder/')}>¿Trabajas en {i.nombre}? Responde aquí <i class="ic"></i></a>
+      <a class="fila-liga" href={ruta('/correccion/')}>¿Hay un error? Pide una corrección <i class="ic"></i></a>
+    </div>
+  </article>
+</Base>

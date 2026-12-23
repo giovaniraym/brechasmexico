@@ -1,0 +1,40 @@
+---
+// Un formulario de src/lib/formularios.ts. Si el buzón no está abierto, prepara el texto y lo dice.
+import { FORMULARIOS_ABIERTOS, TURNSTILE_PRUEBA } from 'astro:env/server';
+import { SITIO } from '../config';
+import Correo from './Correo.astro';
+import { casos, fecha } from '../lib/datos';
+import { FORMULARIOS, OTRA, TRAMPA, type Campo, type Tipo } from '../lib/formularios';
+import { ruta } from '../lib/ruta';
+const { tipo } = Astro.props as { tipo: Tipo };
+const f = FORMULARIOS[tipo];
+const campos = Object.entries(f.campos as Record<string, Campo>);
+const lista = campos.some(([, c]) => c.tipo === 'caso') ? [...casos].sort((a, b) => a.entidad.localeCompare(b.entidad, 'es')) : [];
+const clave = FORMULARIOS_ABIERTOS ? TURNSTILE_PRUEBA || SITIO.turnstile : '';
+const abierto = !!clave;
+const buzon = tipo === 'reporte' ? 'reportes' : 'correcciones';
+---
+<form class="formulario" data-tipo={tipo} data-clave={clave} data-prueba={!!TURNSTILE_PRUEBA && abierto} data-a={`${TURNSTILE_PRUEBA ? '' : SITIO.api}/api/formularios`} data-listo={f.listo} novalidate>
+  {!abierto && <p class="aparte"><b>El buzón todavía no está abierto.</b> Prepara el texto aquí, cópialo y mándalo a <Correo de={buzon} />.</p>}
+  <noscript><p class="aparte">Este formulario necesita JavaScript.</p></noscript>
+  {campos.map(([k, c]) => (
+    <label>
+      <span>{c.t}{!c.pide && !/si quieres/.test(c.t) && <small> (opcional)</small>}</span>
+      {c.tipo === 'caso' ? <select name={k} required><option value="">Elige uno</option>{tipo === 'correccion' && <option value={OTRA}>Otra página del sitio</option>}{lista.map((x) => <option value={x.id}>{x.entidad}, {fecha(x.fecha, x.prec)}</option>)}</select>
+        : c.tipo === 'elige' ? <select name={k} required={c.pide}><option value="">Elige una</option>{c.opciones!.map((o) => <option>{o}</option>)}</select>
+        : c.tipo ? <input name={k} type={c.tipo === 'correo' ? 'email' : 'text'} maxlength={c.max} required={c.pide} autocomplete={c.tipo === 'correo' ? 'email' : 'off'} />
+        : <textarea name={k} rows="4" maxlength={c.max} required={c.pide}></textarea>}
+    </label>
+  ))}
+  <div class="oculto" aria-hidden="true"><label>Deja esto vacío<input name={TRAMPA} tabindex="-1" autocomplete="off" /></label></div>
+  <div class="humano"></div>
+  <p class="baja">{SITIO.responsable.nombre}, a cargo de {SITIO.nombre}, {tipo === 'respuesta' ? 'usa lo que mandes para comprobar quién responde y publicar la respuesta, con el nombre y cargo de quien firma. El correo no se publica.' : 'usa lo que mandes solo para revisar el caso y contestarte.'} <a href={ruta('/privacidad/')}>Aviso de privacidad</a></p>
+  <button class="boton">{abierto ? f.boton : 'Preparar el texto'}</button>
+  <p class="estado" role="status"></p>
+  <div class="copia" hidden>
+    <label><span>Tu texto</span><textarea id={`copia-${tipo}`} rows="12" readonly></textarea></label>
+    <button class="boton" type="button" data-copiar={`#copia-${tipo}`}>Copiar</button>
+    <p class="baja">{abierto ? 'También puedes mandarlo a' : 'Mándalo a'} <Correo de={buzon} />. Así sí veremos tu dirección de correo.</p>
+  </div>
+</form>
+<script>import '../scripts/formularios';</script>

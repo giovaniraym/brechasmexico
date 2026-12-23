@@ -1,0 +1,11 @@
+---
+import Denunciar from '../../components/Denunciar.astro';
+import { GUIAS } from '../../data/textos';
+import Pagina from '../../layouts/Pagina.astro';
+import { ruta } from '../../lib/ruta';
+---
+<Pagina titulo="Qué hacer si se filtraron tus datos" h1="¿Qué dato salió?" bajada="Cada uno abre un riesgo distinto. Busca el tuyo y empieza por el primer paso.">
+  <div class="w"><ul class="fichas">{Object.entries(GUIAS).map(([k, g]) => <li><a href={ruta(`/guias/${k}/`)}>{g.c}</a></li>)}</ul></div>
+  <Denunciar />
+  <section class="w"><h2>¿Y qué pueden hacer con ellos?</h2><p class="baja">Un dato filtrado sirve para que una mentira suene verdadera.</p><a class="boton" href={ruta('/blog/')}>Ver cómo los usan</a></section>
+</Pagina>

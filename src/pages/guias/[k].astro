@@ -1,0 +1,20 @@
+---
+import Denunciar from '../../components/Denunciar.astro';
+import Entradas from '../../components/Entradas.astro';
+import { GUIAS } from '../../data/textos';
+import Pagina from '../../layouts/Pagina.astro';
+import { entradas } from '../../lib/blog';
+import { conEnlaces } from '../../lib/datos';
+export const getStaticPaths = () => Object.keys(GUIAS).map((k) => ({ params: { k } }));
+const { k } = Astro.params as { k: string };
+const g = GUIAS[k]!;
+const textos = (await entradas()).filter((e) => e.data.guia === k).slice(0, 3);
+---
+<Pagina lectura titulo={g.t} regresa={['/guias/', 'Qué hacer']} bajada={g.i}>
+  <div class="w texto">
+    <ol class="pasos">{g.p.map(([a, b]) => <li><h2>{a}</h2><p set:html={conEnlaces(b)} /></li>)}</ol>
+    <h2>Si ya usaron tus datos</h2><p set:html={conEnlaces(g.u)} />
+  </div>
+  {textos.length > 0 && <section class="w"><h2>Cómo te pueden engañar con esto</h2><Entradas lista={textos} /></section>}
+  <Denunciar />
+</Pagina>

@@ -1,0 +1,10 @@
+---
+import Base from './Base.astro';
+import { ruta } from '../lib/ruta';
+interface Props { titulo: string; h1?: string; bajada?: string; descripcion?: string; indexar?: boolean; /** A dónde regresa, si no es la portada. */ regresa?: [string, string]; /** Una sola columna angosta, para leer de corrido. */ lectura?: boolean }
+const { titulo, h1 = titulo, bajada, descripcion = bajada, indexar, regresa = ['/', 'Portada'], lectura } = Astro.props;
+---
+<Base titulo={titulo} descripcion={descripcion} indexar={indexar} lectura={lectura}>
+  <div class="w titular"><a class="regresa" href={ruta(regresa[0])}><i class="ic back"></i>{regresa[1]}</a><h1>{h1}</h1>{bajada && <p class="lead">{bajada}</p>}</div>
+  <slot />
+</Base>

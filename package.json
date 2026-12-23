@@ -1,0 +1,43 @@
+{
+  "name": "brechas-mexico",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Registro ciudadano de filtraciones de datos personales en México: web, formularios y servidor MCP.",
+  "homepage": "https://brechasmexico.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giovaniraym/brechasmexico.git"
+  },
+  "bugs": "https://github.com/giovaniraym/brechasmexico/issues",
+  "license": "MIT",
+  "author": "Giovani Ramirez",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && node scripts/enlaces.mjs",
+    "preview": "astro preview",
+    "leyes": "node scripts/leyes.mjs",
+    "test": "node --test pruebas/*.test.ts",
+    "probar": "astro build && wrangler dev --assets dist",
+    "publicar": "node scripts/publicar.mjs",
+    "bd": "node scripts/bd.mjs",
+    "bd:local": "node --env-file=scripts/local.env scripts/bd.mjs",
+    "worker": "wrangler deploy",
+    "vercel": "node scripts/vercel.mjs && npm run build && node scripts/listo.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

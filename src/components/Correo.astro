@@ -1,0 +1,6 @@
+---
+import { SITIO } from '../config';
+const { de } = Astro.props as { de: keyof typeof SITIO.correos };
+const correo = SITIO.correos[de];
+---
+<a href={`mailto:${correo}`}>{correo}</a>

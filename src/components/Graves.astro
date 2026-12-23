@@ -1,0 +1,17 @@
+---
+// Los casos más graves del último año, con la misma regla para todos.
+import cortos from '@datos/cortos.json';
+import { datosDe, graves } from '../lib/datos';
+import { ruta } from '../lib/ruta';
+import { clase, fechaCorta, icono, NOMBRE_ESTADO, queSalio, riesgo } from '../lib/vistas';
+/** Qué salió, en pocas palabras. Si falta uno, se arma con sus datos. */
+const CORTOS: Record<string, string> = cortos;
+---
+<section class="w graves" id="graves">
+  <h2>Los más graves del último año</h2>
+  <div class="tira">{graves.slice(0, 4).map((c) => <a class="grave" href={ruta(`/caso/${c.id}/`)}>
+    <strong><Fragment set:html={icono(clase(c))} />{c.entidad}</strong>
+    <span class="expuesto"><span>{CORTOS[c.id] ?? queSalio(datosDe(c))}</span></span>
+    <span class="datos"><Fragment set:html={riesgo(c.riesgo)} /><time datetime={c.fecha}>{fechaCorta(c)}</time><small>{NOMBRE_ESTADO[c.estado]}</small></span>
+  </a>)}</div>
+</section>

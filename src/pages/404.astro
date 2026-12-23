@@ -1,0 +1,7 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import { ruta } from '../lib/ruta';
+---
+<Pagina titulo="Esta página no existe" bajada="Puede que el caso cambiara de dirección o que el enlace esté incompleto." indexar={false}>
+  <div class="w"><a class="boton" href={ruta('/casos/')}>Ver los casos</a></div>
+</Pagina>

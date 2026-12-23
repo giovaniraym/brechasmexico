@@ -1,0 +1,27 @@
+---
+import { FRASES, nivel } from '../data/frases';
+import { explica } from '../lib/marcador';
+import { pal } from '../lib/vistas';
+/** Cuántas frases mostrar. Sin este dato salen todas. */
+const { max } = Astro.props as { max?: number };
+const frase = (t: string) => t.replace('la autoridad,', `la ${pal('autoridad', 'autoridades')},`);
+---
+<div class="cab" aria-hidden="true"><span>Qué queremos</span><span>¿Ley o propuesta?</span><span>En la realidad</span></div>
+<ol id="frases">
+  {FRASES.slice(0, max).map((f) => {
+    const Caja = f.detalle ? 'details' : 'div';
+    const Fila = f.detalle ? 'summary' : 'div';
+    return (
+      <li><Caja name={f.detalle ? 'frase' : undefined}>
+        <Fila class="f">
+          <span class="t" set:html={frase(f.t)} />
+          <span class:list={['sello', { ley: f.sello === 'Ya es ley' }]}><b>{f.sello}</b>{f.para && <small>{f.para}</small>}{f.detalle && <u>Ver artículo</u>}</span>
+          <span class="real">{f.real
+            ? <><span class="g n">{f.real.a} de {f.real.b}</span> <span>{f.real.de}</span><i class={nivel(f.real)} style={`--p:${(f.real.a / f.real.b) * 100}%`}></i><small>{f.real.nota}</small></>
+            : <Fragment set:html={explica(f.dicho!)} />}</span>
+        </Fila>
+        {f.detalle && <p set:html={explica(f.detalle)} />}
+      </Caja></li>
+    );
+  })}
+</ol>

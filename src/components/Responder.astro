@@ -1,0 +1,23 @@
+---
+// Lo que contesta la propia entidad. Si no ha escrito, el caso le ofrece el espacio.
+import { fecha, respuestasDe, type Caso } from '../lib/datos';
+import { ruta } from '../lib/ruta';
+const { c } = Astro.props as { c: Caso };
+const l = respuestasDe(c);
+---
+{l.length ? (
+  <section class="gris" id="respuesta">
+    {l.map((r) => (
+      <>
+        <h2>Lo que responde {c.entidad}</h2>
+        {r.texto.split('\n\n').map((p) => <p>{p}</p>)}
+        <p class="baja">{r.firma}, {fecha(r.fecha, 'dia', true)}. {r.comprobada}.{r.enlace && <> <a href={r.enlace}>Ver la original</a></>}</p>
+      </>
+    ))}
+  </section>
+) : (
+  <details id="respuesta"><summary>¿Trabajas en {c.entidad}? Responde aquí</summary>
+    <p>Aún no hemos contactado a esta entidad. Si nos escribe, publicaremos aquí su respuesta completa.</p>
+    <a class="boton" href={ruta(`/responder/?caso=${c.id}`)}>Responder</a>
+  </details>
+)}

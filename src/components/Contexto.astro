@@ -1,0 +1,38 @@
+---
+// Las cifras de la portada. Salen del registro al compilar.
+import { cuenta, datosDe, recientes } from '../lib/datos';
+import { barra, breves, infracciones, multas } from '../lib/marcador';
+import { ruta } from '../lib/ruta';
+import { ANIOS, casosN, GRUPOS, grupoDe, MES, porMes } from '../lib/vistas';
+const n = recientes.length;
+const claves = [
+  [n, 'casos con datos personales desde 2020'],
+  [barra.todos, 'mencionan CURP, NSS, identificación o biométricos, que no se cambian como una contraseña'],
+  [infracciones, 'en los que localizamos una infracción declarada'],
+  [multas, 'multas por estos casos que sigan en pie, según lo que localizamos'],
+] as const;
+const serie = ANIOS.map((a) => {
+  const l = breves.filter((c) => c.fecha.startsWith(a));
+  return { a, total: l.length, meses: porMes(l).map((m) => m.length) };
+});
+const mayor = Math.max(...serie.flatMap((s) => s.meses));
+const datos = cuenta(recientes, datosDe).slice(0, 6);
+const quienes = Object.entries(GRUPOS).map(([k, t]) => [k === 'gob' ? 'Gobierno y partidos' : t, breves.filter((c) => grupoDe(c) === k).length] as const).sort((a, b) => b[1] - a[1]);
+---
+<section class="w"><div class="parte" id="contexto">
+  <h2>El contexto, en cifras</h2>
+  <dl class="claves">{claves.map(([k, t]) => <div><dt>{t}</dt><dd>{k}</dd></div>)}</dl>
+  <figure class="grafica">
+    <h3>Casos por mes</h3>
+    <p class="aclara">Abajo de cada año está su total. Son los que localizamos, y hoy más gente sigue el tema, así que no prueba por sí solo que haya más ataques.</p>
+    <div class="columnas">
+      {serie.map((s) => <ol aria-label={`${s.a}: ${casosN(s.total)}`}>{s.meses.map((m, i) => <li style={`height:${(m / mayor) * 100}%`} title={`${MES[i]} de ${s.a}: ${casosN(m)}`} />)}</ol>)}
+      {serie.map((s) => <div aria-hidden="true"><b>{s.a}</b><span>{s.total}</span></div>)}
+    </div>
+  </figure>
+  <div class="pareja">
+    <figure class="grafica"><h3>Los datos que más se mencionan</h3><p class="aclara">Un caso puede mencionar varios.</p><ul class="medidas">{datos.map(([d, k]) => <li><span>{d}</span><b>{k}</b><i style={`--p:${(k / n) * 100}%`} /></li>)}</ul></figure>
+    <figure class="grafica"><h3>De quién son</h3><p class="aclara">De los {n} casos desde 2020.</p><ul class="medidas quienes">{quienes.map(([d, k]) => <li><span>{d}</span><b>{k}</b><i style={`--p:${(k / n) * 100}%`} /></li>)}</ul></figure>
+  </div>
+  <a class="subrayado" href={ruta('/cifras/')}>Ver todas las cifras y el mapa <i class="ic"></i></a>
+</div></section>

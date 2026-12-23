@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "paths": { "@datos/*": ["./datos/*", "./datos-muestra/*"] } },
+  "include": [".astro/types.d.ts", "src/**/*", "worker/**/*"],
+  "exclude": ["dist"]
+}

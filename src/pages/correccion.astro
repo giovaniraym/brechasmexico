@@ -1,0 +1,20 @@
+---
+import Correo from '../components/Correo.astro';
+import Formulario from '../components/Formulario.astro';
+import Pagina from '../layouts/Pagina.astro';
+import { ruta } from '../lib/ruta';
+---
+<Pagina lectura titulo="Pedir una corrección" bajada="Si encontraste un error en un caso, dinos cuál es y cómo se comprueba.">
+  <div class="w dos">
+    <Formulario tipo="correccion" />
+    <div>
+      <h2>Qué hacemos con esto</h2>
+      <p>Lo comparamos con las fuentes del caso. Si se sostiene, lo corregimos.</p>
+      <p>No mandes contraseñas ni datos personales de nadie.</p>
+      <p>Si prefieres el correo, escribe a <Correo de="correcciones" />.</p>
+      <h2>¿Eres la entidad del caso?</h2>
+      <p>Puedes dar tu versión completa. Se publica dentro del caso, sin editarla.</p>
+      <a class="boton" href={ruta('/responder/')}>Responder como entidad</a>
+    </div>
+  </div>
+</Pagina>

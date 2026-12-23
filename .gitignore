@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+.wrangler
+.dev.vars
+.env*
+!.env.example
+# El registro completo. Solo datos-muestra/ va en el repositorio.
+/datos/
+/editar/
+/respaldos/

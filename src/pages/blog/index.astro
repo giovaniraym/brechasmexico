@@ -1,0 +1,25 @@
+---
+// Cada grupo enseña tres textos con foto y los demás solo con su título, para no alargar la página.
+import Engano from '../../components/Engano.astro';
+import Entradas from '../../components/Entradas.astro';
+import Pagina from '../../layouts/Pagina.astro';
+import { entradas, GRUPOS_BLOG, type Entrada } from '../../lib/blog';
+import { ruta } from '../../lib/ruta';
+const l = await entradas();
+const grupos = Object.keys(GRUPOS_BLOG) as Entrada['data']['grupo'][];
+---
+<Pagina titulo="Blog: qué hacen con tus datos" h1="¿Qué hacen con tus datos?" bajada="Un dato filtrado sirve para que una mentira suene verdadera. Aquí está cómo pasa y cómo cuidarte.">
+  {l.length === 0 && <div class="w"><p class="baja">Todavía no hay textos.</p></div>}
+  <div class="w"><p class="saltos">{grupos.map((g) => <a href={`#grupo-${g}`}>{GRUPOS_BLOG[g]}</a>)}</p></div>
+  <Engano />
+  {grupos.map((g) => {
+    const suyos = l.filter((e) => e.data.grupo === g);
+    return suyos.length > 0 && (
+      <section class="w" id={`grupo-${g}`}>
+        <h2>{GRUPOS_BLOG[g]}</h2>
+        <Entradas lista={suyos.slice(0, 3)} />
+        {suyos.length > 3 && <ul class="titulos">{suyos.slice(3).map((e) => <li><a href={ruta(`/blog/${e.id}/`)}>{e.data.titulo}</a></li>)}</ul>}
+      </section>
+    );
+  })}
+</Pagina>

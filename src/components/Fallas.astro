@@ -1,0 +1,37 @@
+---
+// Cuántas fallas se publican cada mes en el mundo. Lo punteado es una estimación del mes que no ha terminado.
+import { CORTE, MES_ESTIMADO, MESES, POR_MES, TOTALES } from '../data/cve';
+import { fecha, numero } from '../lib/datos';
+const TOPE = 25_000;
+const anios = Object.keys(POR_MES);
+const fin = MESES.length - 1;
+const x = (i: number) => i / fin;
+const linea = (de: number, a: number) => MESES.slice(de, a + 1).map((n, i) => `${i ? 'L' : 'M'}${((de + i) / fin) * 1000} ${1000 - (n / TOPE) * 1000}`).join('');
+const y = (n: number) => 1000 - (n / TOPE) * 1000;
+const este = fin - 11; // Enero del último año.
+const previo = fin - 1;
+const visto = MESES[previo]!;
+const sube = linea(este, previo);
+const mes = (i: number) => fecha(`${anios[Math.floor(i / 12)]}-${String((i % 12) + 1).padStart(2, '0')}-01`, 'mes', true);
+---
+<figure class="grafica fallas">
+  <h3>Fallas de seguridad (CVE) publicadas por mes</h3>
+  <p class="aclara">En todo el mundo, desde {anios[0]}. Una falla no es una filtración, es una puerta que alguien puede usar.</p>
+  <div class="plano" role="img" aria-label={`De ${numero(MESES[0]!)} fallas en ${mes(0)} a ${numero(visto)} en ${mes(previo)}. La subida más fuerte es la de ${anios.at(-1)}.`} data-meses={MESES.join()} data-desde={anios[0]} data-estimado={MES_ESTIMADO}>
+    {[0, 5, 10, 15, 20, 25].map((n) => <div class="y" style={`--h:${(n * 1000) / TOPE}`}><span>{n ? `${n} mil` : 0}</span></div>)}
+    {anios.map((a, i) => i % 5 === 0 && <div class="x" style={`--x:${x(i * 12)}`}>{a}</div>)}
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path class="bajo" d={`${sube}V1000H${x(este) * 1000}Z`} />
+      <path d={linea(0, este)} />
+      <path class="sube" d={sube} />
+      <path class="estima" d={`M${x(previo) * 1000} ${y(visto)}L1000 ${y(MES_ESTIMADO)}`} />
+    </svg>
+    <i class="punto" style={`--x:${x(previo)};--h:${visto / TOPE}`}></i>
+    <i class="punto hueco" style={`--x:1;--h:${MES_ESTIMADO / TOPE}`}></i>
+    <div class="dice" style={`--x:1;--h:${MES_ESTIMADO / TOPE}`}><b>{Math.round(MES_ESTIMADO / 1000)} mil</b>{mes(fin)}, estimado</div>
+    <div class="dice" style={`--x:${x(previo)};--h:${visto / TOPE}`}><b>{numero(visto)}</b>{mes(previo)}</div>
+  </div>
+  <p class="aclara">Lo punteado es una cuenta nuestra: lo que habría en {mes(fin)} si sigue el ritmo de sus primeros {Number(CORTE.slice(8))} días. Datos de la <a href="https://nvd.nist.gov/">NVD</a>, al {fecha(CORTE)}.</p>
+  <details><summary>Ver el total de cada año</summary><dl>{[...TOTALES].reverse().map(([a, n]) => <div><dt>{a}</dt><dd>{numero(n)}</dd></div>)}</dl></details>
+</figure>
+<script>import '../scripts/fallas';</script>

@@ -1,0 +1,46 @@
+---
+import Mapa from '../components/Mapa.astro';
+import Pagina from '../layouts/Pagina.astro';
+import { actualizado, porAclarar } from '../lib/datos';
+import { barra, enLista, infracciones, multas, porEstado } from '../lib/marcador';
+import { ruta } from '../lib/ruta';
+import { anios, ANIOS, GRUPOS, item, meses, pal, resumen, titulo } from '../lib/vistas';
+const y = ANIOS.at(-1)!;
+const este = enLista.filter((c) => c.fecha.startsWith(y));
+const estados = [...porEstado].sort((a, b) => a[0].localeCompare(b[0], 'es'));
+---
+<Pagina titulo="Cifras" h1="Cifras desde 2020" bajada={`${barra.total} casos con datos personales y ${porAclarar.length} ataques en los que no consta que salieran.`}>
+  <section class="w" id="casos" data-corte={actualizado}>
+    <h2 id="tit" aria-live="polite">{titulo(y, enLista, actualizado)}</h2>
+    <div id="anios" role="group" aria-label="Elige un año" set:html={anios(y)} />
+    <div id="meses" role="group" aria-label="Casos por mes" set:html={meses(este, null)} />
+    <p class="clave"><span><i class="ll"></i>Confirmados o con pruebas</span><span><i class="me"></i><Fragment set:html={pal('Reportados', 'confirmado')} /></span><span><i class="di"></i><Fragment set:html={pal('En disputa', 'confirmado')} /></span></p>
+    <div class="donde">
+      <div>
+        <div class="filtro">
+          <label class="oculto" for="q">Buscar</label><input id="q" type="search" autocomplete="off" placeholder="Nombre o dato" />
+          <label class="oculto" for="quien">De quién</label><select id="quien"><option value="">De quien sea</option>{Object.entries(GRUPOS).map(([k, t]) => <option value={k}>{t}</option>)}</select>
+          <label class="oculto" for="edo">Estado</label><select id="edo"><option value="">Todo México</option>{estados.map(([e, n]) => <option value={e}>{e} ({n})</option>)}</select>
+        </div>
+        <p class="baja" id="cuantos" aria-live="polite">{resumen(este)} en {y}.</p>
+        <div class="lista" id="lista" set:html={este.slice(0, 5).map(item).join('')} />
+        <div class="acciones"><button class="boton" id="mas" type="button">Ver más casos</button><a href={ruta('/casos/')}>Abrir la lista completa</a></div>
+      </div>
+      <Mapa />
+    </div>
+  </section>
+  <section class="w" id="cuanto">
+    <h2>Datos que no se cambian como una contraseña</h2>
+    <div id="barra" role="img" aria-label={`${barra.todos} de ${barra.total} casos`}>
+      <span class="a" style={`--n:${barra.si}`}>{barra.todos}</span><span class="b" style={`--n:${barra.sin}`}></span><span class="d" style={`--n:${barra.disputa}`}></span><span class="c" style={`--n:${barra.total - barra.todos}`}>de {barra.total} casos</span>
+    </div>
+    <p class="lead">En más de uno de cada tres casos se mencionan la CURP, el NSS, una identificación oficial o biométricos.</p>
+    <p class="clave"><span><i class="ll"></i><b>{barra.si}</b> confirmados o con pruebas revisadas</span><span><i class="me"></i><b>{barra.sin}</b> <Fragment set:html={pal('reportados', 'confirmado')} /></span><span><i class="di"></i><b>{barra.disputa}</b> <Fragment set:html={pal('en disputa', 'confirmado')} /></span></p>
+    <p class="baja aparte-n">Aparte hay <b>{porAclarar.length}</b> ataques en los que <a href={ruta('/criterios/#conteo')}>no consta que salieran datos personales</a>.</p>
+  </section>
+  <section class="w" id="multas">
+    <p class="g remate">Desde 2020 encontramos {barra.total} casos con datos personales y {porAclarar.length} ataques en los que no consta que salieran. En {infracciones} se declaró una <Fragment set:html={pal('infracción', 'infraccion')} />.{multas === 0 && <> Multas que sigan en pie, <mark>no localizamos ninguna.</mark></>}</p>
+    {multas === 0 && <p class="baja">Son multas por estos casos. Por otras faltas con datos personales, la Secretaría informó 118.5 millones de pesos en multas a 51 particulares. <a href="https://www.elimparcial.com/mexico/2026/10/02/imss-sat-y-shf-sabg-detecta-fallas-en-datos-personales-estos-son-los-casos/">El Imparcial</a></p>}
+  </section>
+</Pagina>
+<script>import '../scripts/cifras';</script>

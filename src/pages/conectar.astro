@@ -1,0 +1,57 @@
+---
+import { MCP_ABIERTO } from 'astro:env/server';
+import Pagina from '../layouts/Pagina.astro';
+import { SITIO } from '../config';
+import { ruta } from '../lib/ruta';
+const url = `${SITIO.api}/mcp`;
+const PREGUNTAS = [
+  '¿En qué filtraciones aparece el IMSS y cuáles están confirmadas?',
+  '¿Qué casos con CURP hubo en Jalisco en 2026?',
+  'Abre el caso de Telcel y dime qué respondió la empresa.',
+];
+const json = (o: object) => JSON.stringify(o, null, 2);
+---
+{MCP_ABIERTO ? <Pagina lectura titulo="Conectar tu IA" h1="Pregúntale al registro desde tu IA" bajada="Conecta Claude, ChatGPT u otro asistente y pregúntale con tus palabras. Es gratis, no pide cuenta y solo sirve para consultar." descripcion="Cómo consultar el registro de filtraciones de datos en México desde Claude, ChatGPT, Claude Code y otros asistentes, con un servidor MCP público.">
+  <div class="w contribuir conectar">
+    <h2>La dirección</h2>
+    <p>Es lo único que necesitas. Cópiala completa, con todo y <code>/mcp</code>.</p>
+    <textarea id="direccion" class="direccion" rows="1" readonly aria-label="Dirección del servidor MCP">{url}</textarea>
+    <p class="acciones"><button class="boton" type="button" data-copiar="#direccion">Copiar</button></p>
+
+    <h2 id="claude">En Claude</h2>
+    <ol class="pasos">
+      <li><div><b>Abre tus conectores</b>Entra a <a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a>. Toca <b class="en">+ Add</b> y luego <b class="en">Add custom connector</b>.</div></li>
+      <li><div><b>Pega la dirección</b>Sigue con <b class="en">Continue</b>. En la forma de entrar elige <b class="en">No sign-in</b> y termina con <b class="en">Add</b>.</div></li>
+      <li><div><b>Actívalo en tu conversación</b>Toca el botón <b class="en">+</b> del chat, abre <b class="en">Connectors</b> y enciéndelo.</div></li>
+    </ol>
+    <p class="baja">Con la cuenta gratis puedes agregar <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">un conector propio</a>. En una cuenta de equipo lo agrega quien la administra. Los nombres pueden salir en español.</p>
+
+    <h2 id="chatgpt">En ChatGPT</h2>
+    <ol class="pasos">
+      <li><div><b>Abre los plugins en la web</b>Entra a <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>, toca <b class="en">+</b> y elige <b class="en">Add custom MCP server</b>.</div></li>
+      <li><div><b>Pega la dirección</b>Ponle un nombre, pégala en <b class="en">Server URL</b> y elige <b class="en">No authentication</b>. Acepta el aviso y toca <b class="en">Create as a plugin</b>.</div></li>
+      <li><div><b>Instálalo y úsalo</b>En una conversación nueva escribe <code>@</code> y elígelo.</div></li>
+    </ol>
+    <p class="baja">Si no te aparece, puede que tu cuenta o tu empresa no lo permita. Estos son <a href="https://developers.openai.com/api/docs/guides/developer-mode">los pasos de OpenAI</a>.</p>
+
+    <h2 id="programar">Si programas</h2>
+    <details><summary>Claude Code</summary><p>En la terminal:</p><pre tabindex="0"><code>claude mcp add --transport http brechas-mexico {url}</code></pre></details>
+    <details><summary>Cursor</summary><p>En <code>~/.cursor/mcp.json</code>:</p><pre tabindex="0"><code>{json({ mcpServers: { 'brechas-mexico': { url } } })}</code></pre></details>
+    <details><summary>VS Code</summary><p>En <code>.mcp.json</code>, en la carpeta de tu proyecto:</p><pre tabindex="0"><code>{json({ mcpServers: { 'brechas-mexico': { type: 'http', url, tools: ['*'] } } })}</code></pre></details>
+    <details><summary>Codex</summary><p>En <code>~/.codex/config.toml</code>:</p><pre tabindex="0"><code>{`[mcp_servers.brechas-mexico]\nurl = "${url}"`}</code></pre></details>
+    <details><summary>Otro programa</summary><p>Busca dónde agregar un servidor MCP remoto. El tipo es HTTP, a veces escrito <span lang="en">Streamable HTTP</span>, y no lleva contraseña.</p></details>
+
+    <h2>Qué le puedes preguntar</h2>
+    <ul class="fuentes">{PREGUNTAS.map((p) => <li>{p}</li>)}</ul>
+
+    <h2>Antes de confiar en la respuesta</h2>
+    <ul class="fuentes">
+      <li>Tu asistente puede equivocarse o resumir de más. Abre el enlace del caso antes de citarlo.</li>
+      <li>Fíjate si el caso está confirmado, reportado o en disputa. <a href={ruta('/criterios/')}>Qué quiere decir cada uno</a>.</li>
+      <li>No incluye los anuncios que nadie ha confirmado.</li>
+      <li>Lo que preguntas lo procesa la empresa de tu asistente, con sus propias reglas. No escribas ahí tus datos personales. Nosotros no guardamos las consultas.</li>
+    </ul>
+  </div>
+</Pagina> : <Pagina lectura titulo="Conectar tu IA" h1="Todavía no se puede conectar" bajada="Pronto vas a poder preguntarle al registro desde Claude, ChatGPT u otro asistente." indexar={false}>
+  <div class="w contribuir"><p><a class="boton" href={ruta('/casos/')}>Buscar en los casos</a></p></div>
+</Pagina>}

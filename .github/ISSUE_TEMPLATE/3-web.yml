@@ -1,0 +1,19 @@
+name: Mejorar la web
+description: Algo no funciona, no se entiende o podría ser mejor.
+title: "Web: "
+labels: [web]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué pasa o qué propones?
+    validations:
+      required: true
+  - type: input
+    id: donde
+    attributes:
+      label: ¿En qué página?
+  - type: input
+    id: equipo
+    attributes:
+      label: ¿Con qué teléfono o navegador?

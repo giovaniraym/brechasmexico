@@ -1,0 +1,41 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Entradas from '../../components/Entradas.astro';
+import { GUIAS } from '../../data/textos';
+import Base from '../../layouts/Base.astro';
+import { conBase, entradas, foto, type Entrada } from '../../lib/blog';
+import { enScript, recientes } from '../../lib/datos';
+import { breve } from '../../lib/marcador';
+import { ruta } from '../../lib/ruta';
+import { item, vago } from '../../lib/vistas';
+export const getStaticPaths = async () => (await entradas()).map((e) => ({ params: { slug: e.id }, props: { e } }));
+const { e } = Astro.props as { e: Entrada };
+const d = e.data;
+const f = foto(e);
+const og = await getImage({ src: f, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const dia = d.fecha.toISOString().slice(0, 10);
+const cuando = d.fecha.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Tres casos con esos datos, primero los que tienen más respaldo.
+const casos = recientes.filter((c) => c.datos.some((x) => d.datos.includes(x))).sort((a, b) => +vago(a) - +vago(b)).slice(0, 3);
+const todos = await entradas();
+const otros = d.relacionados.map((r) => todos.find((x) => x.id === r)!).slice(0, 3);
+const jsonld = enScript({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.titulo, description: d.descripcion, inLanguage: 'es-MX', datePublished: dia, image: new URL(og.src, Astro.site).href, mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href, citation: d.fuentes.map((x) => x.u) });
+---
+<Base titulo={d.titulo} descripcion={d.descripcion} imagen={og.src} tipo="article" lectura>
+  <script slot="head" type="application/ld+json" is:inline set:html={jsonld} />
+  <article class="w texto">
+    <a class="regresa" href={ruta('/blog/')}><i class="ic back"></i>Qué hacen con tus datos</a>
+    <h1>{d.titulo}</h1>
+    <p class="lead">{d.descripcion}</p>
+    <p class="baja"><time datetime={dia}>{cuando}</time></p>
+    <figure>
+      <Image src={f} alt={d.imagenAlt} width={1200} height={800} fit="cover" widths={[480, 800, 1200, 1600]} sizes="(max-width:900px) 100vw, 860px" loading="eager" fetchpriority="high" />
+      <figcaption>Foto: <a href={d.imagenFuente}>{d.imagenAutor}</a>, {d.imagenLicenciaUrl ? <a href={d.imagenLicenciaUrl}>{d.imagenLicencia}</a> : d.imagenLicencia}</figcaption>
+    </figure>
+    <div class="cuerpo" set:html={conBase(e.rendered?.html ?? '')} />
+    {d.guia && <p><a class="boton" href={ruta(`/guias/${d.guia}/`)}>{GUIAS[d.guia]!.t}: qué hacer</a></p>}
+    {d.fuentes.length > 0 && <><h2>Fuentes</h2><ul class="fuentes">{d.fuentes.map((x) => <li><a href={x.u}>{x.t}</a></li>)}</ul></>}
+  </article>
+  {casos.length > 0 && <section class="w"><h2>Casos con estos datos</h2><div class="lista" set:html={casos.map((c) => item(breve(c))).join('')} /></section>}
+  {otros.length > 0 && <section class="w"><h2>Sigue leyendo</h2><Entradas lista={otros} /></section>}
+</Base>

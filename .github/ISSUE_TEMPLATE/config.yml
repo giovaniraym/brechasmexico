@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Avisar de una falla de seguridad
+    url: https://github.com/giovaniraym/brechasmexico/blob/main/SECURITY.md
+    about: No la escribas en un issue. Aquí dice a qué correo mandarla.
+  - name: Reportar sin que se sepa quién eres
+    url: https://brechasmexico.com/reportar/
+    about: Lo que escribes aquí es público. Si te pone en riesgo, usa el formulario del sitio.
+  - name: Responder como entidad
+    url: https://brechasmexico.com/responder/
+    about: Si trabajas en una institución o empresa del registro, manda aquí tu versión.

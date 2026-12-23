@@ -1,0 +1,34 @@
+name: Un dato está mal
+description: Un error en un caso, o una fuente que le falta.
+title: "Corrección: "
+labels: [corrección]
+body:
+  - type: markdown
+    attributes:
+      value: "**No pegues datos filtrados,** ni muestras, ni capturas con nombres, ni enlaces a donde se descargan. Este issue es público."
+  - type: input
+    id: caso
+    attributes:
+      label: ¿En qué caso?
+      description: El enlace de su página o su nombre.
+    validations:
+      required: true
+  - type: textarea
+    id: cambio
+    attributes:
+      label: ¿Qué está mal y qué debería decir?
+    validations:
+      required: true
+  - type: textarea
+    id: fuentes
+    attributes:
+      label: ¿Cómo se comprueba?
+      description: Enlaces públicos, uno por línea.
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Antes de mandarlo
+      options:
+        - label: No incluí datos filtrados ni enlaces a ellos.
+          required: true

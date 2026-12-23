@@ -1,0 +1,5 @@
+---
+import { AUTORIDADES } from '../data/palabras';
+import { explica } from '../lib/marcador';
+---
+<ul class="auts">{AUTORIDADES.map((a) => <li><p>{a.de}</p><h3>{a.es}</h3><p set:html={explica(a.n)} /><a href={a.u}>{a.ut}</a></li>)}</ul>

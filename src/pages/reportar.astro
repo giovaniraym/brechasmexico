@@ -1,0 +1,24 @@
+---
+import Correo from '../components/Correo.astro';
+import Formulario from '../components/Formulario.astro';
+import Pagina from '../layouts/Pagina.astro';
+import { ruta } from '../lib/ruta';
+---
+<Pagina lectura titulo="Reportar un caso" h1="¿Sabes de un caso que falta?" bajada="Si una empresa o institución perdió datos personales y no está en el registro, cuéntanos.">
+  <div class="w dos">
+    <Formulario tipo="reporte" />
+    <div>
+      <h2>Antes de escribir</h2>
+      <ol class="pasos">
+        <li><div><b>No mandes los datos filtrados</b>Ni archivos, ni capturas con nombres, ni enlaces a donde se descargan. Basta con decir qué tipo de datos son.</div></li>
+        <li><div><b>No hace falta que digas quién eres</b>El correo es opcional. Sin él no podremos contestarte.</div></li>
+        <li><div><b>Si te pone en riesgo, cuídate primero</b>No uses el equipo, la red ni el correo de tu trabajo. Fíjate si lo que cuentas solo lo sabes tú.</div></li>
+      </ol>
+      <h2>Qué hacemos con esto</h2>
+      <p>El formulario nos llega por correo. El sitio no guarda copia ni nos manda tu dirección IP. La ven Vercel, que aloja la web, y Cloudflare, que entrega el formulario y filtra el spam. Vercel no ve lo que escribes.</p>
+      <p>También puedes escribir a <Correo de="reportes" />, pero así vemos tu dirección de correo.</p>
+      <p>Buscamos fuentes públicas. Si no las hay, el caso no entra. No publicamos tu mensaje ni decimos quién nos avisó. <a href={ruta('/criterios/')}>Cómo se decide qué entra</a></p>
+      <p>Si los datos son tuyos y ya los están usando, empieza por <a href={ruta('/guias/')}>qué hacer</a>.</p>
+    </div>
+  </div>
+</Pagina>

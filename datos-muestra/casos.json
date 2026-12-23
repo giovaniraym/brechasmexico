@@ -1,0 +1,2328 @@
+{
+ "muestra": true,
+ "actualizado": "2026-12-22",
+ "reclamos": 0,
+ "casos": [
+  {
+   "id": "ultramar-2026",
+   "fecha": "2026-12-12",
+   "prec": "dia",
+   "entidad": "Ultramar",
+   "sector": "Transporte",
+   "tipo": "empresa",
+   "estado": "confirmada",
+   "riesgo": "sin-evaluar",
+   "personas": null,
+   "alcance": "Alcance desconocido",
+   "titulo": "Ultramar vendió boletos a mano tras un ciberataque",
+   "hechos": "El ataque afectó al sistema de boletos de la naviera del Caribe. Las primeras notas son del 12 de diciembre y ese día esperaba volver a la normalidad.",
+   "datos": [
+    "No precisado"
+   ],
+   "respuesta": "La empresa confirmó el ataque y no aclaró si hubo datos personales afectados.",
+   "fuentes": [
+    "https://ransomware.mx/intel/2026-12-14/ciberataque-ultramar-boletos-caribe/",
+    "https://quintanaroohoy.com/sincategoria/sin-precision-ciberataque-a-ultramar-pone-en-duda-sus-datos/"
+   ],
+   "ambito": "estatal",
+   "estados": [
+    "Quintana Roo"
+   ],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "La empresa confirmó el ataque y no aclaró si hubo datos personales afectados."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "sin-datos",
+    "en": null,
+    "nota": "Hubo un ataque o un anuncio, pero las fuentes no acreditan que salieran datos personales."
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "kio-2026",
+   "fecha": "2026-12-06",
+   "prec": "dia",
+   "entidad": "KIO",
+   "sector": "Tecnología",
+   "tipo": "empresa",
+   "estado": "presunta",
+   "riesgo": "muy-alto",
+   "personas": null,
+   "alcance": "701,175 registros, según el anuncio",
+   "titulo": "Vinculan a KIO con una presunta filtración de 700,000 registros",
+   "hechos": "Un vendedor dijo haber entrado en los sistemas de KIO. Los analistas citados advierten que puede haber registros duplicados.",
+   "datos": [
+    "Nombre",
+    "Identificación oficial",
+    "Cuenta bancaria",
+    "Tarjeta bancaria",
+    "Fecha de nacimiento"
+   ],
+   "respuesta": "No localizamos una postura pública de la entidad.",
+   "fuentes": [
+    "https://www.etcetera.com.mx/nacional/vinculan-kio-presunta-filtracion-cientos-miles"
+   ],
+   "ambito": "sin-precisar",
+   "estados": [],
+   "contraste": "una-fuente",
+   "confirmacion": {
+    "estado": "sin-respuesta-localizada",
+    "nota": "No localizamos una postura pública de la entidad."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "kmex-2026",
+   "fecha": "2026-12-03",
+   "prec": "dia",
+   "entidad": "IMSS y otras 13 organizaciones",
+   "sector": "Gobierno federal",
+   "tipo": "organismo",
+   "estado": "documentada",
+   "riesgo": "muy-alto",
+   "personas": null,
+   "alcance": "Más de 280 millones de registros, según SOCRadar. Unos 260 millones son registros de cuotas y pagos al IMSS de siete periodos, no personas",
+   "titulo": "El ataque de KmeX alcanzó al IMSS y al menos a otras 13 organizaciones, según SOCRadar",
+   "hechos": "La firma SOCRadar halló abierto un servidor del atacante KmeX. Documentó la extracción de datos de salud y vacunación, 11.8 millones de registros fiscales y 9.7 millones del RENAPO a través del IMSS. También halló acceso a tablas de Bienestar con más de 65 millones de registros. Del INE salieron 8,884 documentos de cartografía, no datos de votantes.",
+   "datos": [
+    "CURP",
+    "NSS",
+    "RFC",
+    "Salud",
+    "Contacto"
+   ],
+   "respuesta": "No localizamos una respuesta pública de las instituciones mexicanas sobre este informe.",
+   "fuentes": [
+    "https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/",
+    "https://ciberlatam.com/noticias/kmex-ataco-imss-14-entidades"
+   ],
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "misma-origen",
+   "confirmacion": {
+    "estado": "sin-respuesta-localizada",
+    "nota": "No localizamos una respuesta pública de las instituciones mexicanas sobre este informe."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [
+    "renapo-2026"
+   ],
+   "unidad": null
+  },
+  {
+   "id": "renapo-2026",
+   "fecha": "2026-12-03",
+   "prec": "dia",
+   "entidad": "RENAPO (registro de la CURP)",
+   "sector": "Gobierno federal",
+   "tipo": "organismo",
+   "estado": "documentada",
+   "riesgo": "alto",
+   "personas": 9693494,
+   "alcance": "9,693,494 registros de identidad, según los registros del atacante que analizó SOCRadar",
+   "titulo": "9.7 millones de registros con CURP del RENAPO salieron a través del IMSS, según SOCRadar",
+   "hechos": "SOCRadar encontró abierto un servidor del atacante KmeX. Sus bitácoras muestran la extracción de 9.7 millones de registros con CURP, NSS y RFC en septiembre de 2026. Según la firma, se llegó a ellos por enlaces entre bases del IMSS y el RENAPO, sin una intrusión aparte en el RENAPO. Es parte del ataque de KmeX y ya se cuenta en ese caso.",
+   "datos": [
+    "CURP",
+    "NSS",
+    "RFC"
+   ],
+   "respuesta": "No localizamos una respuesta del RENAPO, de Gobernación ni del IMSS sobre este informe. SOCRadar no dice que comprobara los datos uno a uno.",
+   "fuentes": [
+    "https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/"
+   ],
+   "proveedor": "Conexión entre bases del IMSS y el RENAPO",
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "una-fuente",
+   "confirmacion": {
+    "estado": "sin-respuesta-localizada",
+    "nota": "No localizamos una respuesta del RENAPO, de Gobernación ni del IMSS sobre este informe. SOCRadar no dice que comprobara los datos uno a uno."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "contenido",
+    "en": "kmex-2026",
+    "nota": "Es parte del ataque de KmeX y ya se cuenta ahí."
+   },
+   "relacionados": [
+    "kmex-2026"
+   ],
+   "unidad": "registros"
+  },
+  {
+   "id": "aeromexico-2026",
+   "fecha": "2026-09-21",
+   "prec": "dia",
+   "entidad": "Aeroméxico",
+   "sector": "Transporte",
+   "tipo": "empresa",
+   "estado": "confirmada",
+   "riesgo": "alto",
+   "personas": 15000000,
+   "alcance": "Más de 15 millones de registros ofrecidos. La empresa no ha confirmado cuántas personas son",
+   "titulo": "Aeroméxico reconoció un incidente con datos de clientes tras la oferta de 15 millones de registros",
+   "hechos": "Una base atribuida a clientes de Aeroméxico se ofreció en Telegram el 18 de septiembre de 2026. La aerolínea reconoció un incidente de 2025 en la plataforma de un proveedor y avisó a sus clientes. Según Xataka, el 3 de octubre seguía sin confirmar que el archivo ofrecido viniera de ahí.",
+   "datos": [
+    "Nombre",
+    "Fecha de nacimiento",
+    "Correo electrónico",
+    "Teléfono",
+    "Pasaporte"
+   ],
+   "respuesta": "La aerolínea reconoció el incidente y dijo que no advierte daño a datos financieros ni contraseñas. Dos de las fuentes incluyen también el número de pasaporte y el de cliente frecuente; Xataka no los menciona.",
+   "fuentes": [
+    "https://www.xataka.com.mx/seguridad/aeromexico-confirma-filtracion-decenas-millones-sus-clientes-peor-que-fue-ano-pasado",
+    "https://www.elimparcial.com/mexico/2026/09/21/aeromexico-responde-por-posible-filtracion-de-mas-de-15-millones-de-registros-que-datos-podrian-estar-expuestos-y-que-deben-vigilar-sus-clientes/",
+    "https://ransomware.mx/intel/2026-10-04/aeromexico-datos-pasaportes/",
+    "https://privacidad.substack.com/p/como-denunciar-a-aeromexico",
+    "https://www.proceso.com.mx/nacional/2026/9/20/secretaria-anticorrupcion-investiga-presunta-filtracion-de-datos-personales-de-aeromexico-380298.html"
+   ],
+   "proveedor": "Proveedor externo sin identificar",
+   "plazo": {
+    "desde": "2026-09-18",
+    "hasta": "2026-09-21",
+    "que": "De la oferta en Telegram al reconocimiento; el incidente que reconoce la empresa es de 2025"
+   },
+   "legal": {
+    "estado": "Investigación abierta",
+    "detalle": "La Secretaría Anticorrupción investiga de oficio.",
+    "fuente": "https://privacidad.substack.com/p/como-denunciar-a-aeromexico"
+   },
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "La aerolínea reconoció el incidente y dijo que no advierte daño a datos financieros ni contraseñas. Dos de las fuentes incluyen también el número de pasaporte y el de cliente frecuente; Xataka no los menciona."
+   },
+   "investigacion": {
+    "estado": "abierta",
+    "autoridad": "Secretaría Anticorrupción y Buen Gobierno",
+    "nota": "La dependencia anunció la investigación. No localizamos el resultado.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "consta",
+     "parcial": false,
+     "nota": "Mandó un correo a sus clientes y abrió un sitio y un buzón para dudas. Un especialista lo consideró vago.",
+     "fuente": "https://privacidad.substack.com/p/como-denunciar-a-aeromexico"
+    },
+    "puntos": {
+     "que_paso": "consta",
+     "que_datos": "consta",
+     "que_hacer": "no-localizado",
+     "que_corrigio": "no-localizado",
+     "donde_informarse": "consta"
+    },
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "registros"
+  },
+  {
+   "id": "uv-extorsiones-2026",
+   "fecha": "2026-09-21",
+   "prec": "dia",
+   "entidad": "Universidad Veracruzana",
+   "sector": "Educación",
+   "tipo": "organismo",
+   "estado": "presunta",
+   "riesgo": "alto",
+   "personas": null,
+   "alcance": "Decenas de estudiantes",
+   "titulo": "Extorsionan a estudiantes de la Universidad Veracruzana con sus propios datos",
+   "hechos": "Estudiantes de Córdoba y Orizaba cuentan que quienes los llaman conocen su dirección, su carrera y a sus padres, y tienen fotos de su credencial. Señalan una fuga en la universidad.",
+   "datos": [
+    "Nombre",
+    "Domicilio",
+    "Teléfono",
+    "Datos académicos",
+    "Fotografía"
+   ],
+   "respuesta": "No localizamos una postura pública de la entidad.",
+   "fuentes": [
+    "https://www.excelsior.com.mx/nacional/universitarios-veracruz-sufren-extorsiones-tras-filtracion-datos",
+    "https://plumaslibres.com.mx/2026/09/21/estudiantes-de-uv-denuncian-red-de-extorsion-criminales-conocen-datos-de-alumnos-y-contactos/"
+   ],
+   "ambito": "estatal",
+   "estados": [
+    "Veracruz"
+   ],
+   "contraste": "misma-origen",
+   "confirmacion": {
+    "estado": "sin-respuesta-localizada",
+    "nota": "No localizamos una postura pública de la entidad."
+   },
+   "investigacion": {
+    "estado": "denuncia",
+    "autoridad": "Policía Cibernética de Veracruz",
+    "nota": "Una familia denunció la extorsión. No localizamos el resultado.",
+    "fuente": "https://www.excelsior.com.mx/nacional/universitarios-veracruz-sufren-extorsiones-tras-filtracion-datos"
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "fucam-2026",
+   "fecha": "2026-08-05",
+   "prec": "dia",
+   "entidad": "FUCAM",
+   "sector": "Salud",
+   "tipo": "empresa",
+   "estado": "confirmada",
+   "riesgo": "muy-alto",
+   "personas": null,
+   "alcance": "Pacientes con cáncer de mama; número no informado",
+   "titulo": "FUCAM avisó de un acceso a datos de sus pacientes",
+   "hechos": "FUCAM avisó de un acceso a datos de sus pacientes. Alcanzó nombres, contactos y el tipo de estudio radiológico realizado.",
+   "datos": [
+    "Nombre",
+    "Teléfono",
+    "Correo electrónico",
+    "Salud"
+   ],
+   "respuesta": "La fundación lo confirmó y dijo que no se expusieron resultados.",
+   "fuentes": [
+    "https://www.elfinanciero.com.mx/nacional/2026/08/05/hackean-al-fucam-roban-datos-de-pacientes-con-cancer-de-mama-y-estudios-radiologicos-que-se-realizaron/",
+    "https://oncenoticias.digital/salud/fucam-alerta-a-pacientes-por-hackeo-de-datos/580557/"
+   ],
+   "ambito": "sin-precisar",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "La fundación lo confirmó y dijo que no se expusieron resultados."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "consta",
+     "parcial": false,
+     "nota": "Mandó un correo a sus pacientes con los datos expuestos y recomendaciones.",
+     "fuente": "https://oncenoticias.digital/salud/fucam-alerta-a-pacientes-por-hackeo-de-datos/580557/"
+    },
+    "puntos": {
+     "que_paso": "consta",
+     "que_datos": "consta",
+     "que_hacer": "consta",
+     "que_corrigio": "no-localizado",
+     "donde_informarse": "no-localizado"
+    },
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "sinaloa-2026",
+   "fecha": "2026-07-22",
+   "prec": "dia",
+   "entidad": "Gobierno de Sinaloa y Culiacán",
+   "sector": "Gobierno estatal",
+   "tipo": "organismo",
+   "estado": "documentada",
+   "riesgo": "muy-alto",
+   "personas": null,
+   "alcance": "815,553 contribuyentes, 84,200 avalúos y 45,443 trabajadores de Educación",
+   "titulo": "Difunden nóminas, contribuyentes y avalúos de Sinaloa y Culiacán",
+   "hechos": "Un mismo grupo difundió cuatro bases con nóminas, contribuyentes y avalúos de Sinaloa y Culiacán. La Revista Espejo consultó al menos a 20 personas y sus datos coincidían, entre ellas la secretaria de Educación.",
+   "datos": [
+    "Nombre",
+    "CURP",
+    "RFC",
+    "Domicilio",
+    "Teléfono",
+    "Correo electrónico",
+    "Salario",
+    "Patrimonio"
+   ],
+   "respuesta": "El Ayuntamiento de Culiacán dijo que revisaba sus sistemas y que no tenía alertas que confirmaran una vulneración. La secretaria de Educación anunció una revisión interna.",
+   "fuentes": [
+    "https://lasillarota.com/estados/2026/7/22/presunto-hackeo-en-sinaloa-habria-expuesto-casi-un-millon-de-registros-oficiales-521634.html",
+    "https://revistaespejo.com/2026/07/22/filtracion-bases-datos-gobierno-sinaloa-ayuntamiento-culiacan/",
+    "https://elindependiente.mx/estados/2026/07/23/investigan-presunta-filtracion-de-datos-del-gobierno-de-sinaloa/"
+   ],
+   "ambito": "estatal",
+   "estados": [
+    "Sinaloa"
+   ],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "sin-respuesta-localizada",
+    "nota": "El Ayuntamiento de Culiacán dijo que revisaba sus sistemas y que no tenía alertas que confirmaran una vulneración. La secretaria de Educación anunció una revisión interna."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "puerto-inteligente-2026",
+   "fecha": "2026-04-05",
+   "prec": "dia",
+   "entidad": "Puerto Inteligente Seguro (Secretaría de Marina)",
+   "sector": "Transporte",
+   "tipo": "organismo",
+   "estado": "presunta",
+   "riesgo": "muy-alto",
+   "personas": 640000,
+   "alcance": "Cerca de 640,000 trabajadores portuarios",
+   "titulo": "Reportan la fuga de datos de 640,000 personas con acceso a los puertos",
+   "hechos": "Un integrante de Sociedad Privada 157 dijo haber extraído 39.7 GB de la plataforma que controla la entrada a los puertos del país. La plataforma guarda biométricos, pero las fuentes no aclaran si salieron.",
+   "datos": [
+    "CURP",
+    "RFC",
+    "NSS",
+    "Fotografía"
+   ],
+   "respuesta": "El puerto de Manzanillo confirmó un incidente, sin decir qué datos salieron. La Marina pidió cambiar contraseñas y no dio una postura pública.",
+   "fuentes": [
+    "https://theloadstar.com/risk-of-fraud-and-disruption-after-data-breach-on-mexico-port-platform/",
+    "https://www.sdpnoticias.com/mexico/hackeo-expone-datos-de-operadores-portuarios-acusan-silencio-de-marina/"
+   ],
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "El puerto de Manzanillo confirmó un incidente, sin decir qué datos salieron. La Marina pidió cambiar contraseñas y no dio una postura pública."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "consta",
+     "parcial": false,
+     "nota": "La administración portuaria mandó un correo a la comunidad del puerto.",
+     "fuente": "https://www.sdpnoticias.com/mexico/hackeo-expone-datos-de-operadores-portuarios-acusan-silencio-de-marina/"
+    },
+    "puntos": {
+     "que_paso": "consta",
+     "que_datos": "no-localizado",
+     "que_hacer": "no-localizado",
+     "que_corrigio": "no-localizado",
+     "donde_informarse": "no-localizado"
+    },
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "personas"
+  },
+  {
+   "id": "gobierno-ia-2026",
+   "fecha": "2026-02-25",
+   "prec": "dia",
+   "entidad": "SAT, INE y gobiernos estatales",
+   "sector": "Gobierno federal",
+   "tipo": "organismo",
+   "estado": "disputada",
+   "riesgo": "alto",
+   "personas": null,
+   "alcance": "150 GB; documentos vinculados a 195 millones de registros, según Gambit Security",
+   "titulo": "Una firma dice que un atacante usó inteligencia artificial contra dependencias mexicanas",
+   "hechos": "La firma Gambit Security dijo que un atacante se apoyó en Claude, de Anthropic, para robar 150 GB entre diciembre de 2025 y enero de 2026. Citó al SAT, el INE, Jalisco, Michoacán, Tamaulipas y el Registro Civil de la capital.",
+   "datos": [
+    "RFC",
+    "Identificación oficial",
+    "Actas civiles"
+   ],
+   "respuesta": "Anthropic investigó y bloqueó las cuentas. El SAT, el INE y Jalisco negaron una vulneración.",
+   "fuentes": [
+    "https://www.bloomberglinea.com/latinoamerica/mexico/hacker-usa-claude-de-anthropic-para-robar-datos-confidenciales-en-mexico/",
+    "https://expansion.mx/economia/2026/02/26/sat-niega-ciberataque",
+    "https://expansion.mx/tecnologia/2026/12/22/un-ano-ciberataque-sat-claude-sin-evidencia-mejor-proteccion"
+   ],
+   "ambito": "estatal",
+   "estados": [
+    "Jalisco",
+    "Michoacán",
+    "Tamaulipas",
+    "Ciudad de México"
+   ],
+   "ambito_nota": "También se nombra al SAT y al INE, que son nacionales.",
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "negada",
+    "nota": "Anthropic investigó y bloqueó las cuentas. El SAT, el INE y Jalisco negaron una vulneración."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": {
+     "explica": "no-localizado",
+     "nota": "No localizamos qué revisó para negarlo.",
+     "verificacion_independiente": "no-localizado",
+     "tercero": null
+    }
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "telcel-2026",
+   "fecha": "2026-01-09",
+   "prec": "dia",
+   "entidad": "Telcel",
+   "sector": "Telecomunicaciones",
+   "tipo": "empresa",
+   "estado": "disputada",
+   "riesgo": "alto",
+   "personas": null,
+   "alcance": "Clientes en el registro de líneas; número no informado",
+   "titulo": "El registro obligatorio de Telcel mostraba datos con solo teclear un número",
+   "hechos": "Durante horas, el portal para vincular la línea con la CURP dejó ver datos de otras personas a quien tuviera su número. Expansión habló de millones de personas, pero no hay una cifra oficial.",
+   "datos": [
+    "Nombre",
+    "CURP",
+    "RFC",
+    "Correo electrónico"
+   ],
+   "respuesta": "Telcel admitió una vulnerabilidad técnica y negó una filtración masiva. La Secretaría Anticorrupción abrió una investigación.",
+   "fuentes": [
+    "https://expansion.mx/empresas/2026/01/12/telcel-niega-filtracion-masiva-de-datos",
+    "https://www.elimparcial.com/mexico/2026/01/13/telcel-nego-filtracion-de-datos-durante-registro-obligatorio-de-lineas-de-celular-con-curp-aunque-admitio-una-vulnerabilidad-tecnica/",
+    "https://www.elimparcial.com/mexico/2026/01/15/tras-registro-de-celulares-con-curp-anticorrupcion-confirmo-investigacion-por-presuntas-filtraciones-de-datos-de-usuarios-de-telefonias/",
+    "https://www.elsiglodetorreon.com.mx/noticia/2026/habra-sanciones-investigan-a-telcel-por-filtracion-de-datos-en-registro-de-celulares.html",
+    "https://heraldodepuebla.com/2026/10/19/basto-con-escribir-un-numero-de-telefono-para-ver-el-curp-el-rfc-y-el-correo-de-millones-de-mexicanos-asi-de-expuesta-esta-hoy-tu-identidad-digital/"
+   ],
+   "legal": {
+    "estado": "Investigación abierta",
+    "detalle": "La Secretaría Anticorrupción investiga de oficio desde enero de 2026.",
+    "fuente": "https://www.elsiglodetorreon.com.mx/noticia/2026/habra-sanciones-investigan-a-telcel-por-filtracion-de-datos-en-registro-de-celulares.html"
+   },
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "negada",
+    "nota": "Telcel admitió una vulnerabilidad técnica y negó una filtración masiva. La Secretaría Anticorrupción abrió una investigación."
+   },
+   "investigacion": {
+    "estado": "abierta",
+    "autoridad": "Secretaría Anticorrupción y Buen Gobierno",
+    "nota": "La dependencia abrió 20 investigaciones por las vulneraciones reportadas, según Expansión. No localizamos el resultado.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": {
+     "explica": "consta",
+     "nota": "Dijo que cada usuario solo veía sus propios datos. Un periodista difundió un video con los de otra persona.",
+     "verificacion_independiente": "no-localizado",
+     "tercero": null
+    }
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "policia-auxiliar-2025",
+   "fecha": "2025-07-21",
+   "prec": "dia",
+   "entidad": "Policía Auxiliar de la Ciudad de México",
+   "sector": "Seguridad",
+   "tipo": "organismo",
+   "estado": "documentada",
+   "riesgo": "muy-alto",
+   "personas": 28000,
+   "alcance": "Más de 28,000 policías",
+   "titulo": "Un sistema sin contraseña mostraba dónde trabajaban 28,000 policías",
+   "hechos": "La plataforma interna estaba abierta en internet, sin contraseña ni captcha.",
+   "datos": [
+    "Nombre",
+    "Ubicación",
+    "Datos de policías"
+   ],
+   "respuesta": "No localizamos una postura pública de la entidad.",
+   "fuentes": [
+    "https://www.xataka.com.mx/seguridad/cdmx-dejo-expuesta-informacion-28-000-policias-auxiliares-contrasena-captcha-a-vista-todos",
+    "https://www.publimetro.com.mx/noticias/2025/07/21/hacker-expone-ubicacion-de-todos-los-policias-auxiliares-de-cdmx-y-podrian-llegar-al-co/"
+   ],
+   "ambito": "estatal",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "contraste": "misma-origen",
+   "confirmacion": {
+    "estado": "sin-respuesta-localizada",
+    "nota": "No localizamos una postura pública de la entidad."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "personas"
+  },
+  {
+   "id": "fashion-group-2025",
+   "fecha": "2025-07-07",
+   "prec": "dia",
+   "entidad": "Fashion Group México (GOC, Pink Up y G&K)",
+   "sector": "Comercio",
+   "tipo": "empresa",
+   "estado": "documentada",
+   "riesgo": "alto",
+   "personas": 132000,
+   "alcance": "Más de 132,000 clientas",
+   "titulo": "Los datos de unas 132,000 personas de Fashion Group, expuestos",
+   "hechos": "Se publicaron tablas de clientes, bonos y facturación de las marcas del grupo.",
+   "datos": [
+    "Nombre",
+    "Contacto",
+    "Datos financieros",
+    "Facturas"
+   ],
+   "respuesta": "No localizamos una postura pública de la entidad.",
+   "fuentes": [
+    "https://www.publimetro.com.mx/noticias/2025/07/07/hackean-empresa-de-cosmeticos-afectan-a-132-mil-mexicanas-y-filtran-hasta-datos-bancarios/"
+   ],
+   "ambito": "sin-precisar",
+   "estados": [],
+   "contraste": "una-fuente",
+   "confirmacion": {
+    "estado": "sin-respuesta-localizada",
+    "nota": "No localizamos una postura pública de la entidad."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "personas"
+  },
+  {
+   "id": "hcg-pacientes-2025",
+   "fecha": "2025-06-25",
+   "prec": "dia",
+   "entidad": "Hospital Civil de Guadalajara",
+   "sector": "Salud",
+   "tipo": "organismo",
+   "estado": "confirmada",
+   "riesgo": "muy-alto",
+   "personas": null,
+   "alcance": "7.6 GB y al menos 63,000 archivos, según el atacante",
+   "titulo": "Diagnósticos de pacientes del Hospital Civil de Guadalajara, en foros",
+   "hechos": "La cuenta Kazu ofreció archivos con nombres, domicilios y diagnósticos clínicos.",
+   "datos": [
+    "Nombre",
+    "Domicilio",
+    "Teléfono",
+    "Correo electrónico",
+    "Salud"
+   ],
+   "respuesta": "El hospital informó del robo y presentó una denuncia ante la Fiscalía del Estado. La rectoría de la Universidad de Guadalajara lo reconoció.",
+   "fuentes": [
+    "https://www.nmas.com.mx/seguridad/hackeo-hospital-civil-guadalajara-datos-medicos-expuestos-se-vendian-foros-clandestinos/",
+    "https://www.jornada.com.mx/2025/06/26/estados/029n3est",
+    "https://www.ntrguadalajara.com/post.php?id_nota=231315"
+   ],
+   "ambito": "estatal",
+   "estados": [
+    "Jalisco"
+   ],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "El hospital informó del robo y presentó una denuncia ante la Fiscalía del Estado. La rectoría de la Universidad de Guadalajara lo reconoció."
+   },
+   "investigacion": {
+    "estado": "abierta",
+    "autoridad": "Fiscalía de Jalisco",
+    "nota": "Abrió una carpeta tras las denuncias del hospital y de la universidad. No localizamos el resultado.",
+    "fuente": "https://www.ntrguadalajara.com/post.php?id_nota=231315"
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "consta",
+     "clase": "otra",
+     "autoridad": "Fiscalía de Jalisco",
+     "nota": "El organismo denunció ante la Fiscalía.",
+     "fuente": "https://www.nmas.com.mx/seguridad/hackeo-hospital-civil-guadalajara-datos-medicos-expuestos-se-vendian-foros-clandestinos/"
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "ine-biometricos-2024",
+   "fecha": "2024-10-17",
+   "prec": "dia",
+   "entidad": "INE",
+   "sector": "Electoral",
+   "tipo": "organismo",
+   "estado": "disputada",
+   "riesgo": "muy-alto",
+   "personas": null,
+   "alcance": "Sin evidencia de vulneración, según el INE",
+   "titulo": "El INE denunció la supuesta venta de datos biométricos",
+   "hechos": "El instituto presentó una denuncia el 2 de septiembre por un anuncio que ofrecía datos biométricos de millones de mexicanos.",
+   "datos": [
+    "Biométricos",
+    "Identificación oficial"
+   ],
+   "respuesta": "El INE dijo que no halló una vulneración y que podía ser un fraude.",
+   "fuentes": [
+    "https://www.publimetro.com.mx/noticias/2024/10/17/ine-denuncia-ante-fgr-posible-venta-de-datos-biometricos-de-millones-de-mexicanos/",
+    "https://www.publimetro.com.mx/noticias/2024/08/26/mario-silva-la-cara-que-trafica-bases-del-ine-con-biometricos-de-millones-de-mexicanos/",
+    "https://www.publimetro.com.mx/noticias/2024/10/18/modus-operandi-asi-funciona-la-banda-que-vende-biometricos-del-ine-y-datos-bancarios/"
+   ],
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "misma-origen",
+   "confirmacion": {
+    "estado": "negada",
+    "nota": "El INE dijo que no halló una vulneración y que podía ser un fraude."
+   },
+   "investigacion": {
+    "estado": "denuncia",
+    "autoridad": "FGR",
+    "nota": "El INE presentó una denuncia. No localizamos el resultado.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "consta",
+     "clase": "otra",
+     "autoridad": "FGR",
+     "nota": "La institución presentó una denuncia.",
+     "fuente": "https://www.publimetro.com.mx/noticias/2024/10/17/ine-denuncia-ante-fgr-posible-venta-de-datos-biometricos-de-millones-de-mexicanos/"
+    },
+    "resolucion": null,
+    "negativa": {
+     "explica": "consta",
+     "nota": "Dijo que revisó los archivos ofrecidos.",
+     "verificacion_independiente": "no-localizado",
+     "tercero": null
+    }
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "ticketmaster-2024",
+   "fecha": "2024-07-16",
+   "prec": "dia",
+   "entidad": "Ticketmaster",
+   "sector": "Ocio",
+   "tipo": "empresa",
+   "estado": "confirmada",
+   "riesgo": "muy-alto",
+   "personas": null,
+   "alcance": "Número de mexicanos no informado",
+   "titulo": "Ticketmaster avisó a sus clientes en México del robo de datos",
+   "hechos": "La empresa notificó a usuarios mexicanos que un tercero había accedido a una base alojada por un proveedor.",
+   "datos": [
+    "Nombre",
+    "Domicilio",
+    "Teléfono",
+    "Tarjeta bancaria"
+   ],
+   "respuesta": "El INAI inició una investigación de oficio y Profeco intervino. La empresa dijo que los delincuentes no pudieron usar los datos de pago.",
+   "fuentes": [
+    "https://r3d.mx/2024/07/16/ticketmaster-alerta-a-usuarios-en-mexico-sobre-vulneracion-de-datos/",
+    "https://www.infobae.com/mexico/2024/07/19/tras-hackeo-ticketmaster-asegura-que-ciberdelincuentes-no-pudieron-utilizar-datos-de-consumidores/",
+    "https://home.inai.org.mx/wp-content/documentos/SalaDePrensa/Comunicados/Comunicado%20INAI-180-24.pdf"
+   ],
+   "legal": {
+    "estado": "Sin resultado conocido",
+    "detalle": "El INAI abrió una investigación de oficio.",
+    "fuente": "https://home.inai.org.mx/wp-content/documentos/SalaDePrensa/Comunicados/Comunicado%20INAI-180-24.pdf"
+   },
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "El INAI inició una investigación de oficio y Profeco intervino. La empresa dijo que los delincuentes no pudieron usar los datos de pago."
+   },
+   "investigacion": {
+    "estado": "abierta",
+    "autoridad": "INAI",
+    "nota": "El instituto anunció que investigaba. No localizamos el resultado y el organismo desapareció en 2025.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "consta",
+     "parcial": false,
+     "nota": "Mandó un correo a usuarios en México.",
+     "fuente": "https://www.infobae.com/mexico/2024/07/19/tras-hackeo-ticketmaster-asegura-que-ciberdelincuentes-no-pudieron-utilizar-datos-de-consumidores/"
+    },
+    "puntos": {
+     "que_paso": "consta",
+     "que_datos": "consta",
+     "que_hacer": "no-localizado",
+     "que_corrigio": "no-localizado",
+     "donde_informarse": "no-localizado"
+    },
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "coppel-2024",
+   "fecha": "2024-04-20",
+   "prec": "dia",
+   "entidad": "Coppel",
+   "sector": "Comercio",
+   "tipo": "empresa",
+   "estado": "confirmada",
+   "riesgo": "sin-evaluar",
+   "personas": null,
+   "alcance": "Datos personales no informados",
+   "titulo": "Coppel confirmó que un ciberataque tumbó sus sistemas",
+   "hechos": "Las tiendas y servicios en línea sufrieron fallas durante varios días. El problema alcanzó a Afore Coppel.",
+   "datos": [
+    "No precisado"
+   ],
+   "respuesta": "La empresa reconoció un incidente de ciberseguridad.",
+   "fuentes": [
+    "https://expansion.mx/economia/2024/04/20/coppel-confrima-que-falla-en-su-sistema-fue-por-un-incidente-de-ciberseguridad",
+    "https://www.elimparcial.com/mexico/2024/04/24/coppel-sufre-ciberataque-que-afecta-a-sus-afores/"
+   ],
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "La empresa reconoció un incidente de ciberseguridad."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "sin-datos",
+    "en": null,
+    "nota": "Hubo un ataque o un anuncio, pero las fuentes no acreditan que salieran datos personales."
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "colbach-2024",
+   "fecha": "2024-04-12",
+   "prec": "dia",
+   "entidad": "Colegio de Bachilleres",
+   "sector": "Educación",
+   "tipo": "organismo",
+   "estado": "confirmada",
+   "riesgo": "alto",
+   "personas": 6594,
+   "alcance": "6,594 trabajadores",
+   "titulo": "El Colegio de Bachilleres mandó por correo la nómina completa a 180 personas",
+   "hechos": "Un área administrativa adjuntó por error una base con cuentas bancarias y descuentos salariales de toda la plantilla. El correo pedía comprobar viáticos. La resolución dice que el archivo tenía los datos completos de la nómina.",
+   "datos": [
+    "CURP",
+    "RFC",
+    "Cuenta bancaria",
+    "Teléfono",
+    "Salario"
+   ],
+   "respuesta": "El propio Colegio avisó al INAI. El instituto determinó en agosto de 2024 que había incumplido sus deberes de seguridad y confidencialidad.",
+   "fuentes": [
+    "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-022-2024.pdf"
+   ],
+   "ambito": "estatal",
+   "estados": [
+    "Ciudad de México"
+   ],
+   "contraste": "fuente-primaria",
+   "confirmacion": {
+    "estado": "autoridad",
+    "nota": "El propio Colegio avisó al INAI. El instituto determinó en agosto de 2024 que había incumplido sus deberes de seguridad y confidencialidad."
+   },
+   "investigacion": {
+    "estado": "concluida",
+    "autoridad": "INAI",
+    "nota": "Resolvió en agosto de 2024. Resolvió que hubo incumplimiento y dio vista al órgano interno de control. No sabemos si castigó a alguien.",
+    "fuente": "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-022-2024.pdf"
+   },
+   "sancion_estado": {
+    "estado": "infraccion",
+    "nota": "El INAI resolvió que hubo incumplimiento. A un organismo público no podía multarlo y pasó el caso a su órgano interno de control.",
+    "fuente": "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-022-2024.pdf"
+   },
+   "aviso": {
+    "personas": {
+     "estado": "consta",
+     "parcial": false,
+     "nota": "Mandó un correo a su comunidad el 27 de mayo de 2024. El INAI resolvió que fue fuera de plazo.",
+     "fuente": "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-022-2024.pdf"
+    },
+    "puntos": {
+     "que_paso": "consta",
+     "que_datos": "consta",
+     "que_hacer": "consta",
+     "que_corrigio": "no-localizado",
+     "donde_informarse": "no-localizado"
+    },
+    "autoridad": {
+     "estado": "consta",
+     "clase": "datos-personales",
+     "autoridad": "INAI",
+     "nota": "El Colegio avisó al INAI el 15 de abril de 2024.",
+     "fuente": "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-022-2024.pdf"
+    },
+    "resolucion": {
+     "autoridad": "INAI",
+     "nota": "Avisó a los afectados fuera del plazo de 72 horas."
+    },
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "personas"
+  },
+  {
+   "id": "coacalco-2024",
+   "fecha": "2024-04-06",
+   "prec": "dia",
+   "entidad": "Municipio de Coacalco",
+   "sector": "Gobierno municipal",
+   "tipo": "organismo",
+   "estado": "documentada",
+   "riesgo": "muy-alto",
+   "personas": 10737,
+   "alcance": "10,737 credenciales del INE",
+   "titulo": "Coacalco dejó 10,737 credenciales del INE al alcance de un buscador",
+   "hechos": "Las imágenes estaban en una carpeta abierta del sitio municipal, junto con comprobantes de domicilio.",
+   "datos": [
+    "Identificación oficial",
+    "CURP",
+    "Domicilio",
+    "Biométricos"
+   ],
+   "respuesta": "No localizamos una postura pública de la entidad.",
+   "fuentes": [
+    "https://www.publimetro.com.mx/noticias/2024/04/07/gobierno-de-coacalco-deja-expuestas-10-mil-credenciales-del-ine/",
+    "https://la-prensa.mx/coacalco/gobierno-de-coacalco-deja-expuestas-ine-de-ciudadanos/"
+   ],
+   "ambito": "estatal",
+   "estados": [
+    "Estado de México"
+   ],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "sin-respuesta-localizada",
+    "nota": "No localizamos una postura pública de la entidad."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "registros"
+  },
+  {
+   "id": "presidencia-periodistas-2024",
+   "fecha": "2024-01-26",
+   "prec": "dia",
+   "entidad": "Presidencia de la República",
+   "sector": "Gobierno federal",
+   "tipo": "organismo",
+   "estado": "confirmada",
+   "riesgo": "alto",
+   "personas": 263,
+   "alcance": "309 personas en la base, 263 con la ficha completa",
+   "titulo": "Filtraron la base de prensa de la Presidencia, con 263 fichas completas",
+   "hechos": "La base de periodistas acreditados ante la Presidencia se extrajo el 22 de enero de 2024 con la cuenta de un exempleado y se publicó el 26. Contenía credenciales del INE y 63 pasaportes.",
+   "datos": [
+    "Nombre",
+    "CURP",
+    "Domicilio",
+    "Identificación oficial",
+    "Pasaporte",
+    "RFC",
+    "Fecha de nacimiento",
+    "Teléfono",
+    "Correo electrónico"
+   ],
+   "respuesta": "La Presidencia lo confirmó el 29 de enero. El INAI abrió una investigación.",
+   "fuentes": [
+    "https://zetatijuana.com/2024/01/robaron-datos-de-263-periodistas-desde-espana-usaron-cuenta-de-ex-empleado-de-presidencia/",
+    "https://politica.expansion.mx/presidencia/2024/01/26/inai-investiga-filtracion-de-datos-de-periodistas-que-acuden-a-la-mananera",
+    "https://www.cronica.com.mx/nacional/explicacion-presidencia-exime-responsabilidad-filtracion-datos-periodistas-inai.html",
+    "https://www.eluniversal.com.mx/nacion/gobierno-viola-datos-personales-y-queda-impune-inai-le-abre-505-expedientes/"
+   ],
+   "plazo": {
+    "desde": "2024-01-22",
+    "hasta": "2024-01-29",
+    "que": "De la extracción a la confirmación"
+   },
+   "legal": {
+    "estado": "Sin resultado conocido",
+    "detalle": "Hubo denuncias ante el INAI.",
+    "fuente": "https://www.eluniversal.com.mx/nacion/gobierno-viola-datos-personales-y-queda-impune-inai-le-abre-505-expedientes/"
+   },
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "La Presidencia lo confirmó el 29 de enero. El INAI abrió una investigación."
+   },
+   "investigacion": {
+    "estado": "abierta",
+    "autoridad": "INAI",
+    "nota": "Recibió 27 denuncias. El procedimiento seguía abierto según la última nota que localizamos, de 2024.",
+    "fuente": "https://www.eluniversal.com.mx/nacion/gobierno-viola-datos-personales-y-queda-impune-inai-le-abre-505-expedientes/"
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "consta",
+     "parcial": false,
+     "nota": "Mandó un correo a cada periodista desde el 29 de enero de 2024.",
+     "fuente": "https://zetatijuana.com/2024/01/robaron-datos-de-263-periodistas-desde-espana-usaron-cuenta-de-ex-empleado-de-presidencia/"
+    },
+    "puntos": {
+     "que_paso": "consta",
+     "que_datos": "no-localizado",
+     "que_hacer": "no-localizado",
+     "que_corrigio": "consta",
+     "donde_informarse": "no-localizado"
+    },
+    "autoridad": {
+     "estado": "consta",
+     "clase": "datos-personales",
+     "autoridad": "INAI",
+     "nota": "El vocero dijo que avisó al INAI.",
+     "fuente": "https://zetatijuana.com/2024/01/robaron-datos-de-263-periodistas-desde-espana-usaron-cuenta-de-ex-empleado-de-presidencia/"
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "personas"
+  },
+  {
+   "id": "volaris-2023",
+   "fecha": "2023-03-24",
+   "prec": "dia",
+   "entidad": "Volaris",
+   "sector": "Transporte",
+   "tipo": "empresa",
+   "estado": "disputada",
+   "riesgo": "muy-alto",
+   "personas": null,
+   "alcance": "253 archivos publicados por el grupo",
+   "titulo": "Clop publicó 253 archivos atribuidos a Volaris",
+   "hechos": "El grupo Clop publicó archivos atribuidos a Volaris. Aprovechó un fallo en GoAnywhere, un programa para compartir archivos. Un medio mostró documentos con datos de clientes y papeles de pilotos.",
+   "datos": [
+    "Nombre",
+    "Pasaporte",
+    "Salud",
+    "Domicilio",
+    "Correo electrónico"
+   ],
+   "respuesta": "La aerolínea calificó de falsa la información sobre el ataque. También dijo que usaba GoAnywhere, que lo dejó y que investigaba.",
+   "fuentes": [
+    "https://muchohacker.lol/2023/04/aerolinea-mexicana-con-ruta-en-colombia-seria-victima-de-robo-de-informacion-de-sus-clientes/"
+   ],
+   "proveedor": "GoAnywhere (Fortra)",
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "misma-origen",
+   "confirmacion": {
+    "estado": "negada",
+    "nota": "La aerolínea calificó de falsa la información sobre el ataque. También dijo que usaba GoAnywhere, que lo dejó y que investigaba."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": {
+     "explica": "no-localizado",
+     "nota": "No localizamos qué revisó para negarlo.",
+     "verificacion_independiente": "no-localizado",
+     "tercero": null
+    }
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "banorte-2022",
+   "fecha": "2022-08-12",
+   "prec": "dia",
+   "entidad": "Banorte",
+   "sector": "Finanzas",
+   "tipo": "empresa",
+   "estado": "disputada",
+   "riesgo": "alto",
+   "personas": 2107000,
+   "alcance": "2.1 millones de correos",
+   "titulo": "La base atribuida a Banorte que el banco llamó falsa y desactualizada",
+   "hechos": "Se publicó una base con datos de supuestos clientes. Have I Been Pwned la incorporó y apunta a que podría ser de 2014.",
+   "datos": [
+    "Correo electrónico",
+    "RFC",
+    "Teléfono",
+    "Domicilio",
+    "Saldo",
+    "Nombre",
+    "Sexo"
+   ],
+   "respuesta": "Banorte negó una vulneración de sus sistemas y calificó los datos de inexactos.",
+   "fuentes": [
+    "https://haveibeenpwned.com/Breach/Banorte",
+    "https://krebsonsecurity.com/2022/08/when-efforts-to-contain-a-data-breach-backfire/",
+    "https://www.elfinanciero.com.mx/empresas/2022/08/13/denuncian-presunta-filtracion-de-datos-de-clientes-de-banorte-banco-niega-vulneracion/",
+    "https://privacidad.substack.com/p/banorte-y-mis-datos-personales"
+   ],
+   "sancion": {
+    "autoridad": "INAI",
+    "tipo": "sin efectos",
+    "importe": null,
+    "fecha": "2024-01-01",
+    "precFecha": "anio",
+    "nota": "La resolución de 2024 quedó sin efectos en diciembre de 2026 por plazos vencidos. No se pronunció sobre si hubo vulneración."
+   },
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "negada",
+    "nota": "Banorte negó una vulneración de sus sistemas y calificó los datos de inexactos."
+   },
+   "investigacion": {
+    "estado": "concluida",
+    "autoridad": "INAI",
+    "nota": "Resolvió en 2024, pero la resolución quedó sin efectos en diciembre de 2026.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "anulada",
+    "nota": "La resolución de 2024 quedó sin efectos en diciembre de 2026 por plazos vencidos.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "fuente-dice-que-no",
+     "parcial": false,
+     "nota": "Un afectado cuenta que el banco no le avisó.",
+     "fuente": "https://privacidad.substack.com/p/banorte-y-mis-datos-personales"
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": {
+     "explica": "no-localizado",
+     "nota": "No localizamos qué revisó para negarlo.",
+     "verificacion_independiente": "no-localizado",
+     "tercero": null
+    }
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "registros"
+  },
+  {
+   "id": "deer-park-2022",
+   "fecha": "2022-07-07",
+   "prec": "dia",
+   "entidad": "Pemex (refinería Deer Park)",
+   "sector": "Energía",
+   "tipo": "organismo",
+   "estado": "confirmada",
+   "riesgo": "alto",
+   "personas": null,
+   "alcance": "Más de 250 personas; cifra exacta no publicada",
+   "titulo": "La refinería Deer Park, de Pemex, reconoció una fuga de datos personales",
+   "hechos": "Se expusieron nombres y números de seguridad social de personas fuera de México. Pemex es dueña de la refinería desde enero de 2022.",
+   "datos": [
+    "Nombre",
+    "NSS"
+   ],
+   "respuesta": "La refinería avisó a la autoridad local. Pemex lo atribuyó a un error de configuración y dijo que solo cinco empleados vieron la carpeta.",
+   "fuentes": [
+    "https://economicon.mx/blog/la-refineria-deer-park-de-pemex-sufrio-una-filtracion-de-datos-personales/",
+    "https://24-horas.mx/mexico/no-existio-vulneracion-o-acceso-externo-en-archivos-de-deer-park-pemex/"
+   ],
+   "ambito": "sin-precisar",
+   "estados": [],
+   "ambito_nota": "La refinería está fuera de México.",
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "La refinería avisó a la autoridad local. Pemex lo atribuyó a un error de configuración y dijo que solo cinco empleados vieron la carpeta."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "consta",
+     "clase": "otra",
+     "autoridad": "Autoridad de fuera de México",
+     "nota": "La filial avisó a una autoridad de fuera de México.",
+     "fuente": "https://economicon.mx/blog/la-refineria-deer-park-de-pemex-sufrio-una-filtracion-de-datos-personales/"
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "fuera-mexico",
+    "en": null,
+    "nota": "Las personas afectadas estaban fuera de México."
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "mcdonalds-2022",
+   "fecha": "2022-03-30",
+   "prec": "dia",
+   "entidad": "McDonald's México (Arcos Dorados)",
+   "sector": "Comercio",
+   "tipo": "empresa",
+   "estado": "confirmada",
+   "riesgo": "alto",
+   "personas": null,
+   "alcance": "\"Un grupo limitado de consumidores\", según la empresa",
+   "titulo": "McDonald's avisó a sus clientes 16 días después de un robo de datos",
+   "hechos": "McDonald's avisó a clientes en México de que alguien había accedido a sus datos a través de un proveedor de sistemas.",
+   "datos": [
+    "Nombre",
+    "Domicilio",
+    "Correo electrónico",
+    "Teléfono",
+    "Identificación oficial",
+    "Fecha de nacimiento",
+    "Estado civil"
+   ],
+   "respuesta": "La empresa lo reconoció, informó a la autoridad y dijo que no guarda datos bancarios. No precisó cuántas personas.",
+   "fuentes": [
+    "https://economicon.mx/blog/lecciones-del-hackeo-a-mcdonalds-mexico/"
+   ],
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "una-fuente",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "La empresa lo reconoció, informó a la autoridad y dijo que no guarda datos bancarios. No precisó cuántas personas."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "consta",
+     "parcial": false,
+     "nota": "Escribió a los afectados el 15 de abril de 2022, 16 días después según la fuente.",
+     "fuente": "https://economicon.mx/blog/lecciones-del-hackeo-a-mcdonalds-mexico/"
+    },
+    "puntos": {
+     "que_paso": "consta",
+     "que_datos": "consta",
+     "que_hacer": "no-localizado",
+     "que_corrigio": "no-localizado",
+     "donde_informarse": "no-localizado"
+    },
+    "autoridad": {
+     "estado": "consta",
+     "clase": "otra",
+     "autoridad": "Autoridad no precisada",
+     "nota": "La entidad dijo que informó a las autoridades.",
+     "fuente": "https://economicon.mx/blog/lecciones-del-hackeo-a-mcdonalds-mexico/"
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "mercado-libre-2022",
+   "fecha": "2022-03-07",
+   "prec": "dia",
+   "entidad": "Mercado Libre",
+   "sector": "Comercio",
+   "tipo": "empresa",
+   "estado": "confirmada",
+   "riesgo": "medio",
+   "personas": 171593,
+   "alcance": "171,593 personas en México según el reporte preliminar de la empresa; 300,000 en toda la región",
+   "titulo": "Accedieron a datos de 300,000 usuarios de Mercado Libre",
+   "hechos": "La empresa detectó acceso no autorizado a parte de su código fuente y a datos de usuarios.",
+   "datos": [
+    "Correo electrónico",
+    "Teléfono",
+    "Perfil",
+    "Código fuente"
+   ],
+   "respuesta": "Lo confirmó y dijo que no halló indicios de acceso a contraseñas, saldos ni tarjetas.",
+   "fuentes": [
+    "https://expansion.mx/tecnologia/2022/03/07/mercado-libre-hackeado",
+    "https://www.bleepingcomputer.com/news/security/e-commerce-giant-mercado-libre-confirms-source-code-data-breach/",
+    "https://inicio.inai.org.mx/pdf/resoluciones/2023/INAI.3S.07.02-043_2022.pdf"
+   ],
+   "legal": {
+    "estado": "Sin resultado conocido",
+    "detalle": "El INAI encontró incumplimientos y ordenó iniciar el procedimiento para sancionar. No localizamos el resultado.",
+    "fuente": "https://inicio.inai.org.mx/pdf/resoluciones/2023/INAI.3S.07.02-043_2022.pdf"
+   },
+   "ambito": "sin-precisar",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "Lo confirmó y dijo que no halló indicios de acceso a contraseñas, saldos ni tarjetas."
+   },
+   "investigacion": {
+    "estado": "concluida",
+    "autoridad": "INAI",
+    "nota": "Encontró incumplimientos al deber de seguridad y ordenó iniciar el procedimiento para sancionar. La versión pública tacha el nombre de la empresa.",
+    "fuente": "https://inicio.inai.org.mx/pdf/resoluciones/2023/INAI.3S.07.02-043_2022.pdf"
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "El INAI ordenó iniciar el procedimiento para sancionar. No localizamos cómo terminó.",
+    "fuente": "https://inicio.inai.org.mx/pdf/resoluciones/2023/INAI.3S.07.02-043_2022.pdf"
+   },
+   "aviso": {
+    "personas": {
+     "estado": "consta",
+     "parcial": false,
+     "nota": "La empresa dijo al INAI que mandó un correo a los usuarios afectados el 7 de marzo de 2022.",
+     "fuente": "https://inicio.inai.org.mx/pdf/resoluciones/2023/INAI.3S.07.02-043_2022.pdf"
+    },
+    "puntos": {
+     "que_paso": "consta",
+     "que_datos": "no-localizado",
+     "que_hacer": "consta",
+     "que_corrigio": "no-localizado",
+     "donde_informarse": "consta"
+    },
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "personas"
+  },
+  {
+   "id": "imss-yucatan-2021",
+   "fecha": "2021-10-07",
+   "prec": "dia",
+   "entidad": "IMSS Yucatán (personal)",
+   "sector": "Salud",
+   "tipo": "organismo",
+   "estado": "confirmada",
+   "riesgo": "alto",
+   "personas": null,
+   "alcance": "5 denuncias resueltas",
+   "titulo": "Una exservidora publicó en redes las cuentas bancarias de trabajadores del IMSS",
+   "hechos": "Una persona que había trabajado en la institución conservó documentos del personal y los difundió en una red social. El INAI resolvió cinco denuncias.",
+   "datos": [
+    "Datos laborales",
+    "Cuenta bancaria",
+    "Salario"
+   ],
+   "respuesta": "El INAI resolvió que el IMSS incumplió el deber de confidencialidad.",
+   "fuentes": [
+    "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-016-2021.pdf",
+    "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-017-2021.pdf",
+    "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-018-2021.pdf",
+    "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-019-2021.pdf",
+    "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-020-2021.pdf"
+   ],
+   "ambito": "estatal",
+   "estados": [
+    "Yucatán"
+   ],
+   "contraste": "fuente-primaria",
+   "confirmacion": {
+    "estado": "autoridad",
+    "nota": "El INAI resolvió que el IMSS incumplió el deber de confidencialidad."
+   },
+   "investigacion": {
+    "estado": "concluida",
+    "autoridad": "INAI",
+    "nota": "Abrió cinco expedientes, resolvió que hubo incumplimiento y dio vista al órgano interno de control. No sabemos si castigó a alguien.",
+    "fuente": "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-016-2021.pdf"
+   },
+   "sancion_estado": {
+    "estado": "infraccion",
+    "nota": "El INAI resolvió que hubo incumplimiento. A un organismo público no podía multarlo y pasó el caso a su órgano interno de control.",
+    "fuente": "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-016-2021.pdf"
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "conafe-2020",
+   "fecha": "2020-12-15",
+   "prec": "dia",
+   "entidad": "CONAFE (proveedor de nómina)",
+   "sector": "Educación",
+   "tipo": "organismo",
+   "estado": "confirmada",
+   "riesgo": "alto",
+   "personas": null,
+   "alcance": "Trabajadores del organismo; cifra no publicada",
+   "titulo": "Los recibos de nómina del CONAFE estaban en un archivo abierto de su proveedor",
+   "hechos": "El INAI encontró el archivo en la web de una empresa que timbraba la nómina. El CONAFE no tenía un contrato con ella que regulara esos datos.",
+   "datos": [
+    "CURP",
+    "RFC",
+    "NSS",
+    "Salario"
+   ],
+   "respuesta": "El organismo reconoció que los datos eran suyos.",
+   "fuentes": [
+    "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-013-2021.pdf"
+   ],
+   "proveedor": "Proveedor de timbrado de nómina",
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "fuente-primaria",
+   "confirmacion": {
+    "estado": "autoridad",
+    "nota": "El organismo reconoció que los datos eran suyos."
+   },
+   "investigacion": {
+    "estado": "concluida",
+    "autoridad": "INAI",
+    "nota": "Resolvió en octubre de 2021. Resolvió que hubo incumplimiento y dio vista al órgano interno de control. No sabemos si castigó a alguien.",
+    "fuente": "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-013-2021.pdf"
+   },
+   "sancion_estado": {
+    "estado": "infraccion",
+    "nota": "El INAI resolvió que hubo incumplimiento. A un organismo público no podía multarlo y pasó el caso a su órgano interno de control.",
+    "fuente": "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-013-2021.pdf"
+   },
+   "aviso": {
+    "personas": {
+     "estado": "fuente-dice-que-no",
+     "parcial": false,
+     "nota": "El INAI resolvió que no avisó a los afectados ni al instituto.",
+     "fuente": "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-013-2021.pdf"
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "fuente-dice-que-no",
+     "clase": null,
+     "autoridad": "INAI",
+     "nota": "El INAI resolvió que no le avisó.",
+     "fuente": "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-013-2021.pdf"
+    },
+    "resolucion": {
+     "autoridad": "INAI",
+     "nota": "No avisó ni a los afectados ni al INAI."
+    },
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  },
+  {
+   "id": "ivoy-2020",
+   "fecha": "2020-07-28",
+   "prec": "dia",
+   "entidad": "iVoy",
+   "sector": "Logística",
+   "tipo": "empresa",
+   "estado": "confirmada",
+   "riesgo": "alto",
+   "personas": 127432,
+   "alcance": "127,432 cuentas",
+   "titulo": "Correos y contraseñas de 127,000 usuarios de iVoy, a la venta",
+   "hechos": "Una base de la empresa de mensajería iVoy se ofreció en un foro con correos y contraseñas.",
+   "datos": [
+    "Correo electrónico",
+    "Contraseña"
+   ],
+   "respuesta": "La empresa avisó a sus clientes.",
+   "fuentes": [
+    "https://economicon.mx/2020/08/10/ivoy-127000-correos-y-contrasenas-a-la-venta",
+    "https://www.xataka.com.mx/seguridad/hackeo-masivo-a-ivoy-mexico-filtro-127-000-direcciones-correo-contrasenas-dejo-vulnerables-miles-domicilios"
+   ],
+   "ambito": "sin-precisar",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "La empresa avisó a sus clientes."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "consta",
+     "parcial": false,
+     "nota": "La empresa dijo que alertó a los usuarios y les recomendó cambiar la contraseña.",
+     "fuente": "https://economicon.mx/2020/08/10/ivoy-127000-correos-y-contrasenas-a-la-venta"
+    },
+    "puntos": {
+     "que_paso": "consta",
+     "que_datos": "no-localizado",
+     "que_hacer": "consta",
+     "que_corrigio": "no-localizado",
+     "donde_informarse": "no-localizado"
+    },
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "registros"
+  },
+  {
+   "id": "yotepresto-2020",
+   "fecha": "2020-06-22",
+   "prec": "dia",
+   "entidad": "Yotepresto",
+   "sector": "Finanzas",
+   "tipo": "empresa",
+   "estado": "confirmada",
+   "riesgo": "medio",
+   "personas": 1444629,
+   "alcance": "1,444,629 cuentas",
+   "titulo": "Expuestas 1.4 millones de cuentas de Yotepresto",
+   "hechos": "Una base de Yotepresto, una plataforma de préstamos entre personas, apareció en foros y se incorporó a Have I Been Pwned.",
+   "datos": [
+    "Correo electrónico",
+    "Usuario",
+    "Contraseña cifrada",
+    "Dirección IP"
+   ],
+   "respuesta": "El director de la empresa confirmó el incidente.",
+   "fuentes": [
+    "https://haveibeenpwned.com/Breach/YoteprestoCom",
+    "https://archivo.municipiospuebla.mx/nota/2021-01-02/econom%C3%ADa/as%C3%AD-se-vivi%C3%B3-2020-en-12-hackeos-o-incidentes-de-seguridad-en-m%C3%A9xico"
+   ],
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "entidad",
+    "nota": "El director de la empresa confirmó el incidente."
+   },
+   "investigacion": {
+    "estado": "no-localizada",
+    "autoridad": null,
+    "nota": "Ninguna de las fuentes consultadas menciona una investigación oficial.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "no-localizada",
+    "nota": "Ninguna de las fuentes consultadas menciona una sanción.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "consta",
+     "parcial": false,
+     "nota": "La empresa dijo que avisó a sus clientes. La fuente no detalla el contenido.",
+     "fuente": "https://archivo.municipiospuebla.mx/nota/2021-01-02/econom%C3%ADa/as%C3%AD-se-vivi%C3%B3-2020-en-12-hackeos-o-incidentes-de-seguridad-en-m%C3%A9xico"
+    },
+    "puntos": {
+     "que_paso": "no-localizado",
+     "que_datos": "no-localizado",
+     "que_hacer": "no-localizado",
+     "que_corrigio": "no-localizado",
+     "donde_informarse": "no-localizado"
+    },
+    "autoridad": {
+     "estado": "consta",
+     "clase": "otra",
+     "autoridad": "Autoridades financieras",
+     "nota": "La empresa dijo que les avisó.",
+     "fuente": "https://archivo.municipiospuebla.mx/nota/2021-01-02/econom%C3%ADa/as%C3%AD-se-vivi%C3%B3-2020-en-12-hackeos-o-incidentes-de-seguridad-en-m%C3%A9xico"
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "registros"
+  },
+  {
+   "id": "sfp-declaranet-2020",
+   "fecha": "2020-06-01",
+   "prec": "mes",
+   "entidad": "Secretaría de la Función Pública",
+   "sector": "Gobierno federal",
+   "tipo": "organismo",
+   "estado": "confirmada",
+   "riesgo": "alto",
+   "personas": 830000,
+   "alcance": "830,000 servidores públicos",
+   "titulo": "DeclaraNet dejó expuestos a 830,000 servidores públicos",
+   "hechos": "Una base con datos de las declaraciones patrimoniales de funcionarios quedó accesible en internet.",
+   "datos": [
+    "Nombre",
+    "RFC",
+    "CURP",
+    "Sexo"
+   ],
+   "respuesta": "El INAI determinó en noviembre de 2020 que la dependencia había incumplido sus deberes de protección.",
+   "fuentes": [
+    "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01.004-20.pdf",
+    "https://economicon.mx/blog/secretaria-de-la-funcion-publica-dos-anos-de-impunidad/",
+    "https://mgnoticias.mx/sfp-vulnero-informacion-privada-de-830-mil-servidores-publicos/",
+    "https://economicon.mx/blog/funcion-publica-violo-la-ley-por-fuga-de-datos-personales-inai/"
+   ],
+   "sancion": {
+    "autoridad": "INAI",
+    "tipo": "infracción",
+    "importe": null,
+    "fecha": "2020-11-01",
+    "precFecha": "mes",
+    "nota": "Declaró la violación. No se conocían personas sancionadas a agosto de 2022."
+   },
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "autoridad",
+    "nota": "El INAI determinó en noviembre de 2020 que la dependencia había incumplido sus deberes de protección."
+   },
+   "investigacion": {
+    "estado": "concluida",
+    "autoridad": "INAI",
+    "nota": "Determinó en noviembre de 2020 que la dependencia incumplió sus deberes.",
+    "fuente": null
+   },
+   "sancion_estado": {
+    "estado": "infraccion",
+    "nota": "El INAI declaró la violación. En agosto de 2022 no se conocían personas sancionadas.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "consta",
+     "parcial": false,
+     "nota": "Mandó un correo a los afectados en julio de 2020. El INAI encontró que solo mencionaba tres datos.",
+     "fuente": "https://economicon.mx/blog/funcion-publica-violo-la-ley-por-fuga-de-datos-personales-inai/"
+    },
+    "puntos": {
+     "que_paso": "consta",
+     "que_datos": "consta",
+     "que_hacer": "no-localizado",
+     "que_corrigio": "no-localizado",
+     "donde_informarse": "no-localizado"
+    },
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": {
+     "autoridad": "INAI",
+     "nota": "El aviso solo mencionaba tres datos y había más expuestos."
+    },
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": "personas"
+  },
+  {
+   "id": "pri-mercadolibre-2018",
+   "fecha": "2018-10-03",
+   "prec": "dia",
+   "entidad": "PRI",
+   "sector": "Electoral",
+   "tipo": "partido",
+   "estado": "confirmada",
+   "riesgo": "alto",
+   "personas": null,
+   "alcance": "Lista nominal de electores; el número no consta en las fuentes consultadas",
+   "titulo": "La lista de electores se vendía en Mercado Libre por 2,000 pesos",
+   "hechos": "El INE detectó un anuncio titulado \"Base de Datos INE 2018\". La copia correspondía a la entregada al PRI en febrero de 2015.",
+   "datos": [
+    "Nombre",
+    "Domicilio",
+    "Identificación oficial"
+   ],
+   "respuesta": "El INE denunció la venta y sancionó al PRI con 84,388,178 pesos. El Tribunal Electoral lo ratificó el 4 de febrero de 2021.",
+   "fuentes": [
+    "https://politica.expansion.mx/mexico/2018/10/07/el-ine-denuncia-la-venta-en-internet-de-una-copia-de-la-lista-de-electores",
+    "https://politica.expansion.mx/mexico/2021/02/04/el-tribunal-electoral-ratifica-sancion-al-pri-por-venta-de-padron-electoral",
+    "https://www.animalpolitico.com/2021/02/tribunal-multa-pri-mal-uso-padron-electoral-mercado-libre",
+    "https://www.jornada.com.mx/2018/10/08/politica/003n1pol",
+    "https://www.debate.com.mx/politica/Lo-vinculan-a-proceso-por-vender-a-2-mil-pesos-el-padron-electoral-20190612-0225.html"
+   ],
+   "sancion": {
+    "autoridad": "INE",
+    "tipo": "multa",
+    "importe": 84388178,
+    "aprox": false,
+    "fecha": "2020-11-26",
+    "nota": "Ratificada por el Tribunal Electoral el 4 de febrero de 2021."
+   },
+   "ambito": "nacional",
+   "estados": [],
+   "contraste": "varias-fuentes",
+   "confirmacion": {
+    "estado": "autoridad",
+    "nota": "El INE denunció la venta y sancionó al PRI con 84,388,178 pesos. El Tribunal Electoral lo ratificó el 4 de febrero de 2021."
+   },
+   "investigacion": {
+    "estado": "concluida",
+    "autoridad": "INE y FGR",
+    "nota": "El INE multó al partido. En lo penal, un juez vinculó a proceso a una persona en 2019 por vender el padrón.",
+    "fuente": "https://www.debate.com.mx/politica/Lo-vinculan-a-proceso-por-vender-a-2-mil-pesos-el-padron-electoral-20190612-0225.html"
+   },
+   "sancion_estado": {
+    "estado": "multa",
+    "nota": "Multa del INE al PRI de 84,388,178 pesos.",
+    "fuente": null
+   },
+   "aviso": {
+    "personas": {
+     "estado": "no-localizado",
+     "parcial": false,
+     "nota": "No localizamos un aviso directo a las personas afectadas.",
+     "fuente": null
+    },
+    "puntos": null,
+    "autoridad": {
+     "estado": "no-localizado",
+     "clase": null,
+     "autoridad": null,
+     "nota": "No localizamos un aviso a la autoridad.",
+     "fuente": null
+    },
+    "resolucion": null,
+    "negativa": null
+   },
+   "conteo": {
+    "estado": "cuenta",
+    "en": null,
+    "nota": null
+   },
+   "relacionados": [],
+   "unidad": null
+  }
+ ],
+ "supuestos": []
+}
