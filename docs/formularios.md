@@ -2,7 +2,7 @@
 
 Son tres: **reportar** un caso, pedir una **corrección** y **responder** como entidad. Sus campos están en [`src/lib/formularios.ts`](../src/lib/formularios.ts) y los recibe [`worker/index.ts`](../worker/index.ts).
 
-> **Todavía no están abiertos.** Mientras tanto, cada página prepara el texto y da el correo a donde mandarlo.
+Están abiertos en [brechasmexico.com](https://brechasmexico.com/reportar/). Si `FORMULARIOS_ABIERTOS` no está en `true`, cada página prepara el texto y da el correo a donde mandarlo.
 
 ## Qué pasa con lo que se escribe
 

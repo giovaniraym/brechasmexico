@@ -2,9 +2,9 @@
 
 [MCP](https://modelcontextprotocol.io/) deja que un asistente de IA, como Claude o ChatGPT, consulte el registro. El servidor es público, gratis, sin cuenta y de solo lectura. Está en [`worker/mcp.ts`](../worker/mcp.ts).
 
-> **Todavía no está en línea.** Su dirección será `https://api.brechasmexico.com/mcp`. Hoy puedes probarlo en tu computadora, con la muestra.
+Su dirección es `https://api.brechasmexico.com/mcp`. También puedes probarlo en tu computadora, con la muestra.
 
-## Conectarlo cuando esté en línea
+## Conectarlo
 
 - **Claude:** en [tus conectores](https://claude.ai/customize/connectors) agrega un conector propio, pega la dirección y elige que no pide inicio de sesión.
 - **ChatGPT:** en [plugins](https://chatgpt.com/plugins) agrega un servidor MCP propio, sin autenticación.

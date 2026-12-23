@@ -4,7 +4,9 @@ Registro ciudadano de filtraciones de datos personales en México, caso por caso
 
 Este repositorio es el código de la web, del servidor MCP y de los formularios. Es abierto y cualquiera puede aportar. Un proyecto de Giovani Ramirez.
 
-La web está en [brechasmexico.com](https://brechasmexico.com). Los formularios y el servidor MCP todavía no están abiertos, pero puedes correr todo en tu computadora.
+La iniciativa la empezó [midudev](https://github.com/midudev) en España con [brechas.es](https://brechas.es), que es de [código abierto](https://github.com/midudev/brechas.es). Brechas México la expande a nuestro país por su cuenta, también con código abierto. midudev no administra esta web ni participa en ella.
+
+La web está en [brechasmexico.com](https://brechasmexico.com). Los formularios ya reciben avisos y el servidor MCP contesta en `https://api.brechasmexico.com/mcp`. También puedes correr todo en tu computadora.
 
 ## Los datos no están aquí
 

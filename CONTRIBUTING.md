@@ -8,7 +8,7 @@ Gracias por ayudar. Este registro se mantiene al día con lo que aporta la gente
 2. **Siempre con fuente.** Un enlace que cualquiera pueda abrir y leer.
 3. **Nunca subas datos filtrados.** Ni archivos, ni muestras, ni capturas con nombres, ni enlaces a donde se descargan. Tampoco en un issue o en un comentario. Lo que los tenga se borra.
 
-Todo lo que se escribe en GitHub es público y queda en el historial. Si contar un caso te pone en riesgo, no lo hagas aquí ni desde tu correo de siempre. Usa el formulario de [brechasmexico.com/reportar](https://brechasmexico.com/reportar/) cuando esté abierto: no pide nombre ni correo.
+Todo lo que se escribe en GitHub es público y queda en el historial. Si contar un caso te pone en riesgo, no lo hagas aquí ni desde tu correo de siempre. Usa el formulario de [brechasmexico.com/reportar](https://brechasmexico.com/reportar/): no pide nombre ni correo.
 
 ## Sin programar
 
@@ -18,7 +18,7 @@ El registro completo no está en este repositorio, así que los casos no se mand
 
 - **Un issue,** con la plantilla [“Falta un caso” o “Un dato está mal”](https://github.com/giovaniraym/brechasmexico/issues/new/choose).
 - **Un correo** a `reportes@brechasmexico.com` o a `correcciones@brechasmexico.com`.
-- **El formulario de la web,** cuando esté abierto.
+- **El [formulario de la web](https://brechasmexico.com/reportar/).**
 
 Hace falta al menos un enlace público que lo respalde. Lo revisamos contra sus fuentes y, si procede, lo agregamos nosotros.
 
