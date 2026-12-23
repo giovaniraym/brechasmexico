@@ -36,7 +36,7 @@ Los formularios ya tienen que funcionar: ver [Publicarla](publicar.md).
 
 1. En Resend, agrega tu dominio y espera a que diga Verified. Deja apagado Enable receiving, porque los correos que llegan los recibe Cloudflare.
 2. En Resend, API Keys, crea una con permiso Sending access y solo para tu dominio.
-3. Crea la base, sube el Worker y guarda los secretos. La orden te pide el valor: pégalo ahí y no en un archivo.
+3. Abre una vez Workers y Pages en el panel de Cloudflare. Ahí se crea la dirección `workers.dev` de tu cuenta, y sin ella no se puede programar el envío cada 15 minutos (error 10063). Después crea la base, sube el Worker y guarda los secretos. La orden te pide el valor: pégalo ahí y no en un archivo.
 
    ```sh
    npm run alertas crear
