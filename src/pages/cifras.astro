@@ -1,5 +1,6 @@
 ---
 import Mapa from '../components/Mapa.astro';
+import Repartos from '../components/Repartos.astro';
 import Pagina from '../layouts/Pagina.astro';
 import { actualizado, porAclarar } from '../lib/datos';
 import { barra, enLista, infracciones, multas, porEstado } from '../lib/marcador';
@@ -111,6 +112,7 @@ const estados = [...porEstado].sort((a, b) => a[0].localeCompare(b[0], 'es'));
       <a href={ruta('/criterios/#conteo')}>no consta que salieran datos personales</a>.
     </p>
   </section>
+  <Repartos />
   <section class="w" id="multas">
     <p class="g remate">
       Desde 2020 encontramos {barra.total} casos con datos personales y {porAclarar.length} ataques en los que

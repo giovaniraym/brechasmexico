@@ -1,0 +1,48 @@
+---
+// Qué datos se mencionan más y de quién son los casos. Sale del registro al compilar.
+import { cuenta, datosDe, recientes } from '../lib/datos';
+import { breves } from '../lib/marcador';
+import { GRUPOS, grupoDe } from '../lib/vistas';
+
+const n = recientes.length;
+const datos = cuenta(recientes, datosDe).slice(0, 6);
+
+const quienes = Object.entries(GRUPOS)
+  .map(
+    ([k, t]) =>
+      [k === 'gob' ? 'Gobierno y partidos' : t, breves.filter((c) => grupoDe(c) === k).length] as const,
+  )
+  .sort((a, b) => b[1] - a[1]);
+---
+
+<section class="w" id="repartos">
+  <h2>Qué se filtra y de quién</h2>
+  <div class="pareja">
+    <figure class="grafica">
+      <h3>Los datos que más se mencionan</h3>
+      <p class="aclara">Un caso puede mencionar varios.</p>
+      <ul class="medidas">
+        {datos.map(([d, k]) => (
+          <li>
+            <span>{d}</span>
+            <b>{k}</b>
+            <i style={`--p:${(k / n) * 100}%`} />
+          </li>
+        ))}
+      </ul>
+    </figure>
+    <figure class="grafica">
+      <h3>De quién son</h3>
+      <p class="aclara">De los {n} casos desde 2020.</p>
+      <ul class="medidas quienes">
+        {quienes.map(([d, k]) => (
+          <li>
+            <span>{d}</span>
+            <b>{k}</b>
+            <i style={`--p:${(k / n) * 100}%`} />
+          </li>
+        ))}
+      </ul>
+    </figure>
+  </div>
+</section>

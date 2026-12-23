@@ -156,21 +156,6 @@
   break-inside: avoid;
 }
 
-.viene {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: 32px clamp(32px, 6vw, 72px);
-  align-items: start;
-}
-
-.viene .grafica {
-  margin: 0;
-}
-
-.viene .subrayado {
-  margin-top: 26px;
-}
-
 .practicas {
   margin-top: 24px;
   border-top: 1px solid var(--tinta);
@@ -215,7 +200,6 @@
 }
 
 @media (max-width: 760px) {
-  .viene,
   .practicas li {
     grid-template-columns: minmax(0, 1fr);
   }
