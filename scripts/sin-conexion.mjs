@@ -11,7 +11,6 @@ const PAGINAS = [
   '/app/',
   '/casos/',
   '/cifras/',
-  '/cifras-oficiales/',
   '/criterios/',
   '/cve/',
   '/empresas/',

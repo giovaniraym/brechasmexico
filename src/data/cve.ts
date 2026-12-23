@@ -11,14 +11,9 @@ export const POR_MES: Record<string, number[]> = datos.porMes;
 
 export const TOTALES = Object.entries(POR_MES).map(([a, l]) => [a, l.reduce((s, n) => s + n, 0)] as const);
 export const MESES = Object.values(POR_MES).flat();
-const [anioCorte, mesCorte, diaCorte] = CORTE.split('-').map(Number) as [number, number, number];
+const diaCorte = Number(CORTE.slice(8));
 
-/** Una cuenta nuestra: el último mes completo, si sigue al ritmo de sus primeros días. */
-export const MES_ESTIMADO = Math.round(
-  (MESES.at(-1)! / diaCorte) * new Date(Date.UTC(anioCorte, mesCorte, 0)).getUTCDate(),
-);
-
-/** También nuestra: el ritmo del 1 de octubre a CORTE durante todo 2027. */
+/** Una cuenta nuestra: el ritmo del 1 de octubre a CORTE durante todo 2027. */
 export const A_ESTE_RITMO = Math.round((MESES.slice(-3).reduce((s, n) => s + n, 0) / (61 + diaCorte)) * 365);
 
 const POLITICA =

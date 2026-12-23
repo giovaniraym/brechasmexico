@@ -1,0 +1,32 @@
+---
+// Una página que se unió a otra. Su dirección sigue sirviendo y lleva a la parte donde quedó.
+import Pagina from '../layouts/Pagina.astro';
+import { ruta } from '../lib/ruta';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** La página donde quedó y su nombre. */
+  a: string;
+  nombre: string;
+  /** La parte a la que lleva, si el enlace no pedía otra. */
+  parte: string;
+}
+
+const { titulo, descripcion, a, nombre, parte } = Astro.props;
+const destino = `${ruta(a)}#${parte}`;
+---
+
+<Pagina titulo={titulo} descripcion={descripcion} indexar={false}>
+  <Fragment slot="head">
+    <script is:inline define:vars={{ destino }}>
+      location.replace(location.hash ? destino.split('#')[0] + location.hash : destino);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content={`0;url=${destino}`} />
+    </noscript>
+  </Fragment>
+  <p class="w">
+    Ahora está en <a href={destino}>{nombre}</a>.
+  </p>
+</Pagina>

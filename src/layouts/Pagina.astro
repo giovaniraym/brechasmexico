@@ -26,6 +26,7 @@ const {
 ---
 
 <Base titulo={titulo} descripcion={descripcion} indexar={indexar} lectura={lectura}>
+  <slot name="head" slot="head" />
   <div class="w titular">
     <a class="regresa" href={ruta(regresa[0])}>
       <i class="ic back"></i>

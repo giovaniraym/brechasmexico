@@ -1,12 +1,12 @@
 ---
-// Las fallas de seguridad que se publican en el mundo. La idea y el orden de la página son de brechas.es/cve/.
+// Las fallas de seguridad que se publican en el mundo, por qué suben y qué toca hacer. La idea y el orden de la página son de brechas.es/cve/.
 import Logo from '../components/Logo.astro';
 import PorMes from '../components/PorMes.astro';
-import { CORTE, POR_MES, TOTALES } from '../data/cve';
+import { A_ESTE_RITMO, CORTE, POR_MES, PRACTICAS, TOTALES } from '../data/cve';
 import datos from '../data/cve.json';
 import { TECNOLOGIAS } from '../data/tecnologias';
 import Pagina from '../layouts/Pagina.astro';
-import { fecha, numero } from '../lib/datos';
+import { conEnlaces, fecha, numero } from '../lib/datos';
 import { ruta } from '../lib/ruta';
 
 const [[antes, deAntes], [anio, total]] = TOTALES.slice(-2) as [[string, number], [string, number]];
@@ -44,6 +44,17 @@ const nombres = new Map(TECNOLOGIAS.map((t) => [t.id, t.nombre]));
       <figcaption class="aclara">
         En todo el mundo, por mes. Bajo cada año, su total. Datos hasta el {fecha(CORTE, 'dia', true)}.
       </figcaption>
+      <details class="totales-cve">
+        <summary>Ver el total de cada año, desde {TOTALES[0]![0]}</summary>
+        <dl>
+          {[...TOTALES].reverse().map(([a, n]) => (
+            <div>
+              <dt>{a}</dt>
+              <dd>{numero(n)}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
     </figure>
   </section>
 
@@ -88,6 +99,91 @@ const nombres = new Map(TECNOLOGIAS.map((t) => [t.id, t.nombre]));
     </ul>
   </section>
 
+  <section class="w dos" id="por-que">
+    <div>
+      <h2>Por qué subió tanto</h2>
+      <p>
+        En 2025 se publicaron {numero(deAntes)} fallas. En 2026 van {numero(total)},{' '}
+        {(total / deAntes).toFixed(1)} veces esa cantidad. El programa que las registra lo atribuye a que
+        ahora{' '}
+        <a href="https://www.cve.org/Media/News/item/blog/2026/11/17/CVE-Program-Report-for-Q3">
+          se buscan con inteligencia artificial
+        </a>
+        .
+      </p>
+      <p>
+        También se registran más que antes.{' '}
+        <a href="https://www.first.org/newsroom/releases/20260615">FIRST</a>, que hace pronósticos cada año,
+        señaló que se estaban numerando fallas atrasadas y de más programas. En febrero esperaba unas 59 mil
+        para 2026.
+      </p>
+      <p>Publicar una falla no es malo. Quiere decir que alguien la encontró y avisó para que se corrija.</p>
+    </div>
+    <div>
+      <h2>También acelera los ataques</h2>
+      <ul class="fuentes">
+        <li>
+          CISA, la agencia de ciberseguridad de Estados Unidos, vio a atacantes usar programas con IA para{' '}
+          <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks">
+            entrar más rápido y a más lugares
+          </a>
+          .
+        </li>
+        <li>
+          Google contó en promedio 18 fallas al mes usadas en ataques, de enero a agosto de 2026. En 2025{' '}
+          <a href="https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era">
+            eran 10.5
+          </a>
+          .
+        </li>
+        <li>
+          CrowdStrike, que vende seguridad, reportó 89% más operaciones de atacantes que usan IA{' '}
+          <a href="https://ir.crowdstrike.com/news-releases/news-release-details/2026-crowdstrike-global-threat-report-ai-accelerates-adversaries/">
+            en 2025 que en 2024
+          </a>
+          .
+        </li>
+        <li>
+          En México, una firma dijo que un atacante la usó contra varias dependencias.{' '}
+          <a href={ruta('/caso/gobierno-ia-2026/')}>El caso está en disputa</a>.
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="w" id="frenar">
+    <h2>Frenar la IA no es la solución</h2>
+    <p class="lead">
+      Quien ataca no va a dejar de usarla porque aquí la frenemos, y la misma herramienta sirve para encontrar
+      la falla antes que él.
+    </p>
+    <p class="baja nota">
+      CISA explica que estos programas no cambian los métodos ni las fallas que se aprovechan. Los usan más
+      rápido y contra más gente. Por eso lo de siempre sigue sirviendo, si se hace a tiempo.
+    </p>
+  </section>
+  <section class="w" id="que-toca">
+    <h2>Lo que toca hacer</h2>
+    <p class="baja">Va para empresas y gobierno. Primero está lo que ya es ley.</p>
+    <ol class="practicas">
+      {PRACTICAS.map((p) => (
+        <li>
+          <div>
+            <h3>{p.t}</h3>
+            <p>{p.por}</p>
+          </div>
+          <div>
+            <b class:list={{ ley: p.sello !== 'Propuesta' }}>{p.sello}</b>
+            <p set:html={conEnlaces(p.dice)} />
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="baja nota">
+      La política federal es un{' '}
+      <a href="https://sidof.segob.gob.mx/notas/docFuente/5776454">acuerdo administrativo</a>, no una ley. No
+      alcanza a estados, municipios ni empresas.
+    </p>
+  </section>
   <section class="w">
     <div class="actualiza">
       <svg class="i" aria-hidden="true">
@@ -96,14 +192,30 @@ const nombres = new Map(TECNOLOGIAS.map((t) => [t.id, t.nombre]));
       <div>
         <h2>Actualiza</h2>
         <p>
-          Activa las actualizaciones automáticas del celular, la computadora y el navegador. Si tienes una
-          página web, también las de sus extensiones.
+          Activa las actualizaciones automáticas del celular, la computadora y el navegador, y el segundo
+          código en tu correo y tu banco. Si tienes una página web, actualiza también sus extensiones.
         </p>
-        <a class="subrayado" href={ruta('/lo-que-viene/')}>
-          Por qué hay tantas y qué toca hacer <i class="ic"></i>
+        <a class="subrayado" href={ruta('/guias/')}>
+          Qué hacer si se filtró un dato tuyo <i class="ic"></i>
         </a>
       </div>
     </div>
+    <details class="notas-cve cuenta-cve">
+      <summary>Cómo hicimos la cuenta</summary>
+      <p>
+        Contamos las fallas de la <a href="https://nvd.nist.gov/">base del NIST</a> por fecha de publicación,
+        sin las rechazadas.
+      </p>
+      <p>
+        Si todo 2027 siguiera el ritmo de octubre a diciembre, serían {numero(A_ESTE_RITMO)}. Es una cuenta
+        nuestra, no un pronóstico.
+      </p>
+      <p>
+        Lo comparamos con el <a href="https://cve.0xosprey.com/stats/">CVE Tracker de 0xosprey</a>, que cuenta
+        por su lado en la lista oficial de CVE. En 2025 y 2026 la diferencia es de menos de veinte fallas por
+        año.
+      </p>
+    </details>
     <p class="aclara notas-cve">
       Más fallas publicadas no quiere decir que una tecnología sea menos segura: también cuenta cuánto se
       revisa. Una falla puede afectar a varias. Fuentes:{' '}

@@ -5,12 +5,11 @@ export const NAV = [
   [
     'Registro',
     [
-      ['/casos/', 'Brechas', 'casos'],
-      ['/empresas/', 'Empresas', 'emp'],
-      ['/instituciones/', 'Instituciones', 'gob'],
-      ['/cifras/', 'Cifras', 'cifras'],
-      ['/cifras-oficiales/', 'Cifras oficiales', 'oficial'],
-      ['/cve/', 'Fallas de seguridad', 'falla'],
+      ['/casos/', 'Brechas', 'brechas'],
+      ['/empresas/', 'Empresas', 'empresas'],
+      ['/instituciones/', 'Instituciones', 'instituciones'],
+      ['/cifras/', 'Datos', 'datos'],
+      ['/cve/', 'Fallas de seguridad', 'bicho'],
     ],
   ],
   [
@@ -27,20 +26,16 @@ export const NAV = [
     [
       ['/manifiesto/', 'Manifiesto', 'manifiesto'],
       ['/criterios/', 'Cómo trabajamos', 'criterios'],
-      ['/lo-que-viene/', 'Lo que viene', 'viene'],
     ],
   ],
   [
     'Colabora',
     [
       ['/reportar/', 'Reportar un caso', 'reportar'],
-      ['/contribuir/', 'Contribuir', 'git'],
+      ['/contribuir/', 'Contribuir', 'codigo'],
     ],
   ],
 ] as const;
-
-/** Va suelta, debajo de los grupos. */
-export const APP = ['/app/', 'Descargar la app', 'app'] as const;
 
 /** Cada enlace: su dirección y su nombre. */
 export const PIE = [
@@ -50,8 +45,7 @@ export const PIE = [
       ['/casos/', 'Brechas'],
       ['/empresas/', 'Empresas'],
       ['/instituciones/', 'Instituciones'],
-      ['/cifras/', 'Cifras'],
-      ['/cifras-oficiales/', 'Cifras oficiales'],
+      ['/cifras/', 'Datos'],
       ['/cve/', 'Fallas de seguridad'],
     ],
   ],
@@ -71,7 +65,6 @@ export const PIE = [
     [
       ['/manifiesto/', 'Manifiesto'],
       ['/criterios/', 'Cómo trabajamos'],
-      ['/lo-que-viene/', 'Lo que viene'],
       ['/palabras/', 'Glosario'],
       ['/privacidad/', 'Aviso de privacidad'],
     ],

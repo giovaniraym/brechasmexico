@@ -101,36 +101,6 @@ h3 {
   clip-path: inset(50%);
 }
 
-.cambia-tema {
-  width: 52px;
-  height: 30px;
-  border-radius: 15px;
-  background: var(--linea);
-  position: relative;
-  flex: none;
-}
-
-.cambia-tema i {
-  position: absolute;
-  left: 4px;
-  top: 4px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--tinta);
-  transition: left 0.15s;
-}
-
-.cambia-tema[aria-checked='true'] i {
-  left: 26px;
-}
-
-.cambia-tema::after {
-  content: '';
-  position: absolute;
-  inset: -8px;
-}
-
 .pal {
   text-decoration: underline dotted;
   text-decoration-thickness: 2px;

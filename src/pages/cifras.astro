@@ -1,5 +1,6 @@
 ---
 import Mapa from '../components/Mapa.astro';
+import Oficiales from '../components/Oficiales.astro';
 import Repartos from '../components/Repartos.astro';
 import Pagina from '../layouts/Pagina.astro';
 import { actualizado, porAclarar } from '../lib/datos';
@@ -13,10 +14,24 @@ const estados = [...porEstado].sort((a, b) => a[0].localeCompare(b[0], 'es'));
 ---
 
 <Pagina
-  titulo="Cifras"
-  h1="Cifras desde 2020"
+  titulo="Datos"
+  h1="Los datos, desde 2020"
   bajada={`${barra.total} casos con datos personales y ${porAclarar.length} ataques en los que no consta que salieran.`}
+  descripcion={`${barra.total} casos con datos personales en México desde 2020, en cuántos consta que avisaron a las personas y qué publican Banxico, la Secretaría Anticorrupción y el INAI.`}
 >
+  <nav class="w" aria-label="En esta página">
+    <ul class="fichas partes-datos">
+      <li>
+        <a href="#avisan">¿De verdad te avisan?</a>
+      </li>
+      <li>
+        <a href="#banxico">Bancos</a>
+      </li>
+      <li>
+        <a href="#anticorrupcion">Multas</a>
+      </li>
+    </ul>
+  </nav>
   <section class="w" id="casos" data-corte={actualizado}>
     <h2 id="tit" aria-live="polite">
       {titulo(y, enLista, actualizado)}
@@ -129,10 +144,11 @@ const estados = [...porEstado].sort((a, b) => a[0].localeCompare(b[0], 'es'));
       <p class="baja">
         Son multas por estos casos. La Secretaría informó 118.5 millones de pesos en multas a 51 particulares
         por faltas con datos personales, sin decir cuántas fueron por filtraciones.{' '}
-        <a href={ruta('/cifras-oficiales/')}>Ver las cifras oficiales</a>
+        <a href="#anticorrupcion">Ver las cifras oficiales</a>
       </p>
     )}
   </section>
+  <Oficiales />
 </Pagina>
 <script>
   import '../scripts/cifras';

@@ -3,6 +3,7 @@
 import { SITIO } from '../config';
 import { ruta } from '../lib/ruta';
 import Huella from './Huella.astro';
+import Tema from './Tema.astro';
 
 const aqui = Astro.url.pathname;
 ---
@@ -21,8 +22,6 @@ const aqui = Astro.url.pathname;
     <a class="al-registro" href={ruta('/casos/')}>
       Ver los casos
     </a>
-    <button class="cambia-tema" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro">
-      <i></i>
-    </button>
+    <Tema />
   </div>
 </header>

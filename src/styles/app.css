@@ -6,10 +6,3 @@
   color: var(--tinta);
   font-size: 15px;
 }
-
-/* Dentro de la app no hace falta ofrecerla. */
-@media (display-mode: standalone) {
-  a[href$='/app/'] {
-    display: none;
-  }
-}

@@ -82,35 +82,6 @@ svg.i {
   stroke-linejoin: round;
 }
 
-/* Encabezado */
-header.w {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  height: 88px;
-  font-size: 14px;
-}
-
-header nav {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-}
-
-.accion {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-weight: 550;
-  text-decoration: none;
-}
-
-.accion[aria-current] {
-  color: var(--acento);
-}
-
 .marca {
   display: flex;
   align-items: center;
@@ -129,28 +100,6 @@ header nav {
   width: 30px;
   height: 30px;
   flex: none;
-}
-
-#tema {
-  width: 42px;
-  height: 24px;
-  border-radius: 12px;
-  margin-left: 2px;
-}
-
-#tema i {
-  left: 4px;
-  top: 4px;
-  width: 16px;
-  height: 16px;
-}
-
-#tema[aria-checked='true'] i {
-  left: 22px;
-}
-
-#tema::after {
-  inset: -10px;
 }
 
 /* Portada */
@@ -1285,17 +1234,6 @@ footer nav a[aria-current] {
     width: calc(100% - 40px);
   }
 
-  header.w {
-    height: 68px;
-    font-size: 13px;
-    gap: 12px;
-  }
-
-  header nav {
-    gap: 14px;
-    white-space: nowrap;
-  }
-
   .marca {
     font-size: 18px;
     gap: 7px;
@@ -1429,10 +1367,6 @@ footer nav a[aria-current] {
 
   .w {
     width: calc(100% - 28px);
-  }
-
-  header nav {
-    gap: 10px;
   }
 }
 

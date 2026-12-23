@@ -1,12 +1,13 @@
 ---
-// El menú: fijo a la izquierda y, en el celular, arriba.
+// El menú: fijo a la izquierda y, en el celular, un panel que se abre con un botón. Adaptado de brechas.es.
 import { SITIO } from '../config';
-import { APP, NAV } from '../data/menu';
+import { NAV } from '../data/menu';
 import { actualizado, fecha } from '../lib/datos';
 import { instituciones, vistaDe } from '../lib/instituciones';
 import { oculta } from '../lib/menu';
 import { ruta } from '../lib/ruta';
 import Huella from './Huella.astro';
+import Tema from './Tema.astro';
 
 const aqui = Astro.url.pathname;
 /** La ficha de un caso va con la lista de casos, y la de una empresa o institución con su lista. */
@@ -19,39 +20,64 @@ const seccion = suya ? ruta(vistaDe(suya)) : aqui.replace('/caso/', '/casos/');
     <Huella />
     {SITIO.nombre}
   </a>
-  <nav aria-label="Principal">
-    {[...NAV, [null, [APP]] as const].map(([grupo, l], k) => (
-      <div class="grupo" role={grupo ? 'group' : undefined} aria-labelledby={grupo ? `g-${k}` : undefined}>
-        {grupo && <b id={`g-${k}`}>{grupo}</b>}
-        {l.map(
-          ([h, n, e]) =>
-            !oculta(h) && (
-              <a
-                class="accion"
-                href={ruta(h)}
-                aria-current={aqui === ruta(h) ? 'page' : seccion.startsWith(ruta(h)) ? 'true' : undefined}
-              >
-                <svg class="i" aria-hidden="true">
-                  <use href={`#i-${e}`} />
-                </svg>
-                {n}
-              </a>
-            ),
-        )}
-      </div>
-    ))}
+  <button class="abre-menu" type="button" popovertarget="menu" aria-label="Abrir el menú">
+    <svg class="i" aria-hidden="true">
+      <use href="#i-menu" />
+    </svg>
+  </button>
+  <div id="menu" popover>
     <button
-      id="tema"
-      class="cambia-tema"
+      class="cierra-menu"
       type="button"
-      role="switch"
-      aria-checked="false"
-      aria-label="Modo oscuro"
+      popovertarget="menu"
+      popovertargetaction="hide"
+      aria-label="Cerrar el menú"
     >
-      <i></i>
+      <svg class="i" aria-hidden="true">
+        <use href="#i-cerrar" />
+      </svg>
     </button>
-  </nav>
-  <p class="al-dia">
-    Actualizado el {fecha(actualizado)}, con el apoyo de todos. <a href={ruta('/contribuir/')}>Ayúdanos</a>
-  </p>
+    <nav aria-label="Principal">
+      {NAV.map(([grupo, l], k) => (
+        <>
+          <p id={`g-${k}`}>{grupo}</p>
+          <ul aria-labelledby={`g-${k}`}>
+            {l.map(
+              ([h, n, e]) =>
+                !oculta(h) && (
+                  <li>
+                    <a
+                      class="accion"
+                      href={ruta(h)}
+                      aria-current={
+                        aqui === ruta(h) ? 'page' : seccion.startsWith(ruta(h)) ? 'true' : undefined
+                      }
+                    >
+                      <svg class="i" aria-hidden="true">
+                        <use href={`#i-${e}`} />
+                      </svg>
+                      {n}
+                    </a>
+                  </li>
+                ),
+            )}
+          </ul>
+        </>
+      ))}
+    </nav>
+    <a
+      class="accion"
+      id="descarga"
+      href={ruta('/app/')}
+      aria-current={aqui === ruta('/app/') ? 'page' : undefined}
+    >
+      <svg class="i" aria-hidden="true">
+        <use href="#i-app" />
+      </svg>
+      <span class="en-web">Descargar la app</span>
+      <span class="en-app">App instalada</span>
+    </a>
+    <Tema />
+    <p class="al-dia">Actualizado el {fecha(actualizado)}</p>
+  </div>
 </header>

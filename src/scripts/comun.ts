@@ -96,11 +96,3 @@ document.addEventListener('click', (e) => {
     });
   }
 });
-
-// En el celular el menú se desliza: deja a la vista la sección en la que estás.
-const menu = document.querySelector<HTMLElement>('header nav');
-const actual = menu?.querySelector<HTMLElement>('.accion[aria-current]');
-
-if (menu && actual && menu.scrollWidth > menu.clientWidth) {
-  menu.scrollLeft = actual.offsetLeft - (menu.clientWidth - actual.offsetWidth) / 2;
-}

@@ -1,4 +1,4 @@
-/* Cifras oficiales (/cifras-oficiales/) */
+/* Cifras oficiales (la segunda parte de /cifras/) */
 .contra {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -358,4 +358,9 @@
   .cuenta-aparte {
     padding: 22px 20px;
   }
+}
+
+/* Lo que hay en Datos, para ir directo. */
+.partes-datos {
+  margin-bottom: 8px;
 }
