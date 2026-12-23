@@ -1,0 +1,527 @@
+{
+  "banxico": {
+    "corte": "2026-12-09",
+    "anios": [
+      {
+        "anio": "2019",
+        "url": "https://www.banxico.org.mx/sistema-financiero/d/%7BC78181B7-021F-4C0E-D226-C4E9174FB716%7D.pdf",
+        "incidentes": [
+          {
+            "mes": "febrero",
+            "entidad": "Banco 1",
+            "que": "Retiros de cajeros automáticos",
+            "millones": 11.4
+          },
+          {
+            "mes": "marzo",
+            "entidad": "Banco 2",
+            "que": "Cajeros en todo el país dispensaron efectivo",
+            "millones": 260
+          },
+          {
+            "mes": "mayo",
+            "entidad": "Banco 3",
+            "que": "Fraude de personal de terceros que trabajaba en el banco",
+            "millones": 462
+          },
+          {
+            "mes": "julio",
+            "entidad": "Banco 1",
+            "que": "Robo de efectivo en cajeros automáticos",
+            "millones": 10.5
+          },
+          {
+            "mes": "septiembre",
+            "entidad": "Banco 4",
+            "que": "Transferencias por montos mayores a los permitidos, con claves robadas a clientes",
+            "millones": 29
+          },
+          {
+            "mes": "septiembre",
+            "entidad": "Banco 4",
+            "que": "Transferencias a cuentas sin registrar, con claves robadas a clientes",
+            "millones": 2
+          },
+          {
+            "mes": "octubre",
+            "entidad": "Banco 3 y Entidad 1",
+            "que": "Transferencias desde los sistemas de un corresponsal",
+            "millones": 3.8
+          },
+          {
+            "mes": "octubre",
+            "entidad": "Banco 5 y Entidad 2",
+            "que": "Transferencias desde un procesador de pagos",
+            "millones": 6
+          }
+        ]
+      },
+      {
+        "anio": "2020",
+        "url": "https://www.banxico.org.mx/sistema-financiero/d/%7BD6F06408-0A60-A3BB-2F0F-5480FA316827%7D.pdf",
+        "incidentes": [
+          {
+            "mes": "abril",
+            "entidad": "Banco 1",
+            "que": "Ransomware en servidores",
+            "millones": null
+          },
+          {
+            "mes": "agosto",
+            "entidad": "Banco 2",
+            "que": "Ransomware en equipos de sucursales",
+            "millones": null
+          },
+          {
+            "mes": "noviembre",
+            "entidad": "Casa de bolsa 1",
+            "que": "Ransomware en servidores",
+            "millones": null
+          },
+          {
+            "mes": "noviembre",
+            "entidad": "Banco 3 y Casa de bolsa 2",
+            "que": "Ransomware en servidores de un grupo financiero",
+            "millones": null
+          }
+        ]
+      },
+      {
+        "anio": "2021",
+        "url": "https://www.banxico.org.mx/sistema-financiero/d/%7BD15A313A-CBAE-B3CF-7E43-D6066DA3EB75%7D.pdf",
+        "incidentes": [
+          {
+            "mes": "enero",
+            "entidad": "Banco 1",
+            "que": "Ataque a cajeros automáticos",
+            "millones": 0.63
+          },
+          {
+            "mes": "enero",
+            "entidad": "Banco 2",
+            "que": "Ataque a cajeros automáticos",
+            "millones": 0.13
+          },
+          {
+            "mes": "enero",
+            "entidad": "Banco 3",
+            "que": "Ransomware en servidores y terminales",
+            "millones": null
+          },
+          {
+            "mes": "febrero",
+            "entidad": "Banco 4",
+            "que": "Ataque a cajeros automáticos",
+            "millones": 8.1
+          },
+          {
+            "mes": "febrero",
+            "entidad": "Banco 5",
+            "que": "Ataque a un cajero automático",
+            "millones": 0.8
+          },
+          {
+            "mes": "marzo",
+            "entidad": "Banco 6",
+            "que": "Ataque a cajeros automáticos",
+            "millones": 3.01
+          },
+          {
+            "mes": "marzo",
+            "entidad": "Banco 7 y su casa de bolsa",
+            "que": "Ataque al servicio de transferencias en sucursales",
+            "millones": 474.4
+          },
+          {
+            "mes": "abril",
+            "entidad": "Banco 8",
+            "que": "Ataque a cajeros automáticos",
+            "millones": 4
+          },
+          {
+            "mes": "abril",
+            "entidad": "Banco 2",
+            "que": "Ataque a cajeros automáticos",
+            "millones": 0.73
+          },
+          {
+            "mes": "junio",
+            "entidad": "Banco 5",
+            "que": "Ataque a un programa de transferencias para retirar efectivo",
+            "millones": 79
+          }
+        ]
+      },
+      {
+        "anio": "2022",
+        "url": "https://www.banxico.org.mx/sistema-financiero/d/%7BDE99FADD-5929-823E-F82C-DBC3CAD40895%7D.pdf",
+        "incidentes": [
+          {
+            "mes": "junio",
+            "entidad": "Banco 1 y Casa de bolsa 1",
+            "que": "Ataque al servicio de transferencias",
+            "millones": 25.25
+          },
+          {
+            "mes": "diciembre",
+            "entidad": "Sociedad de Información Crediticia 1",
+            "que": "Difusión no autorizada de información crediticia de clientes",
+            "millones": null,
+            "salio": true
+          }
+        ]
+      },
+      {
+        "anio": "2023",
+        "url": "https://www.banxico.org.mx/sistema-financiero/d/%7BA838BF18-F5C0-3378-2969-0AE1A0702D81%7D.pdf",
+        "incidentes": [
+          {
+            "mes": "febrero",
+            "entidad": "Banco 1",
+            "que": "Ataque a cajeros automáticos",
+            "millones": 11.83
+          },
+          {
+            "mes": "marzo",
+            "entidad": "Banco 2",
+            "que": "Código malicioso en el servicio de transferencias",
+            "millones": 55.71
+          },
+          {
+            "mes": "mayo",
+            "entidad": "Banco 3",
+            "que": "Código malicioso de tipo troyano",
+            "millones": 0.07
+          },
+          {
+            "mes": "julio",
+            "entidad": "Cooperativa de ahorro 1",
+            "que": "Ransomware",
+            "millones": 21.47
+          }
+        ]
+      },
+      {
+        "anio": "2024",
+        "url": "https://www.banxico.org.mx/sistema-financiero/d/%7BBAFE262B-081C-B6B5-B404-07CDD8A795D7%7D.pdf",
+        "incidentes": [
+          {
+            "mes": "marzo",
+            "entidad": "Financiera popular 1",
+            "que": "Ataque al servicio de transferencias",
+            "millones": 101.36
+          },
+          {
+            "mes": "abril",
+            "entidad": "Banco 1",
+            "que": "Ransomware",
+            "millones": 16.38
+          },
+          {
+            "mes": "noviembre",
+            "entidad": "Banco 2",
+            "que": "Ataque al servicio de transferencias",
+            "millones": 161.99
+          },
+          {
+            "mes": "diciembre",
+            "entidad": "Banco 3",
+            "que": "Ataque al servicio de transferencias",
+            "millones": 204.12
+          }
+        ]
+      },
+      {
+        "anio": "2025",
+        "url": "https://www.banxico.org.mx/sistema-financiero/d/%7BE2B17A77-A650-4BC7-2783-11F5F3EFA2E5%7D.pdf",
+        "incidentes": [
+          {
+            "mes": "abril",
+            "entidad": "Banco 1",
+            "que": "Ataque a cajeros automáticos",
+            "millones": 2.73
+          },
+          {
+            "mes": "junio",
+            "entidad": "Banco 2",
+            "que": "Ataque a cajeros automáticos",
+            "millones": 30.49
+          },
+          {
+            "mes": "agosto",
+            "entidad": "Financiera popular 1",
+            "que": "Ataque a la aplicación de un tercero",
+            "millones": 9.51
+          },
+          {
+            "mes": "diciembre",
+            "entidad": "Banco 3",
+            "que": "Ataque a la aplicación móvil. Extrajeron datos financieros de clientes de distintas instituciones",
+            "millones": 0,
+            "salio": true
+          }
+        ]
+      },
+      {
+        "anio": "2026",
+        "url": "https://www.banxico.org.mx/sistema-financiero/d/%7B91BBCBC8-BC29-A37E-F70E-7846DE167335%7D.pdf",
+        "incidentes": [
+          {
+            "mes": "enero",
+            "entidad": "Banco 1",
+            "que": "Ransomware",
+            "millones": 0
+          },
+          {
+            "mes": "febrero",
+            "entidad": "Banco 2",
+            "que": "Ransomware",
+            "millones": 91.76
+          },
+          {
+            "mes": "marzo",
+            "entidad": "Cooperativa de ahorro 1",
+            "que": "Ataque al servicio de transferencias",
+            "millones": 30.17
+          },
+          {
+            "mes": "abril",
+            "entidad": "Financiera popular 1",
+            "que": "Ataque al servicio de transferencias",
+            "millones": null
+          },
+          {
+            "mes": "mayo",
+            "entidad": "Fondo de pago electrónico 1",
+            "que": "Ataque al servicio de transferencias",
+            "millones": null
+          },
+          {
+            "mes": "mayo",
+            "entidad": "Banco 2",
+            "que": "Ataque a la aplicación de un tercero",
+            "millones": 3.7
+          },
+          {
+            "mes": "mayo",
+            "entidad": "Banco 3",
+            "que": "Extrajeron información bancaria que tenía un tercero",
+            "millones": 0,
+            "salio": true
+          },
+          {
+            "mes": "mayo",
+            "entidad": "Financiera popular 2",
+            "que": "Ataque al servicio de transferencias",
+            "millones": null
+          },
+          {
+            "mes": "julio",
+            "entidad": "Cooperativa de ahorro 2",
+            "que": "Código malicioso",
+            "millones": null
+          },
+          {
+            "mes": "julio",
+            "entidad": "Fondo de pago electrónico 2",
+            "que": "Ataque al servicio de transferencias",
+            "millones": null
+          },
+          {
+            "mes": "agosto",
+            "entidad": "Fondo de pago electrónico 3",
+            "que": "Crearon cuentas no autorizadas",
+            "millones": null
+          },
+          {
+            "mes": "septiembre",
+            "entidad": "Fondo de pago electrónico 3",
+            "que": "Ataque al proceso de devolución de transferencias",
+            "millones": null
+          },
+          {
+            "mes": "septiembre",
+            "entidad": "Financiera popular 1",
+            "que": "Ataque al servicio de transferencias",
+            "millones": null
+          },
+          {
+            "mes": "noviembre",
+            "entidad": "Banco 4",
+            "que": "Suspendió servicios por un ataque de saturación (DDoS)",
+            "millones": null
+          },
+          {
+            "mes": "noviembre",
+            "entidad": "Fondo de pago electrónico 4",
+            "que": "Entraron a sus sistemas y extrajeron información",
+            "millones": 0,
+            "salio": true
+          },
+          {
+            "mes": "noviembre",
+            "entidad": "Financiamiento colectivo 1",
+            "que": "Entraron a sus sistemas y extrajeron información",
+            "millones": null,
+            "salio": true
+          },
+          {
+            "mes": "noviembre",
+            "entidad": "Fondo de pago electrónico 5",
+            "que": "Extrajeron información bancaria que tenía un tercero",
+            "millones": null,
+            "salio": true
+          },
+          {
+            "mes": "noviembre",
+            "entidad": "Fondo de pago electrónico 6",
+            "que": "Ataque al servicio de transferencias",
+            "millones": null
+          }
+        ]
+      }
+    ]
+  },
+  "inai": {
+    "resoluciones": 57,
+    "filtraciones": 21,
+    "pocas": 26,
+    "otras": 4,
+    "sinLeer": 6,
+    "casos": [
+      {
+        "caso": "colbach-2024",
+        "entidad": "Colegio de Bachilleres",
+        "fecha": "",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-022-2024.pdf"
+        ]
+      },
+      {
+        "caso": "imjuve-2023",
+        "entidad": "Instituto Mexicano de la Juventud",
+        "fecha": "2023-12-13",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-008-2023.pdf"
+        ]
+      },
+      {
+        "caso": "sedena-2022",
+        "entidad": "Secretaría de la Defensa Nacional",
+        "fecha": "2023-03-08",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-016-2022.pdf"
+        ]
+      },
+      {
+        "caso": "imss-yucatan-2021",
+        "entidad": "IMSS Yucatán",
+        "fecha": "2022-03-09",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-016-2021.pdf",
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-017-2021.pdf",
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-018-2021.pdf",
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-019-2021.pdf",
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-020-2021.pdf"
+        ]
+      },
+      {
+        "caso": "conafe-2020",
+        "entidad": "CONAFE",
+        "fecha": "2021-10-13",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-013-2021.pdf"
+        ]
+      },
+      {
+        "caso": "ceav-expedientes-2020",
+        "entidad": "Comisión Ejecutiva de Atención a Víctimas",
+        "fecha": "2021-04-27",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-004-2021.pdf"
+        ]
+      },
+      {
+        "caso": "seneam-2020",
+        "entidad": "SENEAM",
+        "fecha": "2021-03-17",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-001-2021.pdf"
+        ]
+      },
+      {
+        "caso": "canal22-2020",
+        "entidad": "Canal 22",
+        "fecha": "2021-03-17",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-002-2021.pdf"
+        ]
+      },
+      {
+        "caso": "sct-imagenes-2020",
+        "entidad": "Secretaría de Comunicaciones y Transportes",
+        "fecha": "2021-02-17",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-011-2020.pdf"
+        ]
+      },
+      {
+        "caso": "issste-2020",
+        "entidad": "ISSSTE",
+        "fecha": "2021-01-26",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-007-2020.pdf"
+        ]
+      },
+      {
+        "caso": "pemex-hospital-carmen-2020",
+        "entidad": "Pemex, hospital de Ciudad del Carmen",
+        "fecha": "2021-01-26",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-009-2020.pdf"
+        ]
+      },
+      {
+        "caso": "aefcm-primaria-2020",
+        "entidad": "Autoridad Educativa Federal en la Ciudad de México",
+        "fecha": "2020-12-22",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-006-2020.pdf"
+        ]
+      },
+      {
+        "caso": "sfp-declaranet-2020",
+        "entidad": "Secretaría de la Función Pública",
+        "fecha": "2020-11-24",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01.004-20.pdf",
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01.005-20.pdf"
+        ]
+      },
+      {
+        "caso": "unam-veterinaria-2019",
+        "entidad": "UNAM, Facultad de Veterinaria",
+        "fecha": "2020-01-22",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-006-2019.pdf"
+        ]
+      },
+      {
+        "caso": "embajada-guatemala-2019",
+        "entidad": "Secretaría de Relaciones Exteriores, embajada en Guatemala",
+        "fecha": "2019-09-18",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-003-2019.pdf"
+        ]
+      },
+      {
+        "caso": "canal-once-2019",
+        "entidad": "Canal Once",
+        "fecha": "2019-09-18",
+        "resoluciones": [
+          "https://home.inai.org.mx/wp-content/documentos/Resolucionesenmateria/INAI.3S.07.01-004-2019.pdf"
+        ]
+      }
+    ]
+  }
+}

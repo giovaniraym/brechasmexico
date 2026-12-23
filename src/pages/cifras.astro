@@ -127,11 +127,9 @@ const estados = [...porEstado].sort((a, b) => a[0].localeCompare(b[0], 'es'));
     </p>
     {multas === 0 && (
       <p class="baja">
-        Son multas por estos casos. Por otras faltas con datos personales, la Secretaría informó 118.5
-        millones de pesos en multas a 51 particulares.{' '}
-        <a href="https://www.elimparcial.com/mexico/2026/10/02/imss-sat-y-shf-sabg-detecta-fallas-en-datos-personales-estos-son-los-casos/">
-          El Imparcial
-        </a>
+        Son multas por estos casos. La Secretaría informó 118.5 millones de pesos en multas a 51 particulares
+        por faltas con datos personales, sin decir cuántas fueron por filtraciones.{' '}
+        <a href={ruta('/cifras-oficiales/')}>Ver las cifras oficiales</a>
       </p>
     )}
   </section>

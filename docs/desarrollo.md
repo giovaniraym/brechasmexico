@@ -73,6 +73,7 @@ Los archivos que más se cambian:
 - `src/data/palabras.ts`: las palabras con explicación y quién es la autoridad.
 - `src/data/textos.ts`: las guías y los nombres de los medios.
 - `src/data/leyes.ts`: los enlaces a cada artículo.
+- `src/data/oficiales.json`: los incidentes que publica Banxico y las resoluciones del INAI de `/cifras-oficiales/`. Banxico agrega incidentes durante el año: al copiarlos, cambia también `corte` y la prueba.
 - `src/data/tecnologias.ts`: las tecnologías que se cuentan en `/cve/`. Los números están en `src/data/cve.json`, que escribe `npm run cve`. Al empezar un año, revisa también los textos de `/lo-que-viene/`, que hablan de 2026.
 
 ## Sin internet
