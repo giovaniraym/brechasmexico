@@ -53,7 +53,7 @@ const boton = abierto ? f.boton : 'Preparar el texto';
     <label><span>Tu texto</span><textarea id={`copia-${tipo}`} rows="8" readonly></textarea></label>
     <button class="boton" type="button" data-copiar={`#copia-${tipo}`}>Copiar el mensaje</button>
     <button class="boton claro" type="button" data-texto={SITIO.correos[buzon]}>Copiar la dirección</button>
-    <p class="baja">Pégalo en un correo nuevo y mándalo a <span class="dir">{SITIO.correos[buzon]}</span>. Así sí veremos tu dirección de correo.</p>
+    <p class="baja">Pégalo en un correo nuevo y mándalo a <span class="dir"><Fragment set:html="<!--email_off-->" />{SITIO.correos[buzon]}<Fragment set:html="<!--/email_off-->" /></span>. Así sí veremos tu dirección de correo.</p>
   </div>
 </form>
 <div class="enviado" role="status" tabindex="-1"></div>

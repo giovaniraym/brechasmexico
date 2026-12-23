@@ -1,6 +1,7 @@
 ---
 // Un correo que se copia. No usa mailto: en muchas computadoras no abre nada.
+// Las marcas email_off le piden a Cloudflare que no lo cambie por “[email protected]”.
 import { SITIO } from '../config';
 const { de, dir = SITIO.correos[de!] } = Astro.props as { de?: keyof typeof SITIO.correos; /** Una dirección que no es nuestra. */ dir?: string };
 ---
-<span class="correo"><span class="dir">{dir}</span><button type="button" aria-label={`Copiar ${dir}`} title="Copiar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="hojas" d="M9 8.5h10.5V20H9ZM5 15.5H4.5V4H15v.8" /><path class="listo" d="M5 12.5l4.5 4.5L19 7.5" /></svg></button><span class="aviso" role="status"></span></span>
+<span class="correo"><span class="dir"><Fragment set:html="<!--email_off-->" />{dir}<Fragment set:html="<!--/email_off-->" /></span><button type="button" aria-label={`Copiar ${dir}`} title="Copiar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="hojas" d="M9 8.5h10.5V20H9ZM5 15.5H4.5V4H15v.8" /><path class="listo" d="M5 12.5l4.5 4.5L19 7.5" /></svg></button><span class="aviso" role="status"></span></span>
