@@ -18,7 +18,7 @@ const abierto = !!clave;
 const buzon = tipo === 'reporte' ? 'reportes' : 'correcciones';
 const boton = abierto ? f.boton : 'Preparar el texto';
 ---
-<form class:list={['formulario', { hoja }]} data-tipo={tipo} data-clave={clave} data-prueba={!!TURNSTILE_PRUEBA && abierto} data-a={`${TURNSTILE_PRUEBA ? '' : SITIO.api}/api/formularios`} data-listo={f.listo} novalidate>
+<form class:list={['formulario', { hoja }]} data-tipo={tipo} data-clave={clave} data-prueba={!!TURNSTILE_PRUEBA && abierto} data-a={`${TURNSTILE_PRUEBA ? '' : SITIO.api}/api/formularios`} novalidate>
   {!abierto && <p class="aparte"><b>El buzón todavía no está abierto.</b> Prepara el texto aquí, cópialo y mándalo a <Correo de={buzon} /></p>}
   <noscript><p class="aparte">Este formulario necesita JavaScript.</p></noscript>
   {hoja ? (
@@ -38,7 +38,7 @@ const boton = abierto ? f.boton : 'Preparar el texto';
       {c.tipo === 'caso' ? <select name={k} required><option value="">Elige uno</option>{tipo === 'correccion' && <option value={OTRA}>Otra página del sitio</option>}{lista.map((x) => <option value={x.id}>{x.entidad}, {fecha(x.fecha, x.prec)}</option>)}</select>
         : c.tipo === 'elige' ? <select name={k} required={c.pide}><option value="">Elige una</option>{c.opciones!.map((o) => <option>{o}</option>)}</select>
         : c.tipo ? <input name={k} type={c.tipo === 'correo' ? 'email' : 'text'} maxlength={c.max} required={c.pide} autocomplete={c.tipo === 'correo' ? 'email' : 'off'} />
-        : <textarea name={k} rows="4" maxlength={c.max} required={c.pide}></textarea>}
+        : <textarea name={k} rows={c.pide ? 3 : 2} maxlength={c.max} required={c.pide}></textarea>}
     </label>
   ))}
   <div class="oculto" aria-hidden="true"><label>Deja esto vacío<input name={TRAMPA} tabindex="-1" autocomplete="off" /></label></div>
@@ -56,4 +56,11 @@ const boton = abierto ? f.boton : 'Preparar el texto';
     <p class="baja">Pégalo en un correo nuevo y mándalo a <span class="dir">{SITIO.correos[buzon]}</span>. Así sí veremos tu dirección de correo.</p>
   </div>
 </form>
+<div class="enviado" role="status" tabindex="-1"></div>
+<template id="ya-enviado">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+  <h2>{f.enviado}</h2>
+  <p>{f.listo}</p>
+  <button class="boton claro" type="button">{f.otro}</button>
+</template>
 <script>import '../scripts/formularios';</script>

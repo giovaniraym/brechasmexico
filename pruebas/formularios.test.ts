@@ -35,6 +35,15 @@ test('una corrección lleva el enlace del caso y el correo para contestar', asyn
   assert.match(r.correos[0]!.text, /https:\/\/brechasmexico\.com\/caso\/telcel-2026\//);
   assert.equal(r.correos[0]!.replyTo, 'ana@example.com');
 });
+test('la respuesta de una entidad lleva los avisos y el cierre, y puede ir sin ellos', async () => {
+  const minima = { tipo: 'respuesta', caso: 'telcel-2026', postura: 'Sí ocurrió', paso: 'a', origen: 'b', usuarios: 'c', firma: 'd', correo: 'x@example.com', prueba_humana: 'x' };
+  const sin = await manda(minima);
+  assert.equal(sin.estado, 200);
+  assert.doesNotMatch(sin.correos[0]!.text, /autoridad|investigación/);
+  const con = await manda({ ...minima, aviso: 'El 3 de marzo', autoridad: 'A la Secretaría', cierre: 'Sigue abierta' });
+  for (const x of [/cuándo avisaron\?:\nEl 3 de marzo/, /A cuál y cuándo\?:\nA la Secretaría/, /publicarán\?:\nSigue abierta/]) assert.match(con.correos[0]!.text, x);
+  assert.equal((await manda({ ...minima, aviso: 'a'.repeat(1001) })).estado, 400);
+});
 test('rechaza lo que no debe pasar', async () => {
   for (const [cuerpo, o, estado] of [
     [{ ...bien, paso: '' }, {}, 400], [{ ...bien, paso: 'a'.repeat(4001) }, {}, 400], [{ ...bien, tipo: 'toString' }, {}, 400], ['no es json', {}, 400], ['null', {}, 400],

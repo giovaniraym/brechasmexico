@@ -8,18 +8,19 @@ export interface Campo {
   tipo?: 'corto' | 'largo' | 'correo' | 'caso' | 'elige';
   opciones?: string[];
 }
-export interface Formulario { asunto: string; boton: string; listo: string; campos: Record<string, Campo> }
+/** `enviado`, `listo` y `otro` son el título, el texto y el botón que salen cuando ya se envió. */
+export interface Formulario { asunto: string; boton: string; enviado: string; listo: string; otro: string; campos: Record<string, Campo> }
 
 const contacto: Campo = { t: 'Correo, si quieres que te contestemos', max: 200, tipo: 'correo' };
 export const FORMULARIOS = {
   reporte: {
-    asunto: 'Reporte de un caso', boton: 'Enviar aviso', listo: 'Vamos a buscar fuentes públicas que lo respalden. Solo entra al registro lo que se puede comprobar.',
+    asunto: 'Reporte de un caso', boton: 'Enviar aviso', enviado: 'Tu aviso se envió', otro: 'Mandar otro aviso', listo: 'Vamos a buscar fuentes públicas que lo respalden. Solo entra al registro lo que se puede comprobar.',
     campos: {
       paso: { t: 'Tu aviso', min: 20, max: 3000, pide: true },
     },
   },
   respuesta: {
-    asunto: 'Respuesta de una entidad', boton: 'Enviar la respuesta', listo: 'Antes de publicarla vamos a comprobar que la manda la entidad.',
+    asunto: 'Respuesta de una entidad', boton: 'Enviar la respuesta', enviado: 'Tu respuesta se envió', otro: 'Mandar otra respuesta', listo: 'Antes de publicarla vamos a comprobar que la manda la entidad. Si hace falta algo, te escribimos al correo que dejaste.',
     campos: {
       caso: { t: 'Caso', max: 100, pide: true, tipo: 'caso' },
       postura: { t: 'Qué responden', max: 100, pide: true, tipo: 'elige', opciones: ['Sí ocurrió', 'Los datos son reales, pero no salieron de nuestros sistemas', 'No ocurrió', 'Lo seguimos revisando'] },
@@ -29,12 +30,15 @@ export const FORMULARIOS = {
       prueba: { t: 'Cómo lo comprobaron y quién, con un enlace si lo hay', max: 4000 },
       hecho: { t: 'Qué hicieron para corregirlo', max: 4000 },
       usuarios: { t: 'Qué deben hacer los usuarios y dónde pueden preguntar', max: 4000, pide: true },
+      aviso: { t: '¿Avisaron directamente a las personas afectadas? ¿Cuándo lo confirmaron y cuándo avisaron?', max: 1000 },
+      autoridad: { t: '¿Avisaron a la autoridad? ¿A cuál y cuándo?', max: 1000 },
+      cierre: { t: 'Cómo terminó la investigación y si hubo sanción. Si sigue abierta, ¿cuándo lo publicarán?', max: 1000 },
       firma: { t: 'Nombre y cargo de quien firma', max: 200, pide: true, tipo: 'corto' },
       correo: { t: 'Correo de tu dominio oficial', max: 200, pide: true, tipo: 'correo' },
     },
   },
   correccion: {
-    asunto: 'Corrección', boton: 'Enviar la corrección', listo: 'Vamos a compararlo con las fuentes. Si se sostiene, corregimos el caso.',
+    asunto: 'Corrección', boton: 'Enviar la corrección', enviado: 'Tu corrección se envió', otro: 'Mandar otra corrección', listo: 'Vamos a compararlo con las fuentes. Si se sostiene, lo corregimos.',
     campos: {
       caso: { t: 'Caso', max: 100, pide: true, tipo: 'caso' },
       frase: { t: 'Qué dice que no es correcto', max: 2000, pide: true },

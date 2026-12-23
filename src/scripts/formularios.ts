@@ -3,7 +3,8 @@ import { limpia, redacta, revisa, TRAMPA, type Tipo } from '../lib/formularios';
 
 interface Turnstile { render(e: HTMLElement, o: Record<string, unknown>): string; getResponse(id: string): string | undefined; reset(id: string): void }
 const f = document.querySelector<HTMLFormElement>('form.formulario')!;
-const { tipo, clave, a, listo } = f.dataset as { tipo: Tipo; clave?: string; a: string; listo: string };
+const { tipo, clave, a } = f.dataset as { tipo: Tipo; clave?: string; a: string };
+const enviado = document.querySelector<HTMLElement>('.enviado')!;
 const uno = <T extends HTMLElement>(s: string) => f.querySelector<T>(s)!;
 const estado = (t: string) => { uno('.estado').textContent = t; };
 const boton = uno<HTMLButtonElement>('button.boton');
@@ -37,6 +38,27 @@ if (cuenta && aviso) {
   di();
 }
 
+/** El mensaje ocupa el lugar del formulario, que se queda vacío y escondido por si se manda otro. */
+function listo() {
+  f.reset();
+  uno('.copia').hidden = true;
+  estado('');
+  if (cuenta) cuenta.textContent = '0';
+  boton.disabled = false;
+  if (widget) turnstile()?.reset(widget);
+  f.hidden = true;
+  enviado.replaceChildren(document.querySelector<HTMLTemplateElement>('#ya-enviado')!.content.cloneNode(true));
+  enviado.querySelector('button')!.addEventListener('click', () => {
+    enviado.replaceChildren();
+    f.hidden = false;
+    f.scrollIntoView({ block: 'start' });
+    f.querySelector<HTMLElement>('select, textarea')!.focus({ preventScroll: true });
+  });
+  enviado.focus({ preventScroll: true });
+  // El formulario es más alto que el mensaje, así que al esconderse la página se recorre.
+  enviado.scrollIntoView({ block: 'center', behavior: 'instant' });
+}
+
 function copia(texto: string) {
   uno<HTMLTextAreaElement>('.copia textarea').value = texto;
   uno('.copia').hidden = false;
@@ -60,9 +82,8 @@ f.addEventListener('submit', async (e) => {
   try {
     const r = await fetch(a, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...v, tipo, [TRAMPA]: crudo[TRAMPA], prueba_humana: prueba }) });
     if (r.ok) {
-      const h = Object.assign(document.createElement('h2'), { textContent: 'Lo recibimos', tabIndex: -1 });
-      f.replaceChildren(h, Object.assign(document.createElement('p'), { textContent: listo }));
-      return h.focus();
+      listo();
+      return;
     }
     error = ((await r.json().catch(() => ({}))) as { error?: string }).error ?? 'No se pudo enviar.';
   } catch { /* se queda el aviso de conexión */ }
