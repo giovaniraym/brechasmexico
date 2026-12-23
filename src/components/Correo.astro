@@ -5,7 +5,8 @@ import { SITIO } from '../config';
 
 const { de, dir = SITIO.correos[de!] } = Astro.props as {
   de?: keyof typeof SITIO.correos;
-  /** Una dirección que no es nuestra. */ dir?: string;
+  /** Una dirección que no es nuestra. */
+  dir?: string;
 };
 ---
 

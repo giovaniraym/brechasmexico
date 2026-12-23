@@ -8,7 +8,8 @@ import { ruta } from '../lib/ruta';
 const { c, nombre, dentro } = Astro.props as {
   c: Caso;
   nombre: string;
-  /** Va dentro de otro bloque. */ dentro?: boolean;
+  /** Va dentro de otro bloque. */
+  dentro?: boolean;
 };
 
 const Caja = dentro ? 'div' : 'section';

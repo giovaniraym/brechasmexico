@@ -1,0 +1,18 @@
+/*
+ * Todos los estilos, en el orden en que se aplican: si dos reglas chocan, gana la de más abajo.
+ * Los colores están en global.css. Pruébalos en claro, en oscuro y en celular.
+ */
+@import './global.css'; /* Colores, letra, botones y lo que se repite en todas las páginas */
+@import './acomodo.css'; /* Encabezado, portada, registro, fichas y pie. Adaptado de brechas.es */
+@import './indice.css'; /* El menú a la izquierda y las listas compactas */
+@import './lo-que-viene.css';
+@import './manifiesto.css';
+@import './caso.css';
+@import './institucion.css';
+@import './menu.css';
+@import './contribuir.css';
+@import './tus-datos.css';
+@import './conectar.css';
+@import './correo.css';
+@import './formularios.css';
+@import './blog.css';

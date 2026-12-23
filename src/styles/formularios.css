@@ -1,0 +1,301 @@
+/* Reportar: qué contar, qué no, y la hoja */
+.que-va {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 40px;
+  margin-bottom: 30px;
+}
+
+.que-va h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.que-va ul {
+  margin-top: 8px;
+  list-style: none;
+}
+
+.que-va li {
+  position: relative;
+  padding: 4px 0 4px 26px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.que-va li::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 9px;
+  width: 12px;
+  height: 6px;
+  border: solid var(--mapa);
+  border-width: 0 0 2.5px 2.5px;
+  rotate: -45deg;
+}
+
+.que-va .nunca li::before,
+.que-va .nunca li::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 14px;
+  width: 15px;
+  height: 0;
+  border: 0;
+  border-top: 2.5px solid var(--grave);
+  rotate: 45deg;
+}
+
+.que-va .nunca li::after {
+  rotate: -45deg;
+}
+
+.hoja .aparte,
+.hoja .baja {
+  max-width: none;
+}
+
+.papel {
+  position: relative;
+  padding: 24px 26px 20px;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--placa) 45%, var(--fondo));
+  box-shadow:
+    0 1px 2px rgb(0 0 0/0.05),
+    0 10px 30px -18px rgb(0 0 0/0.28);
+}
+
+.papel:focus-within {
+  border-color: var(--tinta);
+}
+
+.papel > label {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.papel textarea {
+  display: block;
+  min-height: 226px;
+  margin-top: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  resize: vertical;
+  font-size: 17px;
+  line-height: 32px;
+  background: repeating-linear-gradient(transparent 0 31px, var(--linea) 31px 32px) local;
+}
+
+.papel textarea::placeholder {
+  color: var(--suave);
+  opacity: 1;
+}
+
+.timbre {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.timbre span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 58px;
+  border: 2px dashed var(--mapa);
+  background: var(--fondo);
+  rotate: 4deg;
+}
+
+.timbre span svg {
+  width: 32px;
+  height: 32px;
+}
+
+.timbre .ondas {
+  width: 70px;
+  margin-right: -16px;
+  z-index: 1;
+  fill: none;
+  stroke: var(--suave);
+  stroke-width: 1.3;
+  opacity: 0.6;
+}
+
+.papel .humano {
+  margin-top: 16px;
+}
+
+.cierre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 18px;
+}
+
+.cierre p {
+  margin: 0;
+  color: var(--suave);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cierre p b {
+  color: var(--tinta);
+}
+
+.cierre p span {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--linea);
+}
+
+.formulario .cierre .boton {
+  gap: 10px;
+  margin: 0;
+  border-radius: 99px;
+}
+
+.cierre .boton .i {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 600px) {
+  .que-va {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .papel {
+    padding: 20px 18px 18px;
+  }
+
+  .timbre {
+    right: 16px;
+  }
+
+  .cierre .boton {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Responder: lo que pide el manifiesto, junto al formulario */
+.pide {
+  margin: 4px 0 14px;
+  list-style: none;
+}
+
+.pide li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.pide li > b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.pide span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 7px;
+}
+
+.pide i {
+  padding: 2px 8px;
+  border: 1px solid var(--tinta);
+  border-radius: 4px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 650;
+}
+
+.pide .ley {
+  border-color: var(--m);
+  background: var(--m);
+}
+
+.pide small {
+  color: var(--suave);
+  font-size: 14px;
+}
+
+/* El mensaje de que ya se envió, en el lugar del formulario */
+.formulario[hidden],
+.enviado:empty {
+  display: none;
+}
+
+.formulario {
+  scroll-margin-top: 90px;
+}
+
+.enviado {
+  align-self: start;
+  padding: 34px 28px;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--placa) 45%, var(--fondo));
+  outline: 0;
+  animation: llega 0.3s var(--sale);
+}
+
+.enviado > svg {
+  width: 52px;
+  height: 52px;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--mapa);
+  fill: none;
+  stroke: var(--sobre);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.enviado h2 {
+  margin: 16px 0 0;
+  font-size: 28px;
+}
+
+.enviado p {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.enviado .boton {
+  margin-top: 20px;
+}
+
+@keyframes llega {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enviado {
+    animation: none;
+  }
+}

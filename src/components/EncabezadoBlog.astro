@@ -1,0 +1,28 @@
+---
+// El blog va a todo lo ancho, con su propio encabezado en lugar del menú.
+import { SITIO } from '../config';
+import { ruta } from '../lib/ruta';
+import Huella from './Huella.astro';
+
+const aqui = Astro.url.pathname;
+---
+
+<header class="cabeza">
+  <div class="b">
+    <p>
+      <a class="marca" href={ruta('/')}>
+        <Huella />
+        {SITIO.nombre}
+      </a>
+      <a class="al-blog" href={ruta('/blog/')} aria-current={aqui === ruta('/blog/') ? 'page' : undefined}>
+        Blog
+      </a>
+    </p>
+    <a class="al-registro" href={ruta('/casos/')}>
+      Ver los casos
+    </a>
+    <button class="cambia-tema" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro">
+      <i></i>
+    </button>
+  </div>
+</header>

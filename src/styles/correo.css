@@ -1,0 +1,77 @@
+/* Un correo que se copia al tocarlo */
+.correo {
+  position: relative;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dir {
+  color: var(--tinta);
+  font-weight: 550;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+
+.correo button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -8px 0 -8px 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.correo button .i {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) {
+  .correo:hover button {
+    background: color-mix(in oklab, var(--tinta) 10%, transparent);
+  }
+}
+
+.correo .listo,
+.copiado .hojas {
+  display: none;
+}
+
+.copiado .listo {
+  display: block;
+}
+
+.correo .aviso {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--tinta);
+  color: var(--fondo);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.correo .aviso:empty {
+  display: none;
+}
+
+.formulario .copia .boton {
+  margin-right: 10px;
+}
+
+.boton.claro {
+  background: none;
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+}

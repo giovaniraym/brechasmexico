@@ -1,0 +1,24 @@
+---
+// Lo que se abre al tocar una palabra subrayada con puntos. Lo muestra src/scripts/comun.ts.
+import { PALABRAS } from '../data/palabras';
+import { conEnlaces } from '../lib/datos';
+import { ruta } from '../lib/ruta';
+import Autoridades from './Autoridades.astro';
+---
+
+{PALABRAS.map((p) => (
+  <template id={`p-${p.id}`}>
+    <h2>{p.t}</h2>
+    <p
+      set:html={conEnlaces(p.p).replace(
+        '[las autoridades de arriba](#autoridades)',
+        `<a class="pal" href="${ruta('/palabras/#autoridades')}">las autoridades que la ley señala</a>`,
+      )}
+    />
+  </template>
+))}
+<template id="p-autoridades">
+  <h2>¿Quién es la autoridad?</h2>
+  <p>Depende de quién tenía tus datos.</p>
+  <Autoridades />
+</template>

@@ -13,7 +13,8 @@ export interface Breve {
   estado: string;
   estados: string[];
   datos: string[];
-  /** Las guías que le sirven a quien salga aquí. */ guias: string[];
+  /** Las guías que le sirven a quien salga aquí. */
+  guias: string[];
   riesgo: string;
   /** Su etiqueta, si se cuenta aparte. En la portada solo la llevan los ataques en los que no consta que salieran datos. */
   fuera?: string;

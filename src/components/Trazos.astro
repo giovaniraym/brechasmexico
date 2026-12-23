@@ -1,0 +1,12 @@
+---
+// Los dibujos de la web, una sola vez por página. Los demás los toman de aquí.
+import { TRAZOS } from '../data/iconos';
+---
+
+<svg class="oculto" aria-hidden="true">
+  {Object.entries(TRAZOS).map(([k, d]) => (
+    <symbol id={`i-${k}`} viewBox="0 0 24 24">
+      <path d={d} pathLength="1" />
+    </symbol>
+  ))}
+</svg>

@@ -1,0 +1,331 @@
+/* ¿Quién tiene tus datos? */
+.quienes {
+  position: relative;
+}
+
+.otro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.otro input {
+  min-height: 52px;
+  padding: 0 16px;
+  font-size: 17px;
+}
+
+.otro .boton {
+  margin: 0;
+}
+
+#hallados {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#hallados:empty {
+  display: none;
+}
+
+#muro {
+  margin-top: 22px;
+}
+
+#muro > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 8px 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--linea);
+}
+
+#muro h2 {
+  margin: 0;
+  padding-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+#muro > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ficha-quien {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1.5px var(--linea);
+  font-size: 16px;
+  font-weight: 550;
+  transition: background 0.15s;
+}
+
+.ficha-quien svg {
+  display: none;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.4;
+}
+
+.ficha-quien[aria-pressed='true'] {
+  background: var(--m);
+  box-shadow: none;
+  font-weight: 650;
+}
+
+.ficha-quien[aria-pressed='true'] svg {
+  display: block;
+}
+
+@media (hover: hover) {
+  .ficha-quien:hover {
+    box-shadow: inset 0 0 0 1.5px var(--tinta);
+  }
+}
+
+.pie-quienes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  border-top: 1px solid var(--linea);
+  padding-top: 10px;
+  color: var(--suave);
+  font-size: 15px;
+}
+
+.pie-quienes button {
+  min-height: 44px;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pie-quienes button[hidden] {
+  display: none;
+}
+
+.flota {
+  display: none;
+}
+
+@media (max-width: 999px) {
+  .flota:not([hidden]) {
+    position: sticky;
+    bottom: 14px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 54px;
+    margin-top: 14px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    background: var(--tinta);
+    color: var(--fondo);
+    font-size: 17px;
+    font-weight: 650;
+    text-decoration: none;
+    box-shadow: 0 6px 24px #0004;
+  }
+
+  .flota:hover {
+    color: var(--fondo);
+  }
+
+  .flota .ic {
+    flex: none;
+  }
+}
+
+#saldo {
+  scroll-margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+#saldo .foco {
+  margin-top: 40px;
+}
+
+#saldo > h2 {
+  margin: 48px 0 0;
+  font-size: 24px;
+}
+
+.ojo {
+  margin-top: 8px;
+  color: var(--suave);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.no-seguro {
+  margin-top: 18px;
+  padding-left: 18px;
+  border-left: 4px solid var(--tinta);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.salio ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.salio .clave-datos {
+  margin-top: 12px;
+  color: var(--suave);
+  font-size: 14px;
+}
+
+.sellos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.de-quien {
+  border-bottom: 1px solid var(--linea);
+  padding: 24px 0;
+}
+
+.de-quien > h3,
+.de-quien > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.de-quien :is(h3, summary) small {
+  color: var(--suave);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+details.de-quien {
+  padding: 0;
+}
+
+details.de-quien > summary {
+  align-items: center;
+  min-height: 60px;
+  cursor: pointer;
+  list-style: none;
+}
+
+details.de-quien > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.de-quien > summary::after {
+  content: '+';
+  margin-left: auto;
+  color: var(--suave);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+details.de-quien[open] > summary::after {
+  content: '−';
+}
+
+details.de-quien[open] {
+  padding-bottom: 24px;
+}
+
+.sueltos li:not(:last-child)::before {
+  display: none;
+}
+
+.sueltos li {
+  padding-bottom: 22px;
+}
+
+.de-quien .sueltos {
+  margin-top: 18px;
+}
+
+.sueltos h4 {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.sus-casos a:hover h4 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.sueltos .que {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.sueltos .nota-caso {
+  margin-top: 2px;
+  color: var(--suave);
+  font-size: 15px;
+}
+
+.de-quien details {
+  margin-top: 20px;
+}
+
+.de-quien details > summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 550;
+}
+
+.accion-caso[hidden],
+.accion-caso li[hidden] {
+  display: none;
+}
+
+.accion-caso > h2 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 600px) {
+  #muro > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  #muro h2 {
+    padding: 0;
+  }
+
+  .otro .boton {
+    padding-inline: 14px;
+  }
+}

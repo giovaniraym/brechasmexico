@@ -1,0 +1,77 @@
+// El menú de la izquierda y los enlaces del pie, por grupos.
+
+/** Cada enlace: su dirección, su nombre y su dibujo en iconos.ts. */
+export const NAV = [
+  [
+    'El registro',
+    [
+      ['/casos/', 'Casos', 'casos'],
+      ['/instituciones/', 'Instituciones', 'gob'],
+      ['/cifras/', 'Cifras', 'cifras'],
+    ],
+  ],
+  [
+    'Para ti',
+    [
+      ['/tus-datos/', 'Tus datos', 'credencial'],
+      ['/guias/', 'Qué hacer', 'guia'],
+      ['/blog/', 'Blog', 'blog'],
+      ['/conectar/', 'Conectar tu IA', 'conectar'],
+    ],
+  ],
+  [
+    'El proyecto',
+    [
+      ['/manifiesto/', 'Manifiesto', 'manifiesto'],
+      ['/lo-que-viene/', 'Lo que viene', 'viene'],
+    ],
+  ],
+  [
+    'Participa',
+    [
+      ['/reportar/', 'Reportar un caso', 'reportar'],
+      ['/contribuir/', 'Contribuir', 'git'],
+    ],
+  ],
+] as const;
+
+/** Cada enlace: su dirección y su nombre. */
+export const PIE = [
+  [
+    'El registro',
+    [
+      ['/casos/', 'Casos'],
+      ['/instituciones/', 'Instituciones'],
+      ['/cifras/', 'Cifras'],
+    ],
+  ],
+  [
+    'Para ti',
+    [
+      ['/tus-datos/', '¿Quién tiene tus datos?'],
+      ['/guias/', 'Qué hacer'],
+      ['/blog/', 'Blog'],
+      ['/conectar/', 'Conectar tu IA'],
+      ['/rss.xml', 'Canal RSS'],
+    ],
+  ],
+  [
+    'El proyecto',
+    [
+      ['/manifiesto/', 'Manifiesto'],
+      ['/lo-que-viene/', 'Lo que viene'],
+      ['/criterios/', 'Cómo trabajamos'],
+      ['/palabras/', 'Glosario'],
+      ['/privacidad/', 'Aviso de privacidad'],
+    ],
+  ],
+  [
+    'Participa',
+    [
+      ['/reportar/', 'Reportar un caso'],
+      ['/contribuir/', 'Contribuir'],
+      ['/correccion/', 'Pedir una corrección'],
+      ['/responder/', 'Responder como entidad'],
+    ],
+  ],
+] as const;

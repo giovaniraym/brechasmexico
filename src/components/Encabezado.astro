@@ -1,0 +1,55 @@
+---
+// El menú: fijo a la izquierda y, en el celular, arriba.
+import { SITIO } from '../config';
+import { NAV } from '../data/menu';
+import { actualizado, fecha } from '../lib/datos';
+import { oculta } from '../lib/menu';
+import { ruta } from '../lib/ruta';
+import Huella from './Huella.astro';
+
+const aqui = Astro.url.pathname;
+/** La ficha de un caso va con la lista de casos, y la de una institución con las instituciones. */
+const seccion = aqui.replace('/caso/', '/casos/').replace('/institucion/', '/instituciones/');
+---
+
+<header class="w">
+  <a class="marca" href={ruta('/')}>
+    <Huella />
+    {SITIO.nombre}
+  </a>
+  <nav aria-label="Principal">
+    {NAV.map(([grupo, l], k) => (
+      <div class="grupo" role="group" aria-labelledby={`g-${k}`}>
+        <b id={`g-${k}`}>{grupo}</b>
+        {l.map(
+          ([h, n, e]) =>
+            !oculta(h) && (
+              <a
+                class="accion"
+                href={ruta(h)}
+                aria-current={aqui === ruta(h) ? 'page' : seccion.startsWith(ruta(h)) ? 'true' : undefined}
+              >
+                <svg class="i" aria-hidden="true">
+                  <use href={`#i-${e}`} />
+                </svg>
+                {n}
+              </a>
+            ),
+        )}
+      </div>
+    ))}
+    <button
+      id="tema"
+      class="cambia-tema"
+      type="button"
+      role="switch"
+      aria-checked="false"
+      aria-label="Modo oscuro"
+    >
+      <i></i>
+    </button>
+  </nav>
+  <p class="al-dia">
+    Actualizado el {fecha(actualizado)}, con el apoyo de todos. <a href={ruta('/contribuir/')}>Ayúdanos</a>
+  </p>
+</header>

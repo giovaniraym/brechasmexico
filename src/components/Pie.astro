@@ -1,0 +1,65 @@
+---
+// El pie: los enlaces, el crédito y las licencias.
+import { SITIO } from '../config';
+import { PIE } from '../data/menu';
+import { oculta } from '../lib/menu';
+import { ruta } from '../lib/ruta';
+import Correo from './Correo.astro';
+import Huella from './Huella.astro';
+
+const aqui = Astro.url.pathname;
+---
+
+<footer>
+  <Huella />
+  <div class="w">
+    <div class="lema">
+      <a class="marca" href={ruta('/')}>
+        <Huella />
+        {SITIO.nombre}
+      </a>
+      <p>
+        Registro público de filtraciones de datos personales en México. Se mantiene al día con el apoyo de
+        todos.
+      </p>
+      <p>
+        <Correo de="contacto" />
+      </p>
+    </div>
+    <nav aria-label="Pie de página">
+      {PIE.map(([t, l]) => (
+        <div>
+          <b>{t}</b>
+          <ul>
+            {l.map(
+              ([h, n]) =>
+                !oculta(h) && (
+                  <li>
+                    <a href={ruta(h)} aria-current={aqui === ruta(h) ? 'page' : undefined}>
+                      {n}
+                    </a>
+                  </li>
+                ),
+            )}
+          </ul>
+        </div>
+      ))}
+    </nav>
+    <div class="credito">
+      <p>
+        La iniciativa la empezó midudev en España con <a href="https://brechas.es">brechas.es</a>, de{' '}
+        <a href="https://github.com/midudev/brechas.es">código abierto</a>. {SITIO.nombre} la expande a
+        nuestro país por su cuenta, también con <a href={SITIO.repositorio.url}>código abierto</a>.
+      </p>
+      <p>
+        Aparecer aquí no implica culpa: cada caso dice qué está probado y quién lo dice. Puedes reutilizar los
+        textos con la licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.
+      </p>
+      <p>
+        Mapa adaptado de{' '}
+        <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/mexico">svg-maps</a>, de
+        Victor Cazanave (<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>).
+      </p>
+    </div>
+  </div>
+</footer>
