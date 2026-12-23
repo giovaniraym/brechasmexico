@@ -43,7 +43,7 @@ Los contadores consultados por Expansión advierten que muchas diferencias son e
 
 ## Qué ha pasado en México
 
-En 2020 quedaron expuestos el RFC y la CURP de [830,000 servidores públicos](/caso/sfp-declaranet-2020/) por una base de sus declaraciones patrimoniales. El INAI resolvió que la dependencia incumplió su deber de protegerlos. Hay [más casos con RFC](/dato/rfc/) en el registro.
+En 2020 quedaron expuestos el RFC y la CURP de [1,628,771 servidores públicos](/caso/sfp-declaranet-2020/) por una base de sus declaraciones patrimoniales. El INAI resolvió que la dependencia incumplió su deber de protegerlos. Hay [más casos con RFC](/dato/rfc/) en el registro.
 
 ## Qué hacer hoy
 
