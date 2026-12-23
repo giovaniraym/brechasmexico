@@ -19,8 +19,9 @@ const { titulo, descripcion = SITIO.descripcion, indexar = true, imagen = ruta('
 const t = titulo ? `${titulo} · ${SITIO.nombre}` : `${SITIO.nombre}: quién tiene tus datos y qué se filtró`;
 /** Mientras no hay dirección que dar, la página de conectar no se enlaza. */
 const oculta = (h: string) => h === '/conectar/' && !MCP_ABIERTO;
-/** Las visitas se cuentan solo en la web publicada: ni en una computadora, ni en copias armadas con la muestra. */
-const cuentaVisitas = process.env.VERCEL_ENV === 'production' && !muestra;
+/** Las visitas se cuentan solo en la web publicada: ni en una computadora, ni en copias armadas con la muestra.
+    /reportar/ nunca se cuenta, para cuidar a quien manda un aviso: ahí ni siquiera se carga el script. */
+const cuentaVisitas = process.env.VERCEL_ENV === 'production' && !muestra && Astro.url.pathname !== ruta('/reportar/');
 const canonica = new URL(Astro.url.pathname, Astro.site).href;
 const aqui = Astro.url.pathname;
 /** La ficha de un caso va con la lista de casos, y la de una institución con las instituciones. */

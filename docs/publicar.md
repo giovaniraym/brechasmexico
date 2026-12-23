@@ -25,7 +25,7 @@ La web va en Vercel. Los formularios y el servidor MCP van en Cloudflare, en `ap
 
 Cambiar una variable no cambia la web hasta que se vuelve a armar.
 
-Las visitas se cuentan con [Web Analytics](https://vercel.com/docs/analytics), que se activa en tu proyecto de Vercel. Solo cuenta en producción y con el registro completo. De cada dirección se manda la página, sin lo que va después del `?`. Si cambias esto, cambia también `/privacidad/`.
+Las visitas se cuentan con [Web Analytics](https://vercel.com/docs/analytics), que se activa en tu proyecto de Vercel. Solo cuenta en producción y con el registro completo. De cada dirección se manda la página, sin lo que va después del `?`. `/reportar/` no se cuenta. Si cambias esto, cambia también `/privacidad/`.
 
 ## Los formularios y el MCP, en Cloudflare
 
