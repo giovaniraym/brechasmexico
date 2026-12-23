@@ -555,10 +555,15 @@ section {
   container-type: inline-size;
 }
 
+/* Los títulos miden lo mismo que las filas y cambian de columnas con ellas */
+.w:has(> .titulos-reg) {
+  container-type: inline-size;
+}
+
 .rej {
   display: grid;
-  grid-template-columns: 104px minmax(0, 33fr) minmax(0, 34fr) 112px 19px;
-  column-gap: 24px;
+  grid-template-columns: 92px minmax(0, 32fr) minmax(0, 34fr) 134px 92px 19px;
+  column-gap: 20px;
   align-items: center;
   padding: 0 8px;
   border-bottom: 1px solid var(--linea);
@@ -663,10 +668,49 @@ section {
   font-size: 15px;
 }
 
-.row .data small {
-  display: block;
+.row .prueba {
   color: var(--suave);
   font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Sin datos ni riesgo que contar: en gris, para que resalten los demás */
+.row .sin-datos,
+.row .sin-evaluar {
+  color: var(--suave);
+}
+
+/* Donde no caben seis columnas, la prueba va debajo de los datos */
+@container (min-width:721px) and (max-width:900px) {
+  .rej:not(.inst) {
+    grid-template-columns: 92px minmax(0, 32fr) minmax(0, 34fr) 92px 19px;
+  }
+
+  .titulos-reg:not(.inst) > [data-o='e'],
+  .titulos-reg:not(.inst) > span:nth-child(4) {
+    display: none;
+  }
+
+  .row:not(.inst) :is(time, strong, .risk),
+  .row:not(.inst)::after {
+    grid-row: 1/3;
+  }
+
+  .row:not(.inst) .data {
+    grid-area: 1/3;
+  }
+
+  .row:not(.inst) .prueba {
+    grid-area: 2/3;
+  }
+
+  .row:not(.inst) .risk {
+    grid-column: 4;
+  }
+
+  .row:not(.inst)::after {
+    grid-column: 5;
+  }
 }
 
 .row::after {
@@ -716,6 +760,11 @@ section {
     font-size: 13px;
   }
 
+  .row:not(.inst) .prueba {
+    grid-area: 3/1/4/3;
+    justify-self: end;
+  }
+
   .row:not(.inst)::after {
     grid-area: 1/3/4;
     width: 16px;
@@ -734,6 +783,21 @@ section {
 
   .row strong {
     gap: 10px;
+  }
+
+  .titulos-reg:not(.inst) {
+    display: flex;
+    gap: 18px;
+    padding: 0;
+  }
+
+  .titulos-reg:not(.inst)::before {
+    content: 'Ordenar por';
+  }
+
+  .titulos-reg:not(.inst) > span,
+  .titulos-reg:not(:has(button)) {
+    display: none !important;
   }
 }
 
@@ -1431,21 +1495,6 @@ footer nav a[aria-current] {
   #filtros select {
     flex: 1 1 40%;
     font-size: 16px;
-  }
-
-  .titulos-reg:not(.inst) {
-    display: flex;
-    gap: 18px;
-    padding: 0;
-  }
-
-  .titulos-reg:not(.inst)::before {
-    content: 'Ordenar por';
-  }
-
-  .titulos-reg:not(.inst) > span,
-  .titulos-reg:not(:has(button)) {
-    display: none !important;
   }
 
   .titulos-reg.inst {

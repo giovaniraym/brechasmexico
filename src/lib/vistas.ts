@@ -31,6 +31,9 @@ export const NOMBRE_ESTADO: Record<string, string> = {
   desmentida: 'Desmentido con pruebas',
 };
 
+/** Para ordenar por prueba: arriba lo más comprobado. */
+export const NIVEL_PRUEBA = ['desmentida', 'disputada', 'presunta', 'documentada', 'confirmada'];
+
 export const GRUPOS: Record<string, string> = {
   gob: 'Gobierno',
   emp: 'Empresas',
@@ -150,7 +153,7 @@ export const riesgo = (k: string) => `<span class="risk ${k}">${RIESGOS[k]}</spa
 
 /** Una fila de cualquier lista: cuándo, quién, qué datos, qué tan probado está y qué tanto daño puede hacer. */
 export const item = (c: Breve) =>
-  `<a class="row rej" href="${ruta(`/caso/${c.id}/`)}"><time datetime="${c.fecha}">${fechaCorta(c)}</time><strong>${icono(clase(c))}<span>${esc(c.entidad)}</span></strong><span class="data">${c.fuera ?? esc(c.datos.length ? queSalio(c.datos) : 'No se sabe qué datos')}<small>${NOMBRE_ESTADO[c.estado]}</small></span>${riesgo(c.riesgo)}</a>`;
+  `<a class="row rej" href="${ruta(`/caso/${c.id}/`)}"><time datetime="${c.fecha}">${fechaCorta(c)}</time><strong>${icono(clase(c))}<span>${esc(c.entidad)}</span></strong><span class="data${c.fuera ? ' sin-datos' : ''}">${c.fuera ?? esc(c.datos.length ? queSalio(c.datos) : 'No se sabe qué datos')}</span><span class="prueba">${NOMBRE_ESTADO[c.estado]}</span>${riesgo(c.riesgo)}</a>`;
 
 export interface FilaInstitucion {
   nombre: string;

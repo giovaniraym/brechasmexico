@@ -5,7 +5,7 @@ import { casos, porAclarar, recientes, RIESGO, supuestos } from '../../lib/datos
 import { instituciones, TIPOS, tiposDe } from '../../lib/instituciones';
 import { breve, buscable } from '../../lib/marcador';
 import { ruta } from '../../lib/ruta';
-import { item, llano, NOMBRE_ESTADO } from '../../lib/vistas';
+import { item, llano, NIVEL_PRUEBA, NOMBRE_ESTADO } from '../../lib/vistas';
 
 const anios = [...new Set(casos.map((c) => c.fecha.slice(0, 4)))];
 
@@ -51,6 +51,9 @@ const filtros = [
       </button>
       <span>Quién</span>
       <span>Datos que se mencionan</span>
+      <button type="button" data-o="e" aria-pressed="false">
+        Prueba <i class="ic down"></i>
+      </button>
       <button type="button" data-o="g" aria-pressed="false">
         Riesgo <i class="ic down"></i>
       </button>
@@ -65,6 +68,7 @@ const filtros = [
           data-p={c.estado}
           data-k={tiposDe('', [c]).join(' ')}
           data-f={c.fecha}
+          data-e={NIVEL_PRUEBA.indexOf(c.estado)}
           data-g={RIESGO[c.riesgo].nivel}
           set:html={item(breve(c))}
         />

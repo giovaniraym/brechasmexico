@@ -70,7 +70,7 @@ h3 {
 }
 
 .grave {
-  grid-template: auto/minmax(0, 5fr) minmax(0, 6fr) 250px;
+  grid-template: auto/minmax(0, 5fr) minmax(0, 6fr) 320px;
   align-items: center;
   gap: 4px 24px;
   padding: 14px 0;
@@ -87,13 +87,18 @@ h3 {
   letter-spacing: -0.015em;
 }
 
+/* Prueba, riesgo y fecha, cada uno en su columna */
 .grave .datos {
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 74px 78px;
 }
 
 .grave small {
-  flex-basis: auto;
   order: -1;
+}
+
+.grave time {
+  text-align: right;
 }
 
 .row {
@@ -119,13 +124,6 @@ h3 {
 .titulos-reg,
 .titulos-reg button {
   min-height: 42px;
-}
-
-@container (min-width:721px) {
-  .row .data small {
-    display: inline;
-    margin-left: 10px;
-  }
 }
 
 @container (max-width:720px) {
@@ -230,11 +228,10 @@ h3 {
   }
 
   .grave {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 310px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 320px;
   }
 
   .grave .datos {
-    flex-wrap: nowrap;
     white-space: nowrap;
   }
 
@@ -318,10 +315,11 @@ h3 {
   }
 
   .grave .datos {
-    justify-content: flex-start;
+    display: flex;
   }
 
   .grave small {
+    flex-basis: auto;
     order: 0;
   }
 
