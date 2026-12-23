@@ -1,23 +1,28 @@
 {
-  "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
+  "id": "/",
+  "name": "Brechas México",
+  "short_name": "Brechas MX",
+  "description": "Registro ciudadano de filtraciones de datos personales en México, caso por caso y con sus fuentes.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "categories": ["news", "security", "utilities"],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
   "theme_color": "#111111",
   "background_color": "#111111",
-  "display": "browser"
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Casos", "url": "/casos/", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    {
+      "name": "¿Quién tiene tus datos?",
+      "url": "/tus-datos/",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    { "name": "Qué hacer", "url": "/guias/", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
 }

@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import sinConexion from './scripts/sin-conexion.mjs';
 import { SITIO } from './src/config.ts';
 
 // Los datos completos no están en el repositorio. Sin ellos, el sitio se arma con la muestra.
@@ -13,7 +14,7 @@ export default defineConfig({
   trailingSlash: 'always',
   // Un caso que cambió de dirección: la anterior y la nueva.
   redirects: { '/caso/hcg-pacientes-2026/': '/caso/hcg-pacientes-2025/' },
-  integrations: [sitemap({ filter: (p) => !p.endsWith('/supuestos/') })],
+  integrations: [sitemap({ filter: (p) => !/\/(supuestos|sin-conexion)\/$/.test(p) }), sinConexion()],
   // Lo que cambia en cada computadora va en .env, que git ignora. El ejemplo está en .env.example.
   env: {
     schema: {

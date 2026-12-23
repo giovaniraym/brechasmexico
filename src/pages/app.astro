@@ -1,0 +1,55 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+---
+
+<Pagina
+  lectura
+  titulo="Descargar la app"
+  h1="Llévala en tu teléfono"
+  bajada="Es esta misma web, con su icono y sin tienda de apps. También abre sin internet."
+>
+  <div class="w contribuir">
+    <button id="instalar" class="boton" type="button" hidden>
+      Instalar
+    </button>
+    <p id="ya" hidden>
+      <b>Ya la tienes instalada.</b>
+    </p>
+    <div id="a-mano">
+      <h2>Cómo instalarla</h2>
+      <ul class="fuentes">
+        <li>
+          <b>iPhone y iPad:</b> toca Compartir y elige “Agregar a inicio”.
+        </li>
+        <li>
+          <b>Android:</b> abre el menú del navegador y elige “Instalar app” o “Agregar a pantalla principal”.
+        </li>
+        <li>
+          <b>Computadora:</b> en Chrome o Edge, usa el icono de instalar de la barra de direcciones. En
+          Safari, elige Archivo y “Agregar al Dock”.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Qué abre sin internet</h2>
+    <ul class="fuentes">
+      <li>La lista de casos y la de instituciones, con su buscador, y las cifras.</li>
+      <li>“¿Quién tiene tus datos?” y las guías de qué hacer.</li>
+      <li>Las últimas 60 páginas de casos, instituciones, datos y blog que hayas abierto.</li>
+    </ul>
+    <p>Para reportar un caso sí necesitas conexión.</p>
+
+    <h2>Lo que queda en tu dispositivo</h2>
+    <p>
+      Quien use tu dispositivo podría ver qué páginas abriste, igual que en el historial. No guardamos lo que
+      buscas ni lo que escribes, y nada de esto nos llega.
+    </p>
+    <button id="borrar" class="boton claro" type="button" hidden>
+      Borrar las páginas que abrí
+    </button>
+    <p id="borrado" role="status"></p>
+  </div>
+</Pagina>
+<script>
+  import '../scripts/app';
+</script>

@@ -17,6 +17,7 @@ export const NAV = [
       ['/guias/', 'Qué hacer', 'guia'],
       ['/blog/', 'Blog', 'blog'],
       ['/conectar/', 'Conectar tu IA', 'conectar'],
+      ['/app/', 'Descargar la app', 'app'],
     ],
   ],
   [
@@ -52,6 +53,7 @@ export const PIE = [
       ['/guias/', 'Qué hacer'],
       ['/blog/', 'Blog'],
       ['/conectar/', 'Conectar tu IA'],
+      ['/app/', 'Descargar la app'],
       ['/rss.xml', 'Canal RSS'],
     ],
   ],

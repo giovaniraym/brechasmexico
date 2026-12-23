@@ -1,0 +1,15 @@
+/* La app y el aviso de que se ve una copia */
+.sin-red {
+  margin: 0;
+  padding: 10px 20px;
+  background: var(--placa);
+  color: var(--tinta);
+  font-size: 15px;
+}
+
+/* Dentro de la app no hace falta ofrecerla. */
+@media (display-mode: standalone) {
+  a[href$='/app/'] {
+    display: none;
+  }
+}

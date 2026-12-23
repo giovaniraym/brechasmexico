@@ -67,6 +67,16 @@ Los archivos que más se cambian:
 - `src/data/textos.ts`: las guías y los nombres de los medios.
 - `src/data/leyes.ts`: los enlaces a cada artículo.
 
+## Sin internet
+
+La web se puede instalar y abre sin conexión. Al armarla, `scripts/sin-conexion.mjs` escribe `dist/sw.js` a partir de `scripts/sw.js`, con la lista de lo que se guarda.
+
+- Con conexión, las páginas siempre vienen de la red. La copia sale solo si la red falla o tarda más de 5 segundos, y la página dice de cuándo es.
+- Las listas y las guías se guardan para todos. Las de casos, instituciones, datos y blog, solo al abrirlas, hasta 60.
+- Una página nueva no se guarda hasta que la agregas. No agregues formularios ni páginas con datos de una persona. Si cambias qué se guarda, cambia también `/privacidad/` y `/app/`.
+- En `npm run dev` no funciona. Pruébalo con `npm run build` y `npm run preview`.
+- Para quitarlo no basta con borrar `sw.js`: los navegadores se quedarían con el anterior. Publica en su lugar uno que solo haga `self.registration.unregister()` y borre `caches`.
+
 ## Cómo escribimos el código
 
 - Los nombres van en español, sin acentos ni eñes.

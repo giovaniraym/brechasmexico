@@ -1,0 +1,25 @@
+---
+// Sale cuando no hay internet y la página que alguien pidió no está guardada.
+import Pagina from '../layouts/Pagina.astro';
+import { ruta } from '../lib/ruta';
+---
+
+<Pagina
+  titulo="Sin conexión"
+  h1="No hay conexión"
+  bajada="Esta página no está guardada en tu dispositivo. Las que ya abriste, la lista de casos y las guías sí abren."
+  indexar={false}
+>
+  <div class="w acciones">
+    <a class="boton" href={ruta('/casos/')}>
+      Ver los casos
+    </a>
+    <a class="boton claro" href={ruta('/guias/')}>
+      Qué hacer
+    </a>
+  </div>
+</Pagina>
+<script>
+  // Esta página ocupa la dirección que alguien pidió: al volver la red, se carga la buena.
+  addEventListener('online', () => location.reload());
+</script>

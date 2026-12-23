@@ -5,6 +5,7 @@ import Pagina from '../layouts/Pagina.astro';
 import { SITIO } from '../config';
 import { enlaceLey } from '../data/leyes';
 import { fecha } from '../lib/datos';
+import { ruta } from '../lib/ruta';
 
 const { nombre } = SITIO.responsable;
 const CAMBIO = '2026-12-23';
@@ -95,7 +96,15 @@ const CAMBIO = '2026-12-23';
       <b>La página para reportar un caso no se cuenta.</b> Si de ahí pasas a otra página, tampoco le decimos
       que vienes de Reportar.
     </p>
-    <p>No usamos anuncios. Tu navegador recuerda si elegiste el modo claro u oscuro, y eso no nos llega.</p>
+    <p>No usamos anuncios.</p>
+
+    <h2>Qué se guarda en tu dispositivo</h2>
+    <p>
+      Tu navegador recuerda si elegiste el modo claro u oscuro. También guarda las listas, las guías y las
+      últimas 60 páginas de casos, instituciones, datos y blog que abras, para que las leas sin internet. No
+      guarda lo que buscas ni los formularios, y nada de esto nos llega. Puedes{' '}
+      <a href={ruta('/app/')}>borrar las páginas que abriste</a>.
+    </p>
 
     <h2>Qué puedes pedir</h2>
     <p>
