@@ -1,0 +1,82 @@
+# Desarrollo
+
+La web está hecha con [Astro](https://astro.build/) y TypeScript. Para correrla necesitas [Node](https://nodejs.org/) 22.18 o superior, y ninguna cuenta.
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+  BD[("Registro completo<br/>Cloudflare D1")] -->|al armar la web| V["Web estática<br/>Astro, en Vercel"]
+  BD --> W["Worker de Cloudflare"]
+  P["Quien visita la web"] --> V
+  P -->|formularios| W
+  IA["Claude, ChatGPT<br/>y otros asistentes"] -->|MCP, solo lectura| W
+  W -->|correo| B["Buzón del proyecto"]
+```
+
+La web es estática: lee la base una vez, al armarse, y no en cada visita. Sin la base usa la muestra, y cada página lo avisa.
+
+## Comandos
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Abre el sitio mientras lo editas |
+| `npm run formato` | Acomoda el código con Prettier |
+| `npm run lint` | Busca errores comunes con ESLint |
+| `npm test` | Prueba los formularios, el MCP y la muestra |
+| `npm run build` | Revisa tipos y enlaces, y deja el sitio en `dist/` |
+| `npm run revisar` | Todo lo anterior, sin cambiar nada. Es lo mismo que corre GitHub |
+| `npm run probar` | La web, los formularios y el MCP juntos. Lee antes [Los datos y la base](datos.md#probar-sin-cuenta) |
+| `npm run leyes` | Avisa si algún artículo de ley cambió de página |
+
+Los de la base (`npm run bd`) están en [Los datos y la base](datos.md). Los de publicar, en [Publicarla](publicar.md).
+
+## Dónde está cada cosa
+
+```
+src/
+  config.ts       El dominio, los correos y quién responde por la web
+  pages/          Una página por archivo. Su ruta es su dirección en la web
+  layouts/        Lo que envuelve a todas las páginas
+  components/     Las partes que usan las páginas
+  content/blog/   Los textos del blog
+  data/           Los textos que se repiten: guías, leyes, glosario, menú y mapa
+  lib/            Las reglas: qué es un caso, cómo se cuenta y cómo se dibuja
+  scripts/        Lo que corre en el navegador
+  styles/         Los estilos. index.css dice en qué orden van
+worker/
+  index.ts        Recibe los formularios
+  mcp.ts          El protocolo del servidor MCP
+  mcp/            Lo que ese servidor lee y las herramientas que ofrece
+migraciones/      La forma de las tablas, sin datos
+datos-muestra/    31 casos para que todo funcione sin la base
+scripts/          La base, las revisiones y la publicación
+pruebas/          Las pruebas
+```
+
+Los archivos que más se cambian:
+
+- `src/lib/esquema.ts`: qué campos tiene un caso y sus reglas.
+- `src/lib/agrupa.ts`: a qué institución se le anota cada caso.
+- `src/lib/formularios.ts`: los campos de los tres formularios.
+- `src/lib/tarjeta.ts`: la imagen que sale al compartir un enlace. Se dibuja al armar la web, una por caso y por institución.
+- `src/lib/vistas.ts`: lo que se dibuja igual al compilar y en el navegador. Al empezar un año, agrégalo a `ANIOS`.
+- `src/data/menu.ts`: los enlaces del menú y del pie.
+- `src/data/frases.ts`: lo que se exige. Sus cifras se calculan solas.
+- `src/data/palabras.ts`: las palabras con explicación y quién es la autoridad.
+- `src/data/textos.ts`: las guías y los nombres de los medios.
+- `src/data/leyes.ts`: los enlaces a cada artículo.
+
+## Cómo escribimos el código
+
+- Los nombres van en español, sin acentos ni eñes.
+- El formato lo pone Prettier. No lo discutas ni lo acomodes a mano: corre `npm run formato`.
+- Un comentario dice por qué, no qué. Si algo se entiende leyéndolo, no lo comentes.
+- Los colores salen de las variables de `src/styles/global.css`. Mira cada cambio en claro, en oscuro y en celular.
+- Un arreglo lleva una prueba con lo que fallaba. Van en `pruebas/`, con el nombre del caso en español.
+- Las direcciones de la web no cambian. Si una tiene que cambiar, agrega la anterior a `redirects` en `astro.config.mjs`.
+- Los scripts también corren en Windows y en carpetas con espacios. Arma las rutas con `node:path` y no uses comandos de una sola terminal.
+
+## Qué se revisa solo
+
+Con cada pull request y cada cambio en `main`, GitHub corre `npm run revisar` en Linux y las pruebas en Windows. No publica nada: eso lo hace Vercel, y solo con lo que entra a `main`.

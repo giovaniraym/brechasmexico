@@ -7,6 +7,8 @@ datos
 datos-muestra
 editar
 respaldos
+# Cada quien tiene su copia, con el identificador de su base.
+wrangler.jsonc
 # Trazos del mapa de México, de svg-maps.
 src/data/mapa.ts
 # Los textos se escriben a mano, sin que el formato los toque.

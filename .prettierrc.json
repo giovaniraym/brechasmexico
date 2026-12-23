@@ -2,8 +2,5 @@
   "printWidth": 110,
   "singleQuote": true,
   "plugins": ["prettier-plugin-astro"],
-  "overrides": [
-    { "files": "*.astro", "options": { "parser": "astro" } },
-    { "files": "*.jsonc", "options": { "trailingComma": "none" } }
-  ]
+  "overrides": [{ "files": "*.astro", "options": { "parser": "astro" } }]
 }

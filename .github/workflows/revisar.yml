@@ -1,0 +1,41 @@
+name: Revisar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Solo lee el código. No publica nada ni usa claves.
+permissions:
+  contents: read
+
+concurrency:
+  group: revisar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Formato, pruebas y compilación
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run revisar
+
+  windows:
+    name: Pruebas en Windows
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test

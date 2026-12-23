@@ -32,7 +32,7 @@ Un texto confuso o una página que se ve mal en tu teléfono también cuentan. U
 
 ## Programando
 
-La web está hecha con [Astro](https://astro.build/) y TypeScript. Para correrla, sigue [el README](README.md#verlo-en-tu-computadora). No necesitas cuenta de Vercel ni de Cloudflare.
+La web está hecha con [Astro](https://astro.build/) y TypeScript. Para correrla, sigue [el README](README.md#verlo-en-tu-computadora). No necesitas cuenta de Vercel ni de Cloudflare. Cómo está armada y dónde va cada cosa está en [Desarrollo](docs/desarrollo.md).
 
 ### Por dónde empezar
 
@@ -51,10 +51,10 @@ La web está hecha con [Astro](https://astro.build/) y TypeScript. Para correrla
 
 1. Haz un fork y una rama.
 2. Haz un solo cambio a la vez. Si es grande, abre antes un issue para platicarlo.
-3. Corre `npm run build` y `npm test`. Si algo falla, la terminal dice qué.
+3. Corre `npm run formato` y luego `npm run revisar`. Si algo falla, la terminal dice qué.
 4. Abre un pull request y cuenta qué cambiaste y por qué. Si se ve, agrega una captura.
 
-Cada cambio se revisa antes de entrar.
+GitHub repite esas revisiones y una persona lee el cambio antes de que entre.
 
 ### Cómo escribimos
 

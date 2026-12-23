@@ -27,9 +27,11 @@ const registro = Registro.parse(crudo);
 const repetidos = registro.casos.map((c) => c.id).filter((id, i, a) => a.indexOf(id) !== i);
 if (repetidos.length) throw new Error(`Hay casos con el mismo id: ${repetidos.join(', ')}`);
 
+const existe = (id: string) => registro.casos.some((c) => c.id === id);
+
 for (const c of registro.casos) {
   for (const id of [...c.relacionados, ...(c.conteo.en ? [c.conteo.en] : [])]) {
-    if (!registro.casos.some((x) => x.id === id)) {
+    if (!existe(id)) {
       throw new Error(`${c.id} apunta a un caso que no existe: ${id}`);
     }
   }
@@ -39,7 +41,7 @@ const ingresos = Ingresos.parse(ingresosCrudos);
 
 for (const e of [...ingresos.entidades, ...ingresos.sin_dato]) {
   for (const id of e.casos) {
-    if (!registro.casos.some((c) => c.id === id)) {
+    if (!existe(id)) {
       throw new Error(`ingresos.json habla de un caso que no existe: ${id}`);
     }
   }
@@ -53,7 +55,7 @@ export const dineroDe = (c: Caso) => ({
 const respuestas = z.array(Respuesta).parse(respuestasCrudas);
 
 for (const r of respuestas) {
-  if (!registro.casos.some((c) => c.id === r.caso)) {
+  if (!existe(r.caso)) {
     throw new Error(`Hay una respuesta para un caso que no existe: ${r.caso}`);
   }
 }
@@ -61,7 +63,7 @@ for (const r of respuestas) {
 const cuentas = Cantidades.parse(cantidades);
 
 for (const id of Object.keys(cuentas)) {
-  if (!registro.casos.some((c) => c.id === id)) {
+  if (!existe(id)) {
     throw new Error(`cantidades.json habla de un caso que no existe: ${id}`);
   }
 }

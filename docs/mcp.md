@@ -62,6 +62,6 @@ O usa el [inspector oficial](https://github.com/modelcontextprotocol/inspector):
 
 ## Para cambiarlo
 
-Habla la versión [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog) del protocolo y las cuatro anteriores. Cada herramienta está en la lista `HERRAMIENTAS`, con su descripción, lo que recibe y lo que hace. Las pruebas están en `pruebas/mcp.test.ts` y corren con `npm test`.
+Habla la versión [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog) del protocolo y las cuatro anteriores. Cada herramienta está en la lista `HERRAMIENTAS`, con su descripción, lo que recibe y lo que hace. Las herramientas están en [`worker/mcp/herramientas.ts`](../worker/mcp/herramientas.ts) y lo que leen de la base, en [`worker/mcp/registro.ts`](../worker/mcp/registro.ts). Las pruebas están en `pruebas/mcp.test.ts` y corren con `npm test`.
 
 El protocolo está adaptado de [brechas.es](https://github.com/midudev/brechas.es), de midudev, con licencia MIT.
