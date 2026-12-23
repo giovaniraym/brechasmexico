@@ -393,16 +393,16 @@ h2 {
 #frases summary,
 #frases .f {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 5fr);
-  gap: 6px clamp(20px, 3vw, 40px);
+  grid-template-columns: minmax(0, 5.3fr) minmax(0, 4.6fr) minmax(0, 5.1fr);
+  gap: 4px 24px;
 }
 
 .cab {
-  margin-top: 30px;
-  padding-bottom: 12px;
-  border-bottom: 3px solid var(--tinta);
+  margin-top: 20px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--tinta);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 #frases li {
@@ -413,7 +413,7 @@ h2 {
 #frases .f {
   list-style: none;
   align-items: center;
-  padding: 14px 0;
+  padding: 8px 0;
 }
 
 #frases summary {
@@ -426,20 +426,20 @@ summary::-webkit-details-marker {
 
 #frases .t {
   font-weight: 600;
-  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
-  line-height: 1.3;
-  max-width: 30ch;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  max-width: 44ch;
 }
 
 .sello b {
   display: inline-block;
   white-space: nowrap;
-  padding: 5px 11px;
+  padding: 2px 8px;
   border-radius: 4px;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1.3;
-  border: 2px solid var(--linea);
+  border: 1px solid var(--linea);
 }
 
 .sello.ley b {
@@ -450,7 +450,7 @@ summary::-webkit-details-marker {
 .sello {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 10px;
+  gap: 2px 8px;
   align-items: center;
 }
 
@@ -469,7 +469,7 @@ summary::-webkit-details-marker {
 }
 
 .real .n {
-  font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+  font-size: 1.35rem;
   line-height: 1;
 }
 
@@ -477,23 +477,27 @@ summary::-webkit-details-marker {
   font-weight: 600;
 }
 
+.real {
+  line-height: 1.3;
+}
+
 .real small {
   display: block;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--suave);
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .real > i {
   display: block;
-  height: 12px;
+  height: 6px;
   border-radius: 3px;
-  margin: 7px 0 5px;
+  margin: 4px 0 3px;
   background: linear-gradient(var(--nivel), var(--nivel)) 0 / var(--p) 100% no-repeat var(--linea);
 }
 
 #frases details > p {
-  padding: 0 0 22px;
+  padding: 0 0 14px;
   max-width: 76ch;
 }
 
@@ -661,19 +665,19 @@ dt {
   }
 
   #frases {
-    border-top: 3px solid var(--tinta);
-    margin-top: 26px;
+    border-top: 2px solid var(--tinta);
+    margin-top: 18px;
   }
 
   #frases summary,
   #frases .f {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 8px;
   }
 
   #frases .t {
     max-width: none;
-    font-size: 1.3rem;
+    font-size: 1.15rem;
   }
 }
 
@@ -681,7 +685,7 @@ dt {
   #frases summary,
   #frases .f {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 32px;
+    gap: 6px 28px;
   }
 
   .real {
