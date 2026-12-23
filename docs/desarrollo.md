@@ -27,6 +27,7 @@ La web es estática: lee la base una vez, al armarse, y no en cada visita. Sin l
 | `npm run build` | Revisa tipos y enlaces, y deja el sitio en `dist/` |
 | `npm run revisar` | Todo lo anterior, sin cambiar nada. Es lo mismo que corre GitHub |
 | `npm run probar` | La web, los formularios y el MCP juntos. Lee antes [Los datos y la base](datos.md#probar-sin-cuenta) |
+| `npm run cve` | Vuelve a contar las fallas de seguridad de `/cve/` y `/lo-que-viene/`. Baja unos 250 MB de la NVD y tarda un par de minutos |
 | `npm run leyes` | Avisa si algún artículo de ley cambió de página |
 
 Los de la base (`npm run bd`) están en [Los datos y la base](datos.md). Los de publicar, en [Publicarla](publicar.md).
@@ -66,6 +67,7 @@ Los archivos que más se cambian:
 - `src/data/palabras.ts`: las palabras con explicación y quién es la autoridad.
 - `src/data/textos.ts`: las guías y los nombres de los medios.
 - `src/data/leyes.ts`: los enlaces a cada artículo.
+- `src/data/tecnologias.ts`: las tecnologías que se cuentan en `/cve/`. Los números están en `src/data/cve.json`, que escribe `npm run cve`. Al empezar un año, revisa también los textos de `/lo-que-viene/`, que hablan de 2026.
 
 ## Sin internet
 

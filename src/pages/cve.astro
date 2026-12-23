@@ -1,0 +1,115 @@
+---
+// Las fallas de seguridad que se publican en el mundo. La idea y el orden de la página son de brechas.es/cve/.
+import Logo from '../components/Logo.astro';
+import PorMes from '../components/PorMes.astro';
+import { CORTE, POR_MES, TOTALES } from '../data/cve';
+import datos from '../data/cve.json';
+import { TECNOLOGIAS } from '../data/tecnologias';
+import Pagina from '../layouts/Pagina.astro';
+import { fecha, numero } from '../lib/datos';
+import { ruta } from '../lib/ruta';
+
+const [[antes, deAntes], [anio, total]] = TOTALES.slice(-2) as [[string, number], [string, number]];
+const cuentas: Record<string, { fallas: number; explotadas: number }> = datos.tecnologias;
+const lista = TECNOLOGIAS.map((t) => ({ ...t, ...cuentas[t.id]! })).sort((a, b) => b.fallas - a.fallas);
+const tope = lista[0]!.fallas;
+const nombres = new Map(TECNOLOGIAS.map((t) => [t.id, t.nombre]));
+---
+
+<Pagina
+  titulo="Fallas de seguridad (CVE) por mes y tecnología"
+  h1="Cada vez se descubren más fallas"
+  bajada="Una falla de seguridad no es una filtración. Es una puerta que alguien puede usar para entrar, y se cierra al actualizar."
+  descripcion={`Cuántas fallas de seguridad se publican cada mes en el mundo: ${numero(total)} en ${anio}. Las de Microsoft, Android, Apple o WordPress, y las que ya usan los atacantes.`}
+>
+  <section class="w cve">
+    <ul class="claves-cve">
+      <li>
+        <b>{numero(total)}</b> fallas de seguridad publicadas en {anio}
+      </li>
+      <li>
+        <b>×{numero(total / deAntes, 1)}</b> respecto a todo {antes}
+      </li>
+      <li class="alerta">
+        <b>{numero(datos.explotadas)}</b> agregadas este año a la lista de las que ya usan los atacantes
+      </li>
+    </ul>
+    <figure class="grafica">
+      <h2 class="oculto">Fallas publicadas por mes</h2>
+      <PorMes
+        datos={Object.entries(POR_MES).filter(([a]) => a >= '2019')}
+        etiqueta="Fallas de seguridad publicadas al mes en todo el mundo"
+        unidad="fallas"
+      />
+      <figcaption class="aclara">
+        En todo el mundo, por mes. Bajo cada año, su total. Datos hasta el {fecha(CORTE, 'dia', true)}.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="w" id="tecnologias">
+    <h2>¿Usas alguna de estas?</h2>
+    <p class="baja">
+      Fallas publicadas en {anio}. En rojo, las que CISA, la agencia de ciberseguridad de Estados Unidos,
+      agregó este año a su lista de explotadas, aunque sean antiguas.
+    </p>
+    <ul class="tecnologias">
+      {lista.map((t) => (
+        <li>
+          <Logo de={t.id} />
+          <h3>{t.nombre}</h3>
+          <b>{numero(t.fallas)}</b>
+          <i style={`--p:${Math.max(1.2, (t.fallas / tope) * 100)}%`} />
+          <small class:list={{ alerta: t.explotadas }}>
+            {t.explotadas
+              ? `${t.explotadas} ya ${t.explotadas === 1 ? 'explotada' : 'explotadas'}`
+              : 'Ninguna explotada'}
+          </small>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="w" id="recientes">
+    <h2>Las últimas explotadas</h2>
+    <p class="baja">Lo más nuevo en la lista de CISA, al {fecha(datos.corteCisa, 'dia', true)}.</p>
+    <ul class="explotadas">
+      {datos.recientes.map((r) => (
+        <li>
+          <Logo de={r.tecnologia} />
+          <span>
+            <b>{nombres.get(r.tecnologia)}</b>{' '}
+            {r.producto !== 'Multiple Products' && <span lang="en">{r.producto}</span>}
+          </span>
+          <a href={`https://nvd.nist.gov/vuln/detail/${r.id}`}>{r.id}</a>
+          <time datetime={r.fecha}>{fecha(r.fecha)}</time>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="w">
+    <div class="actualiza">
+      <svg class="i" aria-hidden="true">
+        <use href="#i-falla"></use>
+      </svg>
+      <div>
+        <h2>Actualiza</h2>
+        <p>
+          Activa las actualizaciones automáticas del celular, la computadora y el navegador. Si tienes una
+          página web, también las de sus extensiones.
+        </p>
+        <a class="subrayado" href={ruta('/lo-que-viene/')}>
+          Por qué hay tantas y qué toca hacer <i class="ic"></i>
+        </a>
+      </div>
+    </div>
+    <p class="aclara notas-cve">
+      Más fallas publicadas no quiere decir que una tecnología sea menos segura: también cuenta cuánto se
+      revisa. Una falla puede afectar a varias. Fuentes:{' '}
+      <a href="https://nvd.nist.gov/vuln/data-feeds">NVD, del NIST</a>, y{' '}
+      <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">fallas explotadas, de CISA</a>.
+      Página adaptada de <a href="https://brechas.es/cve/">brechas.es</a>. Los logos son de sus dueños.
+    </p>
+  </section>
+</Pagina>

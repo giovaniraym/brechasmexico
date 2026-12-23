@@ -16,6 +16,7 @@
     "dev": "astro dev",
     "build": "astro check && astro build && node scripts/enlaces.mjs",
     "preview": "astro preview",
+    "cve": "node scripts/cve.mjs",
     "leyes": "node scripts/leyes.mjs",
     "test": "node --test pruebas/*.test.ts",
     "formato": "prettier --write .",

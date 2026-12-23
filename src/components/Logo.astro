@@ -1,0 +1,13 @@
+---
+// El logo de una tecnología de /cve/. Va sobre blanco también en modo oscuro, porque varios son negros.
+import { LOGOS } from '../data/logos';
+
+const { de } = Astro.props as { de: string };
+const [color, trazo] = LOGOS[de]!;
+---
+
+<span class="logo-marca" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill={color}>
+    <path d={trazo}></path>
+  </svg>
+</span>
