@@ -1,6 +1,6 @@
 # Las alertas por correo
 
-En `/tus-datos/`, quien marca sus instituciones puede dejar su correo. Cuando se registra un caso nuevo de alguna, le llega un aviso.
+En Mis empresas (`/tus-datos/`), quien marca sus instituciones puede dejar su correo. Cuando se registra un caso nuevo de alguna, le llega un aviso.
 
 ## Cómo funciona
 

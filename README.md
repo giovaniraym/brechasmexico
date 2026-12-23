@@ -16,7 +16,7 @@ Registro ciudadano de filtraciones de datos personales en México, caso por caso
 ## Qué hay aquí
 
 - **El registro:** casos e instituciones, con buscador y filtros. Los [criterios](https://brechasmexico.com/criterios/) explican cómo se revisa cada uno.
-- **Ayuda:** [quién tiene tus datos](https://brechasmexico.com/tus-datos/), [qué hacer](https://brechasmexico.com/guias/) si se filtró uno tuyo y un [blog](https://brechasmexico.com/blog/) sobre los engaños que se arman con ellos.
+- **Ayuda:** [Mis empresas](https://brechasmexico.com/tus-datos/), para ver en qué casos salen las que tienen tus datos, [qué hacer](https://brechasmexico.com/guias/) si se filtró uno tuyo y un [blog](https://brechasmexico.com/blog/) sobre los engaños que se arman con ellos.
 - **Alertas por correo:** marca tus instituciones y recibe un aviso cuando se registre un caso nuevo de alguna.
 - **Formularios:** para reportar, corregir o responder como entidad. Reportar no pide nombre ni correo.
 - **Un servidor MCP:** para preguntarle al registro desde Claude, ChatGPT u otro asistente.

@@ -1,11 +1,9 @@
 ---
-// Pedir avisos de los que están marcados en “¿Quién tiene tus datos?”. Lo mueve scripts/alertas.ts.
+// Pedir avisos de los que están marcados en “Mis empresas”. Lo mueve scripts/alertas.ts.
 import { ALERTAS_ABIERTAS, TURNSTILE_PRUEBA } from 'astro:env/server';
 import { SITIO } from '../config';
 import { TRAMPA } from '../lib/formularios';
 import { ruta } from '../lib/ruta';
-import { une } from '../lib/vistas';
-const { marcados } = Astro.props as { marcados: string[] };
 ---
 
 {ALERTAS_ABIERTAS && (
@@ -16,9 +14,7 @@ const { marcados } = Astro.props as { marcados: string[] };
       novalidate
     >
       <h2>Que te avisemos si sale un caso nuevo</h2>
-      <p id="avisar-de">
-        Te escribimos solo cuando registremos uno de <b>{une(marcados)}</b>.
-      </p>
+      <p id="avisar-de">Marca arriba al menos un nombre.</p>
       <div class="pide">
         <label class="oculto" for="correo-alertas">
           Tu correo
@@ -32,7 +28,9 @@ const { marcados } = Astro.props as { marcados: string[] };
           placeholder="tu@correo.com"
           required
         />
-        <button class="boton">Avisarme</button>
+        <button class="boton" disabled>
+          Avisarme
+        </button>
       </div>
       <div class="oculto" aria-hidden="true">
         <label>

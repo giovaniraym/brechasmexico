@@ -1,4 +1,4 @@
-// Los nombres que se pueden marcar en “¿Quién tiene tus datos?” y a qué casos les tocan. También lo usan las alertas.
+// Los nombres que se pueden marcar en “Mis empresas” y a qué casos les tocan. También lo usan las alertas.
 /** Nombres de uso diario, por tipo. Cada uno junta los casos donde aparece. */
 export const GRUPOS_DE_MARCAS: [string, [string, RegExp][]][] = [
   [
@@ -61,7 +61,6 @@ export const GRUPOS_DE_MARCAS: [string, [string, RegExp][]][] = [
 ];
 
 export const MARCAS = GRUPOS_DE_MARCAS.flatMap(([, l]) => l);
-export const MARCADOS = ['SAT', 'IMSS', 'INE'];
 
 type Suyas = (c: { entidad: string }) => string[];
 

@@ -1,4 +1,4 @@
-// “¿Quién tiene tus datos?”: los nombres para marcar y lo que sale al marcarlos. Se dibuja igual al compilar y en el navegador.
+// “Mis empresas”: los nombres para marcar y lo que sale al marcarlos. Se dibuja igual al compilar y en el navegador.
 import { masRepetidos, SELLO, sello, sellos } from './piezas';
 import { GRUPOS_DE_MARCAS, MARCAS } from './marcas';
 import { ruta } from './ruta';
@@ -16,7 +16,7 @@ import {
   type Breve,
 } from './vistas';
 
-export { MARCADOS, MARCAS } from './marcas';
+export { MARCAS } from './marcas';
 
 export const boton = (k: string, si: boolean) =>
   `<button class="ficha-quien" type="button" data-k="${esc(k)}" aria-pressed="${si}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${esc(k)}</button>`;

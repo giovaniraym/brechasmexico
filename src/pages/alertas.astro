@@ -5,11 +5,11 @@ import { SITIO } from '../config';
 import Pagina from '../layouts/Pagina.astro';
 import { ruta } from '../lib/ruta';
 
-// Si se cierran, los enlaces de quienes ya las tenían siguen sirviendo, pero en Tus datos ya no está el formulario.
+// Si se cierran, los enlaces de quienes ya las tenían siguen sirviendo, pero en Mis empresas ya no está el formulario.
 const pedir = ruta(ALERTAS_ABIERTAS ? '/tus-datos/#alertas' : '/tus-datos/');
 ---
 
-<Pagina lectura indexar={false} titulo="Tus alertas" regresa={['/tus-datos/', '¿Quién tiene tus datos?']}>
+<Pagina lectura indexar={false} titulo="Tus alertas" regresa={['/tus-datos/', 'Mis empresas']}>
   <section
     class="w tus-alertas"
     id="tus-alertas"

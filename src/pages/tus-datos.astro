@@ -1,20 +1,28 @@
 ---
+import { ALERTAS_ABIERTAS } from 'astro:env/server';
 import Alertas from '../components/Alertas.astro';
 import Pagina from '../layouts/Pagina.astro';
 import { GUIAS } from '../data/textos';
-import { enLista } from '../lib/marcador';
-import { enCorto, guiasPara, MARCADOS, muro, saldo, suyos } from '../lib/quienes';
+import { muro, saldo } from '../lib/quienes';
 import { ruta } from '../lib/ruta';
-
-const guias = guiasPara(suyos(MARCADOS, enLista));
 ---
 
 <Pagina
   lectura
-  titulo="¿Quién tiene tus datos?"
-  bajada="Marca a los que tengan los tuyos y mira en qué casos salen. Dejamos tres de ejemplo."
+  titulo="Mis empresas"
+  bajada="Marca las empresas e instituciones que tienen tus datos. Mira en qué casos salen y pide que te avisemos si hay uno nuevo."
 >
   <section class="w">
+    <p class="solo-aqui">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+        <use href="#i-criterios" />
+      </svg>
+      <span>
+        <b>Tu lista se guarda solo en este dispositivo.</b> No la recibimos
+        {ALERTAS_ABIERTAS && ', a menos que pidas los avisos por correo'}.{' '}
+        <a href={ruta('/privacidad/#dispositivo')}>Cómo funciona</a>
+      </span>
+    </p>
     <div class="quienes">
       <form class="otro" action={ruta('/casos/')}>
         <label class="oculto" for="mio">
@@ -24,28 +32,28 @@ const guias = guiasPara(suyos(MARCADOS, enLista));
         <button class="boton">Buscar en todos</button>
         <div id="hallados" aria-live="polite"></div>
       </form>
-      <div id="muro" set:html={muro(MARCADOS)} />
+      <div id="muro" set:html={muro([])} />
       <p class="pie-quienes">
         <span id="van" role="status">
-          {MARCADOS.length} marcados, {enCorto(MARCADOS, enLista)}
+          Ninguno marcado
         </span>
-        <button type="button" id="quitar">
-          Quitar todos
+        <button type="button" id="quitar" hidden>
+          Borrar mi lista
         </button>
       </p>
-      <a class="flota" id="flota" href="#saldo">
-        <span>Salen en {enCorto(MARCADOS, enLista)}</span>
+      <a class="flota" id="flota" href="#saldo" hidden>
+        <span></span>
         <i class="ic down"></i>
       </a>
     </div>
-    <Alertas marcados={MARCADOS} />
-    <div id="saldo" set:html={saldo(MARCADOS, enLista)} />
-    <section class="accion-caso" id="que-hacer">
+    <Alertas />
+    <div id="saldo" set:html={saldo([], [])} />
+    <section class="accion-caso" id="que-hacer" hidden>
       <h2>¿Te afecta?</h2>
       <p>Empieza por el dato que tenían de ti.</p>
       <ul>
         {Object.entries(GUIAS).map(([k, g]) => (
-          <li data-g={k} hidden={!guias.includes(k)} style={`order:${guias.indexOf(k)}`}>
+          <li data-g={k} hidden>
             <a href={ruta(`/guias/${k}/`)}>
               {g.c} <i class="ic"></i>
             </a>

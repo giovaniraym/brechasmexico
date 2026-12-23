@@ -19,7 +19,7 @@
   "shortcuts": [
     { "name": "Casos", "url": "/casos/", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
     {
-      "name": "¿Quién tiene tus datos?",
+      "name": "Mis empresas",
       "url": "/tus-datos/",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },

@@ -16,7 +16,7 @@ export const NAV = [
     'Para ti',
     [
       ['/guias/', 'Qué hacer', 'guia'],
-      ['/tus-datos/', 'Tus datos', 'credencial'],
+      ['/tus-datos/', 'Mis empresas', 'marcador'],
       ['/blog/', 'Blog', 'blog'],
       ['/conectar/', 'Conectar tu IA', 'conectar'],
     ],
@@ -53,7 +53,7 @@ export const PIE = [
     'Para ti',
     [
       ['/guias/', 'Qué hacer'],
-      ['/tus-datos/', '¿Quién tiene tus datos?'],
+      ['/tus-datos/', 'Mis empresas'],
       ['/blog/', 'Blog'],
       ['/conectar/', 'Conectar tu IA'],
       ['/app/', 'Descargar la app'],

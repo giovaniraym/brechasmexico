@@ -1,4 +1,19 @@
-/* ¿Quién tiene tus datos? */
+/* Mis empresas */
+.solo-aqui {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 26px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.solo-aqui svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+}
+
 .quienes {
   position: relative;
 }

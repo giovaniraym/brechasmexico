@@ -63,7 +63,7 @@ Los archivos que más se cambian:
 
 - `src/lib/esquema.ts`: qué campos tiene un caso y sus reglas.
 - `src/lib/agrupa.ts`: a qué institución se le anota cada caso.
-- `src/lib/marcas.ts`: los nombres que se pueden marcar en Tus datos y a qué casos les tocan.
+- `src/lib/marcas.ts`: los nombres que se pueden marcar en Mis empresas y a qué casos les tocan.
 - `src/lib/alertas.ts`: cómo se ve cada correo de las alertas.
 - `src/lib/formularios.ts`: los campos de los tres formularios.
 - `src/lib/tarjeta.ts`: la imagen que sale al compartir un enlace. Se dibuja al armar la web, una por caso y por institución.

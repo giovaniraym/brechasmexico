@@ -1,4 +1,4 @@
-// Las piezas que repiten los casos, las instituciones y “¿Quién tiene tus datos?”. No importa el registro completo.
+// Las piezas que repiten los casos, las instituciones y “Mis empresas”. No importa el registro completo.
 import { ruta } from './ruta';
 import { cuantosEn, esc, NOMBRE_ESTADO, slug } from './vistas';
 

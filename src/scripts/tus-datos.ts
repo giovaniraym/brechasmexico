@@ -1,13 +1,29 @@
-// La página ya viene dibujada. Esto solo la mueve cuando alguien marca o busca.
-import { boton, enCorto, guiasPara, MARCADOS, MARCAS, muro, saldo, suyos } from '../lib/quienes';
+// “Mis empresas”. La lista se guarda en el navegador y no sale de ahí, salvo que alguien pida alertas.
+import { boton, enCorto, guiasPara, MARCAS, muro, saldo, suyos } from '../lib/quienes';
 import { llano } from '../lib/vistas';
 import { avisaDe } from './alertas';
 import { $, conCasos } from './casos';
 
 const mio = $<HTMLInputElement>('mio');
-const marcados = new Set(MARCADOS);
+const GUARDADA = 'mis-empresas';
+const marcados = new Set(lee());
 
-avisaDe(MARCADOS);
+function lee(): string[] {
+  try {
+    const l: unknown = JSON.parse(localStorage.getItem(GUARDADA) ?? '[]');
+    return Array.isArray(l) ? l.filter((k): k is string => typeof k === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+function guarda() {
+  try {
+    if (marcados.size) localStorage.setItem(GUARDADA, JSON.stringify([...marcados]));
+    else localStorage.removeItem(GUARDADA);
+  } catch {
+    /* Sin permiso para guardar, la lista dura lo que la página abierta. */
+  }
+}
 
 const dibujaSaldo = () => {
   const l = [...marcados];
@@ -63,6 +79,7 @@ for (const id of ['muro', 'hallados']) {
     const si = !marcados.has(k);
     if (si) marcados.add(k);
     else marcados.delete(k);
+    guarda();
     if (id === 'hallados' || !MARCAS.some(([m]) => m === k)) dibujaMuro(id === 'muro' ? k : undefined);
     b.setAttribute('aria-pressed', String(si));
     if (id === 'muro') dibujaHallados();
@@ -74,8 +91,25 @@ mio.addEventListener('input', dibujaHallados);
 
 $('quitar').addEventListener('click', () => {
   marcados.clear();
+  guarda();
   dibujaMuro();
   dibujaHallados();
   dibujaSaldo();
   mio.focus({ preventScroll: true });
 });
+
+avisaDe([...marcados]);
+if (marcados.size) {
+  dibujaMuro();
+  conCasos((casos) => {
+    // Un nombre guardado que ya no está en el registro se quita.
+    const hay = new Set([...MARCAS.map(([k]) => k), ...casos.map((c) => c.entidad)]);
+    const sobran = [...marcados].filter((k) => !hay.has(k));
+    if (sobran.length) {
+      for (const k of sobran) marcados.delete(k);
+      guarda();
+      dibujaMuro();
+    }
+    dibujaSaldo();
+  }, 'saldo');
+}
