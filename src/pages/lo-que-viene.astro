@@ -1,6 +1,6 @@
 ---
 import Fallas from '../components/Fallas.astro';
-import { A_ESTE_RITMO, PRACTICAS, TOTALES } from '../data/cve';
+import { A_ESTE_RITMO, CORTE, PRACTICAS, TOTALES } from '../data/cve';
 import Pagina from '../layouts/Pagina.astro';
 import { conEnlaces, numero } from '../lib/datos';
 import { ruta } from '../lib/ruta';
@@ -115,7 +115,8 @@ const [antes, ahora] = TOTALES.slice(-2).map(([, n]) => n) as [number, number];
       <h2>Cómo hicimos la cuenta</h2>
       <p>
         Contamos las fallas de la <a href="https://nvd.nist.gov/">base del NIST</a> por fecha de publicación,
-        sin las rechazadas. Para estimar diciembre completo, extendimos a 31 días el ritmo de los primeros 22.
+        sin las rechazadas. Para estimar diciembre completo, extendimos a 31 días el ritmo de los primeros{' '}
+        {Number(CORTE.slice(8))}.
       </p>
       <p>
         Si todo 2027 siguiera el ritmo de octubre a diciembre, serían {numero(A_ESTE_RITMO)}. Es una cuenta

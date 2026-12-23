@@ -1,0 +1,70 @@
+---
+// Una barra por mes, con el total de cada año abajo. Se recorre con el cursor, el dedo o las flechas.
+import { numero } from '../lib/datos';
+
+interface Props {
+  /** Por año, de enero a diciembre. El último puede ir a medias. */
+  datos: [string, number[]][];
+  etiqueta: string;
+  /** Lo que se cuenta, en plural. */
+  unidad: string;
+}
+
+const { datos, etiqueta, unidad } = Astro.props;
+const meses = datos.flatMap(([a, l]) =>
+  l.map((n, i) => ({ mes: `${a}-${String(i + 1).padStart(2, '0')}`, n })),
+);
+const tope = Math.max(...meses.map((m) => m.n));
+const pico = meses.findIndex((m) => m.n === tope);
+const ultimo = datos.at(-1)![0];
+
+/** De dos a cuatro líneas, en números redondos. */
+const base = 10 ** Math.floor(Math.log10(tope));
+const paso = [0.2, 0.5, 1, 2, 5].map((k) => k * base).find((p) => tope / p <= 4)!;
+const lineas = Array.from({ length: Math.floor(tope / paso) }, (_, i) => (i + 1) * paso);
+const parte = (n: number) => `${((n / meses.length) * 100).toFixed(3)}%`;
+---
+
+<div
+  class="por-mes"
+  tabindex="0"
+  role="group"
+  aria-label={`${etiqueta}. Usa las flechas para recorrer los meses.`}
+  data-unidad={unidad}
+>
+  <div class="barras" aria-hidden="true">
+    {lineas.map((n) => (
+      <span class="linea" style={`--h:${n / tope}`}>
+        {numero(n)}
+      </span>
+    ))}
+    {/* En SVG, porque en celular el navegador redondea los anchos y junta unas barras sí y otras no. */}
+    <svg width="100%" height="100%">
+      {meses.map(({ mes, n }, i) => (
+        <rect
+          class:list={{ este: mes.startsWith(ultimo) }}
+          x={parte(i + 0.14)}
+          y={`${((1 - n / tope) * 100).toFixed(2)}%`}
+          width={parte(0.72)}
+          height="110%"
+          data-mes={mes}
+          data-n={n}
+        />
+      ))}
+    </svg>
+    <b class="pico" style={`--x:${(pico + 1) / meses.length}`}>
+      {numero(tope)}
+    </b>
+  </div>
+  <ol class="anios">
+    {datos.map(([a, l]) => (
+      <li style={`--n:${l.length}`}>
+        <b>{a}</b> {numero(l.reduce((s, n) => s + n, 0))}
+      </li>
+    ))}
+  </ol>
+  <output hidden></output>
+</div>
+<script>
+  import '../scripts/por-mes';
+</script>

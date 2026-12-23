@@ -6,6 +6,7 @@
 @import './acomodo.css'; /* Encabezado, portada, registro, fichas y pie. Adaptado de brechas.es */
 @import './indice.css'; /* El menú a la izquierda y las listas compactas */
 @import './lo-que-viene.css';
+@import './cve.css';
 @import './caso.css';
 @import './institucion.css';
 @import './menu.css';
