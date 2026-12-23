@@ -2,6 +2,7 @@
 // El pie: los enlaces, el crédito y las licencias.
 import { SITIO } from '../config';
 import { PIE } from '../data/menu';
+import { PAISES } from '../data/paises';
 import { oculta } from '../lib/menu';
 import { ruta } from '../lib/ruta';
 import Correo from './Correo.astro';
@@ -45,6 +46,21 @@ const aqui = Astro.url.pathname;
         </div>
       ))}
     </nav>
+    <div class="paises">
+      <b id="paises">En otros países</b>
+      <ul aria-labelledby="paises">
+        {PAISES.map((p) => (
+          <li>
+            <a href={p.url}>
+              <svg viewBox="0 0 18 12" aria-hidden="true" set:html={p.bandera} />
+              <span>
+                {p.pais} <small>{p.nombre}</small>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
     <div class="credito">
       <p>
         La iniciativa la empezó midudev en España con <a href="https://brechas.es">brechas.es</a>, de{' '}

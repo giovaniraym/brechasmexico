@@ -1268,6 +1268,43 @@ footer nav a[aria-current] {
   color: var(--tinta);
 }
 
+.paises {
+  grid-column: 1/-1;
+}
+
+.paises b {
+  color: var(--tinta);
+  font-weight: 650;
+}
+
+.paises ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin-top: 8px;
+}
+
+.paises a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  text-decoration: none;
+}
+
+.paises svg {
+  flex: none;
+  width: 21px;
+  height: 14px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--linea);
+}
+
+.paises small {
+  margin-left: 4px;
+  font-size: 14px;
+}
+
 .credito {
   grid-column: 1/-1;
   font-size: 14px;
