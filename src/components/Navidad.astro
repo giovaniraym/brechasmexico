@@ -1,0 +1,243 @@
+---
+// La Navidad de la portada: nieve, luces y el gorro de la huella. Sale sola del 1 de diciembre al 6 de enero.
+// Este componente va en <head>, con parte="fecha", para que no parpadee, y al inicio de la portada.
+interface Props {
+  parte: 'fecha' | 'adornos';
+}
+
+const { parte } = Astro.props;
+const FOCOS = [
+  [20, 21],
+  [60, 29],
+  [100, 29],
+  [140, 21],
+];
+---
+
+{parte === 'fecha' && <script is:inline>
+  {
+    const hoy = new Date();
+    if (hoy.getMonth() === 11 || (hoy.getMonth() === 0 && hoy.getDate() <= 6)) {
+      let quitada;
+      try {
+        quitada = localStorage.getItem('navidad') === 'no';
+      } catch {}
+      document.documentElement.dataset.navidad = quitada ? 'no' : 'si';
+    }
+  }
+</script>}
+{parte === 'adornos' && (
+  <>
+    <canvas id="nieve" aria-hidden="true" />
+    <div class="luces" aria-hidden="true">
+      {Array.from({ length: 16 }, () => (
+        <svg viewBox="0 0 160 48">
+          <path d="M0 6Q80 38 160 6" />
+          {FOCOS.map(([x, y]) => (
+            <g>
+              <rect class="casquillo" x={x! - 3} y={y! - 6} width="6" height="6" />
+              <rect class="foco" x={x! - 5} y={y} width="10" height="13" rx="2" />
+            </g>
+          ))}
+        </svg>
+      ))}
+    </div>
+    <button id="quita-navidad" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5" />
+      </svg>
+      <span>Quitar los adornos</span>
+    </button>
+    <script>
+      import '../scripts/navidad';
+    </script>
+  </>
+)}
+
+<style is:global>
+  #nieve,
+  .luces,
+  #quita-navidad,
+  .gorro {
+    display: none;
+  }
+
+  :root {
+    --nieve: #a9bccb;
+  }
+
+  :root[data-theme='dark'] {
+    --nieve: #e8eef3;
+  }
+
+  [data-navidad='si'] #nieve {
+    display: block;
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  [data-navidad='si'] .luces {
+    display: flex;
+    overflow: hidden;
+    height: 48px;
+    pointer-events: none;
+  }
+
+  .luces svg {
+    flex: none;
+    width: 160px;
+    height: 48px;
+  }
+
+  .luces path {
+    fill: none;
+    stroke: var(--suave);
+    stroke-width: 1.5;
+  }
+
+  .luces .casquillo {
+    fill: var(--suave);
+  }
+
+  .luces g {
+    --luz: #d92d2d;
+  }
+
+  .luces g:nth-of-type(4n + 2) {
+    --luz: var(--mapa);
+  }
+
+  .luces g:nth-of-type(4n + 3) {
+    --luz: #f0b429;
+  }
+
+  .luces g:nth-of-type(4n + 4) {
+    --luz: #2f7fd6;
+  }
+
+  .luces .foco {
+    fill: var(--luz);
+  }
+
+  [data-theme='dark'] .luces .foco {
+    filter: drop-shadow(0 0 4px var(--luz));
+  }
+
+  .hu {
+    overflow: visible;
+  }
+
+  [data-navidad='si'] .gorro {
+    display: block;
+  }
+
+  .hu .gorro path {
+    fill: #d92d2d;
+    stroke: none;
+    animation: none;
+  }
+
+  .hu .gorro .borde {
+    fill: none;
+    stroke: #e6ebef;
+    stroke-width: 30;
+    stroke-linecap: round;
+  }
+
+  .gorro circle {
+    fill: #e6ebef;
+  }
+
+  [data-theme='dark'] .gorro .borde {
+    stroke: #fff;
+  }
+
+  [data-theme='dark'] .gorro circle {
+    fill: #fff;
+  }
+
+  /* En la portada, el gorro necesita aire arriba. */
+  [data-navidad='si'] .intro {
+    padding-top: 52px;
+  }
+
+  [data-navidad] #quita-navidad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    z-index: 3;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    min-height: 44px;
+    padding: 0 16px 0 12px;
+    border: 1px solid var(--linea);
+    border-radius: 22px;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  #quita-navidad:hover {
+    background: var(--placa);
+  }
+
+  #quita-navidad svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* En el celular solo queda el copo, para no tapar la lista. */
+  @media (max-width: 760px) {
+    [data-navidad] #quita-navidad {
+      justify-content: center;
+      width: 44px;
+      padding: 0;
+    }
+
+    #quita-navidad span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .luces .foco {
+      animation: foco 2.4s ease-in-out infinite alternate;
+    }
+
+    .luces g:nth-of-type(even) .foco {
+      animation-delay: -2.4s;
+    }
+
+    .hu .gorro {
+      animation: gorro 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 1.5s backwards;
+    }
+  }
+
+  @keyframes foco {
+    from {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes gorro {
+    from {
+      transform: translateY(-70px);
+      opacity: 0;
+    }
+  }
+</style>

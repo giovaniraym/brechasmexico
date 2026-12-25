@@ -2,6 +2,7 @@
 import Buscador from '../components/Buscador.astro';
 import Graves from '../components/Graves.astro';
 import HuellaAnimada from '../components/HuellaAnimada.astro';
+import Navidad from '../components/Navidad.astro';
 import Base from '../layouts/Base.astro';
 import { casos, recientes } from '../lib/datos';
 import { breve } from '../lib/marcador';
@@ -10,6 +11,8 @@ import { item } from '../lib/vistas';
 ---
 
 <Base>
+  <Navidad slot="head" parte="fecha" />
+  <Navidad parte="adornos" />
   <div class="w intro">
     <HuellaAnimada />
     <h1>
