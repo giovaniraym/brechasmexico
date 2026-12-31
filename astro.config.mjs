@@ -12,8 +12,11 @@ const datos = fileURLToPath(new URL(completos ? 'datos' : 'datos-muestra', impor
 export default defineConfig({
   site: SITIO.url,
   trailingSlash: 'always',
-  // Un caso que cambió de dirección: la anterior y la nueva.
-  redirects: { '/caso/hcg-pacientes-2026/': '/caso/hcg-pacientes-2025/' },
+  // Casos que cambiaron de dirección: la anterior y la nueva.
+  redirects: {
+    '/caso/hcg-pacientes-2026/': '/caso/hcg-pacientes-2025/',
+    '/caso/leon-2026/': '/caso/leon-sac-2026/',
+  },
   integrations: [
     sitemap({
       filter: (p) => !/\/(supuestos|sin-conexion|alertas|cifras-oficiales|lo-que-viene)\/$/.test(p),
