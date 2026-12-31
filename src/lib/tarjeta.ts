@@ -111,6 +111,23 @@ export function portada() {
   );
 }
 
+/** La del informe del año. También es la imagen que se descarga. */
+export function tarjetaInforme(anio: string, total: number, cifras: [number, string][]) {
+  const [a, b] = ['Las filtraciones', `de ${anio}`] as const;
+  const grande = 92;
+  let s = `${marca}<rect x="${MARGEN - 14}" y="${330 - 84}" width="${mide(b, grande, 600) + 28}" height="110" fill="#8fe5b0"/>`;
+  s += texto(a, MARGEN, 224, grande) + texto(b, MARGEN, 330, grande);
+  s += texto(`${total} casos con datos personales en México`, MARGEN, 408, 34, { peso: 400, color: SUAVE });
+  cifras.forEach(([n, que], i) => {
+    const x = MARGEN + i * 262;
+    s += texto(String(n), x, 512, 72);
+    renglones(que, 24, 236, 400).forEach((r, j) => {
+      s += texto(r, x, 548 + j * 30, 24, { peso: 400, color: SUAVE });
+    });
+  });
+  return lienzo(s + huella(880, 130, 240));
+}
+
 export interface TarjetaCaso {
   entidad: string;
   titulo: string;

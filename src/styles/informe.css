@@ -1,0 +1,828 @@
+/*
+ * El informe del año, en /2026/. Solo lo carga esa página.
+ * Sin JavaScript y al imprimir, las páginas van una debajo de otra.
+ */
+#informe {
+  --f: var(--fondo);
+  --t: var(--tinta);
+  --s: var(--suave);
+  --a: var(--mapa);
+  --tenue: color-mix(in srgb, var(--t) 16%, var(--f));
+  min-height: 100dvh;
+  background: var(--f);
+  color: var(--t);
+  line-height: 1.45;
+}
+
+#informe[data-lamina='mes-a-mes'] {
+  --f: var(--m);
+  --s: var(--t);
+  --a: var(--t);
+  --tenue: color-mix(in srgb, var(--t) 30%, var(--f));
+}
+
+#informe[data-lamina='pruebas'] {
+  --f: var(--placa);
+}
+
+#informe[data-lamina='datos'] {
+  --f: var(--ambar);
+  --s: var(--t);
+  --a: var(--t);
+  --tenue: color-mix(in srgb, var(--t) 17%, var(--f));
+}
+
+#informe[data-lamina='aviso'] {
+  --f: #0b7443;
+  --t: #fff;
+  --s: #fff;
+  --a: #fff;
+  --tenue: #2f8f62;
+}
+
+#informe[data-lamina='despues'] {
+  --f: #111;
+  --t: #fff;
+  --s: #b4b4b4;
+  --a: #2cc17c;
+  --tenue: #3d3d3d;
+}
+
+#informe h1,
+#informe h2 {
+  margin: 0;
+  font-size: clamp(38px, 5.6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  outline: 0;
+}
+
+#informe mark {
+  display: inline-block;
+  padding: 0 0.12em 0.05em;
+  margin-left: -0.12em;
+  border-radius: 0.08em;
+  background: var(--m);
+  color: inherit;
+}
+
+#informe .lead {
+  font-size: clamp(17px, 1.6vw, 21px);
+  max-width: 30em;
+}
+
+#informe .aclara {
+  color: var(--s);
+  font-size: 14px;
+  max-width: 34em;
+}
+
+#informe .boton {
+  gap: 10px;
+  margin: 0;
+  background: var(--t);
+  color: var(--f);
+  border-radius: 24px;
+}
+
+#informe .subrayado {
+  color: inherit;
+}
+
+.cifra-anual {
+  max-width: 22em;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.25;
+}
+
+.cifra-anual > b {
+  display: block;
+  font-size: clamp(76px, min(11vw, 19vh), 160px);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.arriba,
+.abajo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+.arriba {
+  height: 72px;
+}
+
+.arriba .marca {
+  margin-right: auto;
+  color: inherit;
+}
+
+.redondo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 22px;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.redondo.solo {
+  padding: 0;
+  flex: none;
+}
+
+.redondo.lleno {
+  background: var(--t);
+  color: var(--f);
+  border-color: transparent;
+}
+
+.redondo:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#luego.fin .ic {
+  rotate: 180deg;
+}
+
+#informe :focus-visible {
+  outline-color: var(--t);
+}
+
+.lamina {
+  display: grid;
+  gap: clamp(20px, 4vw, 64px);
+  padding: 24px clamp(20px, 4vw, 56px);
+}
+
+.dice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.arte p {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.arte p b {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  margin-right: 4px;
+}
+
+.arte p small {
+  display: block;
+  color: var(--s);
+  font-size: 13px;
+}
+
+/* Los tres cuadros de la huella los sustituyen los casos. */
+.lamina .hu {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+}
+
+.lamina .hu rect {
+  display: none;
+}
+
+.elige-dato {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 34em;
+}
+
+.elige-dato button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--t) 40%, transparent);
+  border-radius: 20px;
+  font-size: 15px;
+}
+
+.elige-dato [aria-pressed='true'] {
+  background: var(--t);
+  color: var(--f);
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+}
+
+.columnas button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.columnas .caja {
+  width: 78%;
+  margin-bottom: 8px;
+}
+
+.columnas b {
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.columnas small {
+  font-size: 13px;
+}
+
+.mapa-anual {
+  width: 100%;
+}
+
+.mapa-anual path {
+  fill: color-mix(in oklab, var(--a) var(--p), var(--placa));
+  stroke: var(--f);
+  stroke-width: 1;
+}
+
+.fuera-mapa {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.acciones-cierre {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.acciones-cierre .boton {
+  margin-bottom: 6px;
+}
+
+html:not(.con-js) :is(.abajo, .solo-js, #comparte, .cambia-tema) {
+  display: none;
+}
+
+/* Los casos y las fuentes */
+#indice {
+  width: min(760px, calc(100% - 24px));
+  max-height: 88dvh;
+  padding: 0 28px 32px;
+  border-radius: 12px;
+  overflow: auto;
+  line-height: 1.5;
+}
+
+.cabeza-indice {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 10px;
+  background: var(--fondo);
+}
+
+.cabeza-indice h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+#indice p {
+  margin-bottom: 12px;
+}
+
+#indice .aclara {
+  color: var(--suave);
+  font-size: 14px;
+}
+
+#indice h3 {
+  margin-top: 24px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--tinta);
+  font-size: 18px;
+}
+
+#indice h3 small {
+  color: var(--suave);
+  font-weight: 400;
+}
+
+#indice ul {
+  columns: 2 260px;
+  column-gap: 32px;
+}
+
+#indice li {
+  break-inside: avoid;
+}
+
+#indice li a {
+  display: block;
+  padding: 7px 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* De qué caso es un cuadro */
+#cual {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 24px));
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  box-shadow: 0 0 0 1px #fff3;
+  font-size: 14px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+#cual.fija {
+  pointer-events: auto;
+}
+
+#cual b {
+  font-size: 16px;
+}
+
+#cual small {
+  color: #b4b4b4;
+}
+
+#cual a {
+  padding: 8px 0 2px;
+  font-weight: 600;
+}
+
+#cuadros {
+  display: none;
+}
+
+@media screen {
+  .con-js body.pantalla {
+    overflow: hidden;
+  }
+
+  .con-js #informe {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    transition: background-color 0.7s;
+  }
+
+  .con-js .arriba {
+    grid-row: 1;
+  }
+
+  .con-js .abajo {
+    position: relative;
+    z-index: 3;
+    grid-row: 3;
+    height: calc(76px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .con-js .lamina,
+  .con-js #cuadros {
+    display: grid;
+    grid-area: 2/1;
+  }
+
+  .con-js .lamina {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding-block: 8px;
+    overflow: hidden auto;
+    visibility: hidden;
+  }
+
+  .con-js .lamina.aqui {
+    visibility: visible;
+  }
+
+  .con-js .arte {
+    height: 100%;
+    max-height: 600px;
+    min-height: 0;
+  }
+
+  /* La capa solo recibe el toque en los cuadros. */
+  .con-js #cuadros {
+    position: relative;
+    z-index: 2;
+    display: block;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  #cuadros i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    background: var(--c, var(--a));
+    transform-origin: 0 0;
+    transition:
+      transform 0.95s cubic-bezier(0.6, 0, 0.12, 1) calc(var(--r) * 0.38s),
+      background-color 0.6s calc(var(--r) * 0.3s),
+      opacity 0.35s;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  #cuadros.de-golpe i {
+    transition: none;
+  }
+
+  #cuadros [data-k='tenue'] {
+    --c: var(--tenue);
+  }
+
+  #cuadros [data-k='confirmada'] {
+    --c: var(--mapa);
+  }
+
+  #cuadros [data-k='documentada'] {
+    --c: color-mix(in srgb, var(--mapa) 48%, var(--f));
+  }
+
+  #cuadros [data-k='presunta'] {
+    --c: #e3b019;
+  }
+
+  #cuadros [data-k='disputada'] {
+    --c: var(--di);
+  }
+
+  #cuadros [data-k='nada'],
+  #cuadros [data-k='dentro'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #cuadros [data-k='dentro'] {
+    transition:
+      transform 0.95s cubic-bezier(0.6, 0, 0.12, 1) calc(var(--r) * 0.38s),
+      opacity 0.25s calc(0.8s + var(--r) * 0.38s);
+  }
+
+  #cuadros .este {
+    outline: 5px solid var(--t);
+  }
+
+  /* Cada caja ocupa lo que sobra y los cuadros se miden con ella. */
+  .con-js .columnas button {
+    height: 100%;
+  }
+
+  .con-js .caja {
+    flex: 1;
+    min-height: 0;
+  }
+
+  #informe .columnas button {
+    color: inherit;
+  }
+
+  .columnas [aria-pressed='true'] small {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .con-js .arte[data-modo='dato'] {
+    display: flex;
+  }
+
+  .con-js .cuatro {
+    display: grid;
+    grid-template: 1fr 1fr/1fr 1fr;
+    gap: 24px 32px;
+  }
+
+  .con-js .cuatro > div,
+  .con-js .franjas,
+  .con-js .franjas > div,
+  .con-js .dos-grupos,
+  .con-js .dos-grupos > div,
+  .con-js .lugares,
+  .con-js .fuera-mapa > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+
+  .con-js .franjas,
+  .con-js .dos-grupos {
+    gap: 22px;
+  }
+
+  .con-js .franjas > div {
+    flex: var(--n) 1 64px;
+  }
+
+  .con-js .dos-grupos > div {
+    flex: 1 1 0;
+  }
+
+  .con-js .dos-grupos > .resto {
+    flex-grow: 2.6;
+  }
+
+  .con-js .mapa-anual {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .con-js .fuera-mapa {
+    flex: 0 0 22%;
+    min-height: 88px;
+  }
+
+  /* El mapa se llena cuando llegan los cuadros. */
+  .con-js .mapa-anual path {
+    fill: var(--placa);
+    transition: fill 0.2s;
+  }
+
+  .con-js .aqui .mapa-anual path {
+    fill: color-mix(in oklab, var(--a) var(--p), var(--placa));
+    transition: fill 0.7s 0.75s;
+  }
+
+  .con-js .arte[data-modo='suelta'] .hu {
+    width: min(62%, 58vh);
+  }
+
+  .con-js .arte[data-modo='huella'] {
+    display: grid;
+    place-items: center;
+  }
+
+  .con-js .arte[data-modo='huella'] .hu {
+    width: min(86%, 62vh);
+    max-width: none;
+    visibility: hidden;
+  }
+
+  .abre-indice {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .abajo ol {
+    display: flex;
+    flex: 1;
+    gap: 6px;
+    margin: 0 clamp(8px, 3vw, 40px);
+  }
+
+  .abajo li {
+    flex: 1;
+  }
+
+  .abajo li a {
+    display: block;
+    padding: 20px 0;
+  }
+
+  .abajo li a::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: currentColor;
+    opacity: 0.25;
+    transition: opacity 0.3s;
+  }
+
+  .abajo li .vista::before {
+    opacity: 1;
+  }
+
+  .cuenta {
+    min-width: 3.2em;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cuenta b {
+    font-weight: 500;
+  }
+
+  #reproduce[aria-pressed='true'] .de-sigue,
+  #reproduce[aria-pressed='false'] .de-pausa {
+    display: none;
+  }
+
+  .pantalla .es-muestra {
+    position: fixed;
+    z-index: 4;
+    inset: auto 0 76px;
+    margin: 0;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .aqui .dice > * {
+    animation: entra 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+
+  .aqui .dice > :nth-child(2) {
+    animation-delay: 0.09s;
+  }
+
+  .aqui .dice > :nth-child(3) {
+    animation-delay: 0.18s;
+  }
+
+  .aqui .dice > :nth-child(n + 4) {
+    animation-delay: 0.27s;
+  }
+
+  .aqui .arte :is(p, .columnas b, .columnas small) {
+    animation: aparece 0.5s 0.55s backwards;
+  }
+
+  @keyframes entra {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
+
+  @keyframes aparece {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media screen and (max-width: 800px) {
+  #informe h1,
+  #informe h2 {
+    font-size: clamp(34px, 10.5vw, 52px);
+  }
+
+  .cifra-anual > b {
+    font-size: clamp(64px, 20vw, 96px);
+  }
+
+  .arriba {
+    height: 60px;
+  }
+
+  .arriba .redondo {
+    width: 44px;
+    padding: 0;
+  }
+
+  .arriba .redondo span {
+    display: none;
+  }
+
+  .con-js .lamina {
+    grid-template: auto minmax(230px, 1fr) / minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .dice {
+    gap: 12px;
+  }
+
+  .con-js .arte {
+    max-height: none;
+  }
+
+  .columnas {
+    gap: 2px;
+  }
+
+  .columnas b {
+    font-size: 14px;
+  }
+
+  .columnas small {
+    font-size: 11px;
+  }
+
+  .con-js .cuatro {
+    gap: 14px 20px;
+  }
+
+  .con-js .franjas,
+  .con-js .dos-grupos {
+    gap: 12px;
+  }
+
+  .arte p {
+    font-size: 14px;
+  }
+
+  .arte p small {
+    display: none;
+  }
+
+  .elige-dato button {
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 14px;
+  }
+
+  .elige-dato {
+    gap: 6px;
+  }
+
+  .con-js .abajo {
+    flex-wrap: wrap;
+    row-gap: 0;
+    height: auto;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .abajo ol {
+    flex: 1 0 100%;
+    order: -1;
+    margin: 0;
+  }
+
+  .abajo li a {
+    padding: 14px 0 12px;
+  }
+
+  .abre-indice {
+    margin-right: auto;
+  }
+
+  .abre-indice .y-fuentes {
+    display: none;
+  }
+
+  .con-js .arte[data-modo='suelta'] .hu {
+    width: min(60%, 26vh);
+  }
+
+  .con-js .arte[data-modo='huella'] .hu {
+    width: min(80%, 34vh);
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .arriba {
+    gap: 6px;
+  }
+
+  .arriba .marca {
+    gap: 7px;
+    font-size: 16px;
+  }
+}
+
+@media print {
+  .arriba .redondo,
+  .cambia-tema,
+  .abajo,
+  .solo-js,
+  .boton {
+    display: none;
+  }
+
+  .lamina {
+    break-inside: avoid;
+  }
+}

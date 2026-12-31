@@ -24,6 +24,8 @@ interface Props {
   lectura?: boolean;
   /** El blog va a todo lo ancho, con su propio encabezado en lugar del menú. */
   blog?: boolean;
+  /** Ocupa toda la pantalla y trae sus propios controles: sin menú ni pie. */
+  pantalla?: boolean;
 }
 
 const {
@@ -35,6 +37,7 @@ const {
   tipo = 'website',
   lectura = false,
   blog = false,
+  pantalla = false,
 } = Astro.props;
 
 const t = titulo ? `${titulo} · ${SITIO.nombre}` : `${SITIO.nombre}: quién tiene tus datos y qué se filtró`;
@@ -97,12 +100,12 @@ const canonica = new URL(Astro.url.pathname, Astro.site).href;
     )}
     <slot name="head" />
   </head>
-  <body class:list={{ blog }}>
+  <body class:list={{ blog, pantalla }}>
     <a class="salto" href="#contenido">
       Ir al contenido
     </a>
     <Trazos />
-    {blog ? <EncabezadoBlog /> : <Encabezado />}
+    {!pantalla && (blog ? <EncabezadoBlog /> : <Encabezado />)}
     <main id="contenido" class:list={{ lectura }}>
       {muestra && (
         <p class="es-muestra">
@@ -112,7 +115,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site).href;
       )}
       <slot />
     </main>
-    <Pie />
+    {!pantalla && <Pie />}
     <dialog id="glosa"></dialog>
     <Glosario />
     <script>

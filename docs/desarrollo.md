@@ -68,6 +68,7 @@ Los archivos que más se cambian:
 - `src/lib/formularios.ts`: los campos de los tres formularios.
 - `src/lib/tarjeta.ts`: la imagen que sale al compartir un enlace. Se dibuja al armar la web, una por caso y por institución.
 - `src/lib/vistas.ts`: lo que se dibuja igual al compilar y en el navegador. Al empezar un año, agrégalo a `ANIOS`.
+- `src/lib/informe.ts`: las cifras de `/2026/`, el informe del año. Los cuadros los mueve `src/scripts/informe.ts` y dónde va cada uno se calcula en `src/lib/cuadros.ts`.
 - `src/data/menu.ts`: los enlaces del menú y del pie.
 - `src/data/frases.ts`: lo que se exige. Sus cifras se calculan solas.
 - `src/data/palabras.ts`: las palabras con explicación y quién es la autoridad.

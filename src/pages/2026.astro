@@ -1,0 +1,463 @@
+---
+// El informe del año, por páginas. Cada caso es un cuadro que se acomoda distinto en cada una.
+// La idea de contarlo por páginas es de brechas.es/2026/. Los cuadros los mueve scripts/informe.ts.
+import '../styles/informe.css';
+import Huella from '../components/Huella.astro';
+import HuellaAnimada from '../components/HuellaAnimada.astro';
+import Tema from '../components/Tema.astro';
+import { SITIO } from '../config';
+import { CONTORNOS, MARCO } from '../data/mapa';
+import Base from '../layouts/Base.astro';
+import { actualizado, casosN, enScript, fecha, mayuscula, slug } from '../lib/datos';
+import {
+  ANIO,
+  aparte,
+  avisaron,
+  casos,
+  cuadros,
+  datos,
+  firmes,
+  investigados,
+  lugares,
+  mayor,
+  meses,
+  pruebas,
+  quienes,
+  sancionados,
+} from '../lib/informe';
+import { ruta } from '../lib/ruta';
+import { une } from '../lib/vistas';
+
+const total = casos.length;
+const corte = fecha(actualizado, 'dia', true);
+const url = `${SITIO.url}/${ANIO}/`;
+const imagen = ruta(`/og/${ANIO}.png`);
+const [primero, segundo] = quienes as [(typeof quienes)[0], (typeof quienes)[0]];
+
+const topeEstado = Math.max(1, ...lugares.estados.values());
+const conMas = [...lugares.estados].filter(([, n]) => n === topeEstado).map(([e]) => e);
+const tono = (n: number) => (n ? Math.round(20 + 80 * (n / topeEstado)) : 0);
+
+const PAGINAS = [
+  ['portada', 'Portada'],
+  ['mes-a-mes', 'Mes a mes'],
+  ['quien', 'De quién eran los datos'],
+  ['pruebas', 'Qué tan probado está'],
+  ['datos', 'Qué salió'],
+  ['lugares', 'Dónde'],
+  ['aviso', 'Si avisaron'],
+  ['despues', 'Qué pasó después'],
+  ['cierre', 'Y los tuyos'],
+] as const;
+
+const porMes = meses
+  .map((m, i) => ({ ...m, casos: cuadros.filter((c) => c.mes === String(i + 1)) }))
+  .filter((m) => m.n);
+---
+
+<Base
+  pantalla
+  titulo={`Las filtraciones de ${ANIO} en México`}
+  descripcion={`${total} casos con datos personales en ${ANIO}: de quién eran, qué salió, qué tan probado está y en cuántos consta que avisaron a las personas.`}
+  imagen={imagen}
+  imagenDice={`Las filtraciones de ${ANIO}: ${total} casos con datos personales en México. Brechas México`}
+>
+  <script is:inline>
+    document.documentElement.classList.add('con-js');
+  </script>
+  <div id="informe" data-lamina="portada">
+    <div class="arriba">
+      <a class="marca" href={ruta('/')}>
+        <Huella />
+        {SITIO.nombre}
+      </a>
+      <Tema />
+      <button class="redondo" id="comparte" type="button" data-url={url}>
+        <svg class="i" aria-hidden="true">
+          <use href="#i-comparte"></use>
+        </svg>
+        <span>Compartir</span>
+      </button>
+      <a class="redondo solo" href={ruta('/')} aria-label="Salir del informe">
+        <svg class="i" aria-hidden="true">
+          <use href="#i-cerrar"></use>
+        </svg>
+      </a>
+    </div>
+
+    <div id="cuadros" aria-hidden="true"></div>
+
+    <section class="lamina" id="portada" aria-labelledby="t-portada">
+      <div class="dice">
+        <h1 id="t-portada" tabindex="-1">
+          Las filtraciones <mark>de {ANIO}</mark>
+        </h1>
+        <p class="lead">
+          {total} casos con datos personales en México. Cada cuadro es un caso. Tócalo para ver cuál es.
+        </p>
+        <button class="boton solo-js" type="button" data-sigue>
+          Ver el informe <i class="ic"></i>
+        </button>
+        <p class="aclara">
+          Datos al {corte}.
+          {aparte > 0 &&
+            ` Otros ${aparte} ataques van aparte, porque no consta que salieran datos personales.`}
+        </p>
+      </div>
+      <div class="arte" data-modo="suelta">
+        <HuellaAnimada />
+      </div>
+    </section>
+
+    <section class="lamina" id="mes-a-mes" aria-labelledby="t-meses">
+      <div class="dice">
+        <h2 id="t-meses" tabindex="-1">
+          Mes a mes
+        </h2>
+        <p class="cifra-anual" aria-live="polite">
+          <b id="mes-n">{mayor.n}</b>{' '}
+          <span id="mes-t">
+            {mayor.n === 1 ? 'caso' : 'casos'} en {mayor.nombre}
+          </span>
+        </p>
+        <p>
+          Contamos por la fecha de cada caso en el registro. Un mes con más casos no siempre tuvo más ataques:
+          también cuenta cuánto se publicó.
+        </p>
+      </div>
+      <div class="arte columnas" data-modo="meses">
+        {meses.map((m, i) => (
+          <button
+            type="button"
+            data-mes={i + 1}
+            data-n={m.n}
+            data-nombre={m.nombre}
+            aria-pressed={m === mayor ? 'true' : 'false'}
+            aria-label={`${mayuscula(m.nombre)}: ${casosN(m.n)}`}
+          >
+            <span class="caja" data-caja={i + 1} />
+            <b>{m.n}</b>
+            <small>{m.nombre.slice(0, 3)}</small>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <section class="lamina" id="quien" aria-labelledby="t-quien">
+      <div class="dice">
+        <h2 id="t-quien" tabindex="-1">
+          ¿Quién tenía los datos?
+        </h2>
+        <p class="lead">
+          {primero.nombre}: {primero.n} de {total} casos. Después, {segundo.nombre.toLowerCase()}, con{' '}
+          {segundo.n}.
+        </p>
+        <p class="aclara">
+          Escuelas y salud juntan lo público y lo privado. La ley no les pide a las empresas avisar a la
+          autoridad de datos, así que puede haber más casos que no conocemos.
+        </p>
+        <a class="subrayado" href={ruta('/instituciones/')}>
+          Ver las instituciones <i class="ic"></i>
+        </a>
+      </div>
+      <div class="arte cuatro" data-modo="quien">
+        {quienes.map((q) => (
+          <div>
+            <p>
+              <b>{q.n}</b> {q.nombre}
+            </p>
+            <div class="caja" data-caja={q.k} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="lamina" id="pruebas" aria-labelledby="t-pruebas">
+      <div class="dice">
+        <h2 id="t-pruebas" tabindex="-1">
+          ¿Qué tan probado está?
+        </h2>
+        <p class="cifra-anual">
+          <b>{firmes}</b> <span>de {total} están confirmados o tienen pruebas revisadas</span>
+        </p>
+        <p>Los demás solo están reportados o la entidad los niega. Por eso cada caso lleva su etiqueta.</p>
+        <a class="subrayado" href={ruta('/criterios/')}>
+          Cómo lo decidimos <i class="ic"></i>
+        </a>
+      </div>
+      <div class="arte franjas" data-modo="prueba">
+        {pruebas.map((p) => (
+          <div style={`--n:${p.n}`}>
+            <p>
+              <b>{p.n}</b> {p.nombre} <small>{p.que}</small>
+            </p>
+            <div class="caja" data-caja={p.k} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="lamina" id="datos" aria-labelledby="t-datos">
+      <div class="dice">
+        <h2 id="t-datos" tabindex="-1">
+          Qué salió
+        </h2>
+        <p class="cifra-anual" aria-live="polite">
+          <b id="dato-n">{datos[0]?.[1] ?? 0}</b>{' '}
+          <span>
+            casos mencionan: <span id="dato-t">{datos[0]?.[0]}</span>
+          </span>
+        </p>
+        <ul class="elige-dato">
+          {datos.map(([d, n], i) => (
+            <li>
+              <button
+                type="button"
+                data-dato={d}
+                data-n={n}
+                data-ir={ruta(`/dato/${slug(d)}/`)}
+                aria-pressed={i ? 'false' : 'true'}
+              >
+                {d} <b>{n}</b>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p class="aclara">Un caso puede mencionar varios datos, así que no se suman.</p>
+        <a class="subrayado" id="dato-ir" href={ruta(datos[0] ? `/dato/${slug(datos[0][0])}/` : '/casos/')}>
+          Ver esos casos y qué hacer <i class="ic"></i>
+        </a>
+      </div>
+      <div class="arte" data-modo="dato">
+        <div class="caja" data-caja="todos"></div>
+      </div>
+    </section>
+
+    <section class="lamina" id="lugares" aria-labelledby="t-lugares">
+      <div class="dice">
+        <h2 id="t-lugares" tabindex="-1">
+          Dónde
+        </h2>
+        <p class="lead">
+          {lugares.conEstado} casos son de uno o varios estados.
+          {conMas.length > 0 &&
+            ` ${conMas.length > 1 ? 'Los que más tienen son' : 'El que más tiene es'} ${une(conMas)}, con ${topeEstado}.`}
+        </p>
+        <p class="aclara">
+          Más casos en un estado no quiere decir que cuide peor los datos: puede ser que ahí se publique más.
+        </p>
+        <a class="subrayado" href={ruta('/cifras/#casos')}>
+          Buscar tu estado <i class="ic"></i>
+        </a>
+      </div>
+      <div class="arte lugares" data-modo="lugar">
+        <svg class="mapa-anual" viewBox={MARCO} role="img" aria-label={`Casos de ${ANIO} por estado`}>
+          {CONTORNOS.map(([e, d]) => {
+            const n = lugares.estados.get(e) ?? 0;
+            return (
+              <path d={d} data-e={e} style={`--p:${tono(n)}%`}>
+                <title>
+                  {e}: {casosN(n)}
+                </title>
+              </path>
+            );
+          })}
+        </svg>
+        <div class="fuera-mapa">
+          <div>
+            <p>
+              <b>{lugares.nacional}</b> de todo el país
+            </p>
+            <div class="caja" data-caja="nacional"></div>
+          </div>
+          <div>
+            <p>
+              <b>{lugares.sinPrecisar}</b> sin lugar conocido
+            </p>
+            <div class="caja" data-caja="sin-precisar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lamina" id="aviso" aria-labelledby="t-aviso">
+      <div class="dice">
+        <h2 id="t-aviso" tabindex="-1">
+          ¿Te avisaron?
+        </h2>
+        <p class="cifra-anual">
+          <b>{avisaron}</b> <span>de {total} casos: solo en esos consta que avisaron a las personas</span>
+        </p>
+        <p>En los demás no localizamos un aviso. Pudo haberlo sin que se hiciera público.</p>
+        <a class="subrayado" href={ruta('/manifiesto/')}>
+          Lo que pide la ley <i class="ic"></i>
+        </a>
+      </div>
+      <div class="arte dos-grupos" data-modo="aviso">
+        <div>
+          <p>
+            <b>{avisaron}</b> Consta que avisaron
+          </p>
+          <div class="caja" data-caja="si"></div>
+        </div>
+        <div class="resto">
+          <p>
+            <b>{total - avisaron}</b> No localizamos un aviso
+          </p>
+          <div class="caja" data-caja="no"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lamina" id="despues" aria-labelledby="t-despues">
+      <div class="dice">
+        <h2 id="t-despues" tabindex="-1">
+          ¿Y qué pasó después?
+        </h2>
+        <p class="cifra-anual">
+          <b>{sancionados}</b>{' '}
+          <span>{sancionados === 1 ? 'sanción localizada' : 'sanciones localizadas'} por estos casos</span>
+        </p>
+        <p>
+          En {investigados} localizamos una investigación o una denuncia. No localizar una sanción no prueba
+          que no exista, y un caso de {ANIO} todavía puede terminar en una.
+        </p>
+        <a class="subrayado" href={ruta('/cifras/#anticorrupcion')}>
+          Las multas de otros años <i class="ic"></i>
+        </a>
+      </div>
+      <div class="arte dos-grupos" data-modo="sigue">
+        <div>
+          <p>
+            <b>{investigados}</b> Con investigación o denuncia
+          </p>
+          <div class="caja" data-caja="si"></div>
+        </div>
+        <div class="resto">
+          <p>
+            <b>{total - investigados}</b> No localizamos ninguna
+          </p>
+          <div class="caja" data-caja="no"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lamina" id="cierre" aria-labelledby="t-cierre">
+      <div class="dice">
+        <h2 id="t-cierre" tabindex="-1">
+          ¿Y <mark>los tuyos?</mark>
+        </h2>
+        <p class="lead">Marca las empresas e instituciones que tienen tus datos y mira en qué casos salen.</p>
+        <div class="acciones-cierre">
+          <a class="boton" href={ruta('/tus-datos/')}>
+            Revisar las mías <i class="ic"></i>
+          </a>
+          <a class="subrayado" href={ruta('/guias/')}>
+            Qué hacer si salió un dato tuyo
+          </a>
+          <a class="subrayado" href={ruta('/casos/')}>
+            Ver todos los casos
+          </a>
+          <a class="subrayado solo-js" href={imagen} download={`brechas-mexico-${ANIO}.png`}>
+            Descargar el resumen
+          </a>
+        </div>
+        <p class="aclara">Datos al {corte}.</p>
+      </div>
+      <div class="arte" data-modo="huella">
+        <HuellaAnimada />
+      </div>
+    </section>
+
+    <nav class="abajo" aria-label="Páginas del informe">
+      <button class="abre-indice" type="button" id="abre-indice">
+        <svg class="i" aria-hidden="true">
+          <use href="#i-indice"></use>
+        </svg>
+        <span>
+          Casos<span class="y-fuentes"> y fuentes</span>
+        </span>
+      </button>
+      <ol>
+        {PAGINAS.map(([id, t], i) => (
+          <li>
+            <a
+              href={`#${id}`}
+              aria-label={`${i + 1}. ${t}`}
+              title={t}
+              aria-current={i ? undefined : 'step'}
+            />
+          </li>
+        ))}
+      </ol>
+      <span class="cuenta">
+        <b id="va">1</b> / {PAGINAS.length}
+      </span>
+      <button
+        class="redondo solo"
+        type="button"
+        id="reproduce"
+        aria-label="Pasar las páginas solas"
+        aria-pressed="false"
+      >
+        <svg class="i de-sigue" aria-hidden="true">
+          <use href="#i-sigue"></use>
+        </svg>
+        <svg class="i de-pausa" aria-hidden="true">
+          <use href="#i-pausa"></use>
+        </svg>
+      </button>
+      <button class="redondo solo" type="button" id="antes" aria-label="Página anterior" disabled>
+        <i class="ic back"></i>
+      </button>
+      <button class="redondo solo lleno" type="button" id="luego" aria-label="Página siguiente">
+        <i class="ic"></i>
+      </button>
+    </nav>
+
+    <div id="cual" hidden></div>
+  </div>
+
+  <dialog id="indice" aria-labelledby="t-indice">
+    <div class="cabeza-indice">
+      <h2 id="t-indice">Casos y fuentes</h2>
+      <button class="redondo solo" type="button" data-cierra aria-label="Cerrar">
+        <svg class="i" aria-hidden="true">
+          <use href="#i-cerrar"></use>
+        </svg>
+      </button>
+    </div>
+    <p>
+      El informe cuenta los {total} casos del registro con fecha de {ANIO} en los que se mencionan datos
+      personales. Cada caso enlaza sus fuentes. No sumamos cuántas personas son, porque los casos pueden
+      repetirlas. El registro es parcial y se corrige. Datos al {corte}.
+    </p>
+    <p>
+      Aparecer aquí no implica culpa. <a href={ruta('/criterios/')}>Cómo trabajamos</a> ·{' '}
+      <a href={ruta('/correccion/')}>Pedir una corrección</a>
+    </p>
+    <p class="aclara">
+      La idea de contarlo por páginas es de <a href="https://brechas.es/2026/">brechas.es</a>. Mapa adaptado
+      de <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/mexico">svg-maps</a>, de
+      Victor Cazanave (<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>).
+    </p>
+    {[...porMes].reverse().map((m) => (
+      <Fragment>
+        <h3>
+          {mayuscula(m.nombre)} <small>{m.n}</small>
+        </h3>
+        <ul>
+          {[...m.casos].reverse().map((c) => (
+            <li>
+              <a href={ruta(`/caso/${c.id}/`)}>{c.entidad}</a>
+            </li>
+          ))}
+        </ul>
+      </Fragment>
+    ))}
+  </dialog>
+  <script is:inline type="application/json" id="los-cuadros" set:html={enScript(cuadros)} />
+  <script>
+    import '../scripts/informe';
+  </script>
+</Base>
