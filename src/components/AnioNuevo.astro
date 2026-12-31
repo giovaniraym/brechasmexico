@@ -1,0 +1,53 @@
+---
+// El Año Nuevo de la portada: un saludo y unos fuegos de cuadros que se ven una vez.
+// Sale solo del 31 de diciembre al 6 de enero. Tocar el saludo los repite.
+---
+
+<canvas id="fuegos" aria-hidden="true"></canvas>
+<button id="anio" type="button" hidden></button>
+<script is:inline>
+  {
+    // Aquí mismo y no en un archivo, para que el saludo no mueva la portada al cargar.
+    const hoy = new Date();
+    const fin = hoy.getMonth() === 11 && hoy.getDate() === 31;
+    if (fin || (hoy.getMonth() === 0 && hoy.getDate() <= 6)) {
+      const saludo = document.querySelector('#anio');
+      saludo.textContent = `Feliz ${hoy.getFullYear() + (fin ? 1 : 0)}`;
+      saludo.hidden = false;
+    }
+  }
+</script>
+<script>
+  import '../scripts/anio-nuevo';
+</script>
+
+<style is:global>
+  .intro:has(#fuegos) {
+    position: relative;
+  }
+
+  #fuegos {
+    position: absolute;
+    z-index: -1;
+    inset: 0 -20px;
+    width: calc(100% + 40px);
+    height: 100%;
+    pointer-events: none;
+  }
+
+  #anio {
+    display: block;
+    min-height: 44px;
+    margin: -14px auto 8px;
+    padding: 0 16px;
+    color: var(--mapa);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :root:not([data-theme='dark']) #anio {
+    color: color-mix(in srgb, var(--mapa) 82%, #000);
+  }
+</style>
