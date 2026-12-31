@@ -48,17 +48,18 @@ const personas = (n) => `${n} ${n === 1 ? 'persona' : 'personas'}`;
 /** Después de guardar: pregunta por cada caso nuevo y por los que se desmintieron. Las correcciones no se avisan. */
 export async function preguntaAvisos(nuevos, desmentidos) {
   if ((!nuevos.length && !desmentidos.length) || (!LOCAL && falta('ALERTAS'))) return;
-  if (!process.stdin.isTTY) {
-    console.log(
-      `Si quieres avisar por correo, corre: ${[...nuevos, ...desmentidos].map((c) => `npm run alertas${LOCAL ? ':local' : ''} avisar ${c.id}`).join('\n  ')}`,
-    );
-    return;
-  }
   const grupos = losGrupos();
   for (const c of [...nuevos, ...desmentidos]) {
     const tipo = porAvisar(c);
     const n = tipo ? alcance(c, grupos) : 0;
     if (!n) continue;
+    // Sin una terminal delante no se puede preguntar. Se dice bien claro, para que el aviso no se quede sin mandar.
+    if (!process.stdin.isTTY) {
+      console.log(
+        `\nFALTA AVISAR a ${personas(n)} que marcaron a ${c.entidad}. Todavía no se mandó nada. Para avisar: npm run alertas${LOCAL ? ':local' : ''} avisar ${c.id}`,
+      );
+      continue;
+    }
     const que =
       tipo === 'desmentido'
         ? `Ya habías avisado de ${c.id}. ¿Avisar que se desmintió, a quienes lo recibieron?`
