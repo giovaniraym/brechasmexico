@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
@@ -9,14 +9,23 @@ import { SITIO } from './src/config.ts';
 const completos = existsSync(new URL('datos/casos.json', import.meta.url));
 const datos = fileURLToPath(new URL(completos ? 'datos' : 'datos-muestra', import.meta.url));
 
+// Casos que cambiaron de dirección: la anterior y la nueva. La muestra no trae todos los casos,
+// así que solo se redirige a los que existen.
+const MUDADOS = {
+  'hcg-pacientes-2026': 'hcg-pacientes-2025',
+  'leon-2026': 'leon-sac-2026',
+};
+const { casos } = JSON.parse(readFileSync(`${datos}/casos.json`, 'utf8'));
+const redirects = Object.fromEntries(
+  Object.entries(MUDADOS)
+    .filter(([, nuevo]) => casos.some((c) => c.id === nuevo))
+    .map(([anterior, nuevo]) => [`/caso/${anterior}/`, `/caso/${nuevo}/`]),
+);
+
 export default defineConfig({
   site: SITIO.url,
   trailingSlash: 'always',
-  // Casos que cambiaron de dirección: la anterior y la nueva.
-  redirects: {
-    '/caso/hcg-pacientes-2026/': '/caso/hcg-pacientes-2025/',
-    '/caso/leon-2026/': '/caso/leon-sac-2026/',
-  },
+  redirects,
   integrations: [
     sitemap({
       filter: (p) => !/\/(supuestos|sin-conexion|alertas|cifras-oficiales|lo-que-viene)\/$/.test(p),
