@@ -103,9 +103,10 @@ async function publicado(c: Ficha): Promise<boolean> {
 /** Pasa cada aviso pendiente a la cola de quienes marcaron esa institución. */
 async function forma(l: Listo): Promise<void> {
   const { base } = l;
+  // Al azar, para que unos casos que nunca lleguen a la web no dejen esperando a los demás.
   const avisos = await todos<{ caso: string; tipo: Tipo }>(
     base,
-    'SELECT caso, tipo FROM avisos WHERE repartido IS NULL ORDER BY creado LIMIT ?',
+    'SELECT caso, tipo FROM avisos WHERE repartido IS NULL ORDER BY random() LIMIT ?',
     POR_VUELTA,
   );
   if (!avisos.length) return;

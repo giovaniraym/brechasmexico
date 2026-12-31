@@ -19,7 +19,7 @@ La lista de una persona puede decir en qué banco u hospital está. Por eso:
 - El correo se guarda cifrado. La clave, `ALERTAS_LLAVE`, es un secreto del Worker y no está en la base.
 - No se guarda el nombre de la persona ni su dirección IP.
 - Lo que no se confirma se borra a las 48 horas. La baja borra todo en ese momento.
-- Si un correo rebota o alguien lo marca como spam, Resend avisa y el Worker lo da de baja.
+- Si un correo rebota de forma definitiva o alguien lo marca como spam, Resend avisa y el Worker lo da de baja.
 - Ninguna orden de la terminal enseña correos.
 
 Si pierdes `ALERTAS_LLAVE`, los correos guardados ya no se pueden leer y todos tendrían que volver a pedir sus alertas. No la cambies.

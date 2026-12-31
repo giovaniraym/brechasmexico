@@ -94,7 +94,8 @@ export async function rebotes(
   } catch {
     return [];
   }
+  // Solo el rebote definitivo. Uno pasajero, como un buzón lleno, no le quita sus alertas a nadie.
   const fuera =
-    m.type === 'email.complained' || (m.type === 'email.bounced' && m.data?.bounce?.type !== 'Transient');
+    m.type === 'email.complained' || (m.type === 'email.bounced' && m.data?.bounce?.type === 'Permanent');
   return fuera ? [m.data?.to ?? []].flat() : [];
 }

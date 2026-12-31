@@ -219,6 +219,16 @@ test('el correo no se envía hasta que el caso está en la web con el mismo esta
   assert.equal(m.cartas.length, 2);
 });
 
+test('los casos que nunca llegan a la web no detienen a los demás', async () => {
+  const m = arma();
+  await m.alta('ana@example.com', ['INE']);
+  for (let i = 0; i < 12; i++) m.anota(`borrado-${i}`);
+  m.pon(caso('ine-2026', 'INE'));
+  m.anota('ine-2026');
+  for (let i = 0; i < 60 && m.cartas.length < 2; i++) await worker.scheduled(null, m.env);
+  assert.equal(m.cartas.length, 2);
+});
+
 test('el correo se guarda cifrado y la lista de nadie queda junto a una dirección legible', async () => {
   const m = arma();
   await m.alta('ana.secreta@example.com', ['INE']);
@@ -495,7 +505,7 @@ test('la firma de Resend se comprueba, y un rebote o una queja dan de baja', asy
     data: { to: ['ana@example.com'], bounce: { type } },
   });
   assert.equal(await manda(rebote('Permanent'), 'v1,falsa'), 401);
-  assert.equal(await manda(rebote('Transient')), 200);
+  for (const t of ['Transient', 'Temporary', 'Undetermined']) assert.equal(await manda(rebote(t)), 200);
   assert.equal(m.n('personas'), 1);
   assert.equal(await manda(rebote('Permanent')), 200);
   assert.equal(m.n('personas'), 0);
