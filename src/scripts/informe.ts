@@ -223,7 +223,7 @@ function ve(i: number, { enfoca = false, anima = true } = {}) {
     if (k === va) m.setAttribute('aria-current', 'step');
     else m.removeAttribute('aria-current');
   });
-  uno('#va').textContent = String(va + 1);
+  uno('#pagina-actual').textContent = String(va + 1);
   uno<HTMLButtonElement>('#antes').disabled = va === 0;
   const fin = va === laminas.length - 1;
   const luego = uno<HTMLButtonElement>('#luego');
