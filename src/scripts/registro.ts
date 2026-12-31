@@ -1,4 +1,4 @@
-// Buscar, filtrar y ordenar cualquiera de las tres listas del registro. Las filas ya vienen en la página.
+// Buscar, filtrar y ordenar cualquiera de las cuatro listas del registro. Las filas ya vienen en la página.
 import { ruta } from '../lib/ruta';
 import { esc, llano } from '../lib/vistas';
 
@@ -13,6 +13,7 @@ const mas = $('#mas')!;
 const { uno, varios } = lista.dataset as { uno: string; varios: string };
 /** Las otras dos juntan los casos por empresa o por institución. */
 const porCasos = uno === 'caso';
+const los = porCasos || uno === 'supuesto' ? 'los' : 'las';
 const TOPE = 40;
 let todas = false;
 let orden = '';
@@ -20,26 +21,20 @@ let alReves = false;
 
 /** Los casos sin institución, en su propia lista. */
 const aparte = [...document.querySelectorAll<HTMLElement>('#aparte [data-t]')];
-// Los supuestos están en otra página, fuera de los buscadores. Se traen al pedirlos o al buscar.
-const ver = $<HTMLAnchorElement>('#ver-supuestos');
-let supuestos: HTMLElement[] = [];
+// Los supuestos están en otra página, fuera de los buscadores. Aquí solo se cuenta cuántos coinciden.
+const otros = porCasos ? $<HTMLAnchorElement>('.vistas a[href$="/supuestos/"]') : null;
+let supuestos: string[] = [];
 let trae: Promise<void> | undefined;
 
-const abre = () =>
+const traeSupuestos = () =>
   (trae ??= (async () => {
-    if (!ver) return;
-    const d = new DOMParser().parseFromString(await (await fetch(ver.href)).text(), 'text/html');
-    ver.replaceWith(document.adoptNode(d.querySelector('#lista-supuestos')!));
-    supuestos = [...document.querySelectorAll<HTMLElement>('#supuestos [data-t]')];
+    const r = await fetch(otros!.href);
+    if (!r.ok) throw new Error(String(r.status));
+    const d = new DOMParser().parseFromString(await r.text(), 'text/html');
+    supuestos = [...d.querySelectorAll<HTMLElement>('#lista [data-t]')].map((f) => f.dataset.t!);
   })().catch(() => {
     trae = undefined;
   }));
-
-ver?.addEventListener('click', (e) => {
-  e.preventDefault();
-  e.stopPropagation();
-  abre();
-});
 
 const compara = (a: HTMLElement, b: HTMLElement) => {
   const [x, y] = [a.dataset[orden]!, b.dataset[orden]!];
@@ -55,7 +50,8 @@ const compara = (a: HTMLElement, b: HTMLElement) => {
 function dibuja() {
   const p = llano(q.value).split(/\s+/).filter(Boolean);
   const activos = campos.filter((c) => c.value);
-  const va = (f: HTMLElement) => p.every((x) => f.dataset.t!.includes(x));
+  const dice = (t: string) => p.every((x) => t.includes(x));
+  const va = (f: HTMLElement) => dice(f.dataset.t!);
   const muestra = (l: HTMLElement[], si: (f: HTMLElement) => boolean) =>
     l.filter((f) => !(f.hidden = !si(f))).length;
   const hay = filas.filter(
@@ -65,7 +61,7 @@ function dibuja() {
   for (const f of filas) f.hidden = !visibles.has(f);
   lista.append(...(orden ? [...filas].sort(compara) : filas));
   mas.hidden = todas || hay.length <= TOPE;
-  mas.firstChild!.textContent = `Ver ${porCasos ? 'los' : 'las'} ${hay.length}`;
+  mas.firstChild!.textContent = `Ver ${los} ${hay.length}`;
   $('.titulos-reg')!.hidden = !hay.length;
   // Si buscan una institución con varios casos, su página los tiene juntos.
   let i = 0;
@@ -75,12 +71,15 @@ function dibuja() {
     suyas.hidden = !i;
   }
   if (aparte.length) $('#aparte')!.hidden = !muestra(aparte, (f) => va(f) && !activos.length);
-  const s = muestra(supuestos, va);
+  const s = supuestos.filter(dice).length;
+  const busqueda = encodeURIComponent(q.value.trim());
   const bajo =
-    p.length && s ? ` Hasta abajo hay ${s === 1 ? 'un supuesto' : `${s} supuestos`} sin confirmar.` : '';
+    p.length && s
+      ? ` <a href="${ruta('/supuestos/')}?q=${busqueda}">Ver ${s === 1 ? 'un anuncio' : `${s} anuncios`} sin confirmar</a>.`
+      : '';
   const enCasos =
     !porCasos && p.length
-      ? ` <a href="${ruta('/casos/')}?q=${encodeURIComponent(q.value.trim())}">Buscar “${esc(q.value.trim())}” en los casos</a>`
+      ? ` <a href="${ruta('/casos/')}?q=${busqueda}">Buscar “${esc(q.value.trim())}” en los casos</a>`
       : '';
   $('#cuantos')!.innerHTML =
     !p.length && !activos.length
@@ -93,7 +92,7 @@ function dibuja() {
 const busca = () => {
   todas = false;
   dibuja();
-  if (ver && q.value.trim().length > 1) abre().then(dibuja);
+  if (otros && q.value.trim().length > 1) traeSupuestos().then(dibuja);
 };
 
 q.addEventListener('input', busca);

@@ -102,12 +102,8 @@ const publimetro = casos.filter((c) => c.fuentes.every((u) => medio(u).startsWit
         <li>
           {reclamos} anuncios de atacantes, uno por uno. En {supuestos.length} solo consta lo que dice el
           atacante. Van{' '}
-          {supuestos.length ? (
-            <a href={ruta('/casos/#supuestos')}>al final de la lista</a>
-          ) : (
-            'al final de la lista'
-          )}{' '}
-          y no suman.
+          {supuestos.length ? <a href={ruta('/supuestos/')}>en su propia lista</a> : 'en su propia lista'} y
+          no suman.
         </li>
         <li>
           Comunicados del INAI y de gobiernos, avisos a la Bolsa Mexicana de Valores y resoluciones

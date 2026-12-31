@@ -1076,10 +1076,6 @@ textarea {
   justify-self: start;
 }
 
-.todos section {
-  padding-top: 34px;
-}
-
 .fuentes li {
   line-height: 1.45;
 }
@@ -1225,33 +1221,6 @@ textarea {
 
 .formulario .boton:disabled {
   opacity: 0.5;
-}
-
-.supuestos {
-  border-top: 1px solid var(--linea);
-  margin-top: 18px;
-}
-
-.supuestos li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--linea);
-}
-
-.supuestos b,
-.supuestos span {
-  display: block;
-}
-
-.supuestos span {
-  color: var(--suave);
-}
-
-.todos section .boton {
-  margin-top: 14px;
-}
-
-.todos #cuantos {
-  margin-top: 8px;
 }
 
 .dinero p + p {

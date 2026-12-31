@@ -155,6 +155,17 @@ export const riesgo = (k: string) => `<span class="risk ${k}">${RIESGOS[k]}</spa
 export const item = (c: Breve) =>
   `<a class="row rej" href="${ruta(`/caso/${c.id}/`)}"><time datetime="${c.fecha}">${fechaCorta(c)}</time><strong>${icono(clase(c))}<span>${esc(c.entidad)}</span></strong><span class="data${c.fuera ? ' sin-datos' : ''}">${c.fuera ?? esc(c.datos.length ? queSalio(c.datos) : 'No se sabe qué datos')}</span><span class="prueba">${NOMBRE_ESTADO[c.estado]}</span>${riesgo(c.riesgo)}</a>`;
 
+/** Un anuncio sin confirmar. Lleva a donde se publicó, porque no tiene página propia. */
+export const itemSupuesto = (s: {
+  fecha: string;
+  entidad: string;
+  grupo: string | null;
+  dice: string | null;
+  fuente: string;
+  medio: string;
+}) =>
+  `<a class="row rej sup" href="${esc(s.fuente)}"><time datetime="${s.fecha}">${fechaCorta({ fecha: s.fecha, prec: 'dia' })}</time><strong><span>${esc(s.entidad)}</span></strong><span class="data${s.dice ? '' : ' sin-datos'}">${s.dice ? `“${esc(s.dice)}”` : 'No dice qué datos'}</span><span class="prueba">${esc(s.grupo ?? 'Sin identificar')}</span><span class="origen">${esc(s.medio)}</span></a>`;
+
 export interface FilaInstitucion {
   nombre: string;
   slug: string;

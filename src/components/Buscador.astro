@@ -1,12 +1,12 @@
 ---
 // Las pestañas, el buscador y los filtros del registro. Es el mismo en la portada y en las tres listas.
-import { casos } from '../lib/datos';
+import { casos, supuestos } from '../lib/datos';
 import { VISTAS } from '../lib/instituciones';
 import { ruta } from '../lib/ruta';
 
 /** Sin `filtros`, el botón lleva a la lista completa con los filtros abiertos. */
 const { vista, filtros } = Astro.props as {
-  vista: '/casos/' | keyof typeof VISTAS;
+  vista: '/casos/' | '/supuestos/' | keyof typeof VISTAS;
   filtros?: { d: string; nombre: string; todos: string; opciones: [string, string][] }[];
 };
 
@@ -14,12 +14,15 @@ const PESTANAS = [
   ['/casos/', 'Brechas', casos.length],
   ['/empresas/', 'Empresas', VISTAS['/empresas/'].length],
   ['/instituciones/', 'Instituciones', VISTAS['/instituciones/'].length],
+  // La muestra no trae supuestos: sin ellos, la pestaña sobra.
+  ...(supuestos.length ? ([['/supuestos/', 'Sin confirmar', supuestos.length]] as const) : []),
 ] as const;
 
 const EJEMPLO = {
   '/casos/': 'Empresa o dato…',
   '/empresas/': 'Telcel, Bimbo…',
   '/instituciones/': 'IMSS, UNAM…',
+  '/supuestos/': 'Empresa o grupo…',
 };
 ---
 

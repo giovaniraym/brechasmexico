@@ -1,7 +1,7 @@
 ---
 import Buscador from '../../components/Buscador.astro';
 import Pagina from '../../layouts/Pagina.astro';
-import { casos, conDatos, porAclarar, primeroConDatos, recientes, RIESGO, supuestos } from '../../lib/datos';
+import { casos, conDatos, porAclarar, primeroConDatos, recientes, RIESGO } from '../../lib/datos';
 import { instituciones, TIPOS, tiposDe } from '../../lib/instituciones';
 import { breve, buscable } from '../../lib/marcador';
 import { ruta } from '../../lib/ruta';
@@ -84,18 +84,6 @@ const filtros = [
       salieran. La fecha es la del hecho o la de su publicación.{' '}
       <a href={ruta('/criterios/')}>Cómo decidimos qué entra</a>
     </p>
-    {supuestos.length > 0 && (
-      <section class="otra" id="supuestos">
-        <h2>Supuestos sin confirmar</h2>
-        <p>
-          Son {supuestos.length} anuncios donde solo consta lo que dice el atacante. No son casos y no suman
-          en ninguna cifra.
-        </p>
-        <a class="boton" id="ver-supuestos" href={ruta('/supuestos/')}>
-          Ver los {supuestos.length}
-        </a>
-      </section>
-    )}
   </div>
 </Pagina>
 <script>

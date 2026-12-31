@@ -4,7 +4,7 @@ import Graves from '../components/Graves.astro';
 import HuellaAnimada from '../components/HuellaAnimada.astro';
 import Navidad from '../components/Navidad.astro';
 import Base from '../layouts/Base.astro';
-import { casos, recientes } from '../lib/datos';
+import { casos, recientes, supuestos } from '../lib/datos';
 import { breve } from '../lib/marcador';
 import { ruta } from '../lib/ruta';
 import { item } from '../lib/vistas';
@@ -51,6 +51,11 @@ import { item } from '../lib/vistas';
     <p class="pie-reg">
       Aquí van los diez más recientes con datos personales. Que alguien no aparezca no quiere decir que no
       haya tenido una brecha. <a href={ruta('/criterios/#riesgo')}>Cómo medimos el riesgo</a>
+    </p>
+    <p class="pie-reg">
+      Los números de las pestañas no se suman entre sí. Brechas cuenta casos. Empresas e Instituciones cuentan
+      quiénes aparecen en ellos: una puede tener varios casos y un caso puede tocar a varias.
+      {supuestos.length > 0 && ' Sin confirmar son anuncios de atacantes y no cuentan como casos.'}
     </p>
   </section>
 </Base>

@@ -1,39 +1,75 @@
 ---
 // Anuncios de atacantes que nadie ha confirmado ni desmentido. No se indexa ni sale en el mapa del sitio.
+import Buscador from '../components/Buscador.astro';
 import Pagina from '../layouts/Pagina.astro';
-import { fecha, medio, supuestos } from '../lib/datos';
+import { medio, slug, supuestos } from '../lib/datos';
 import { ruta } from '../lib/ruta';
-import { llano } from '../lib/vistas';
+import { itemSupuesto, llano } from '../lib/vistas';
+
+const SIN_GRUPO = 'Sin identificar';
+const quien = (s: (typeof supuestos)[number]) => s.grupo ?? SIN_GRUPO;
+const anios = [...new Set(supuestos.map((s) => s.fecha.slice(0, 4)))];
+const grupos = [...new Set(supuestos.map(quien))].sort((a, b) => a.localeCompare(b, 'es'));
+
+const filtros = [
+  { d: 'y', nombre: 'anio', todos: 'Todos los años', opciones: anios.map((a) => [a, a] as [string, string]) },
+  {
+    d: 'g',
+    nombre: 'grupo',
+    todos: 'Lo anunció quien sea',
+    opciones: grupos.map((g) => [slug(g), g] as [string, string]),
+  },
+];
 ---
 
 <Pagina
   titulo="Supuestos sin confirmar"
-  regresa={['/casos/', 'Todos los casos']}
   indexar={false}
   bajada="Anuncios donde solo consta lo que dice el atacante. No son casos y no suman en ninguna cifra."
 >
-  <div class="w todos">
-    <div id="lista-supuestos">
-      <p class="aparte">
-        Quien los publica suele querer cobrar o vender, y puede mentir. Aparecer aquí no quiere decir que haya
-        pasado. ¿Es tu empresa o institución? <a href={ruta('/correccion/?caso=otra-pagina')}>Escríbenos</a> y
-        lo revisamos.
-      </p>
-      <ul class="supuestos">
-        {supuestos.map((s) => (
-          <li data-t={llano(`${s.entidad} ${s.grupo ?? ''} ${s.dice ?? ''}`)}>
-            <b>{s.entidad}</b>
-            <span>
-              {fecha(s.fecha, 'dia', true)}. {s.grupo ? `El grupo ${s.grupo}` : 'Un vendedor sin identificar'}{' '}
-              afirma tener sus datos{s.dice && `: “${s.dice}”`}. Es lo que dice quien lo publicó.{' '}
-              <a href={s.fuente}>{medio(s.fuente)}</a>
-            </span>
-          </li>
-        ))}
-      </ul>
+  <div class="w">
+    <p class="aparte">
+      Quien los publica suele querer cobrar o vender, y puede mentir. Aparecer aquí no quiere decir que haya
+      pasado. ¿Es tu empresa o institución? <a href={ruta('/correccion/?caso=otra-pagina')}>Escríbenos</a> y
+      lo revisamos.
+    </p>
+    <Buscador vista="/supuestos/" filtros={filtros} />
+    <p id="cuantos" role="status"></p>
+    <div class="rej sup titulos-reg">
+      <button type="button" data-o="f" aria-pressed="true">
+        Fecha <i class="ic down"></i>
+      </button>
+      <button type="button" data-o="a" aria-pressed="false">
+        Quién <i class="ic down"></i>
+      </button>
+      <span>Qué dice tener</span>
+      <span>Lo anunció</span>
+      <span>Dónde consta</span>
     </div>
-    <p class="acciones">
-      <a href={ruta('/casos/')}>Ver los casos con fuentes</a>
+    <div class="lista" id="lista" data-uno="supuesto" data-varios="supuestos">
+      {supuestos.map((s, k) => (
+        <div
+          hidden={k >= 40}
+          data-t={llano(`${s.entidad} ${quien(s)} ${s.dice ?? ''}`)}
+          data-y={s.fecha.slice(0, 4)}
+          data-g={slug(quien(s))}
+          data-f={s.fecha}
+          data-a={llano(s.entidad)}
+          data-d="1"
+          set:html={itemSupuesto({ ...s, medio: medio(s.fuente) })}
+        />
+      ))}
+    </div>
+    <button class="todas" type="button" id="mas" hidden={supuestos.length <= 40}>
+      <span>Ver los {supuestos.length}</span> <i class="ic down"></i>
+    </button>
+    <p class="pie-reg">
+      Cada fila lleva a donde consta el anuncio. Si aparece una prueba o alguien lo reconoce, pasa a ser un
+      caso. Entre los casos también hay algunos que la entidad no ha confirmado:{' '}
+      <a href={ruta('/casos/?prueba=presunta')}>ver los reportados</a>.
     </p>
   </div>
 </Pagina>
+<script>
+  import '../scripts/registro';
+</script>
